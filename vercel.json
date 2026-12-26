@@ -1,0 +1,1 @@
+{"cleanUrls":true,"crons":[{"path":"/api/deals","schedule":"42 1 * * *"}],"headers":[{"headers":[{"key":"Cache-Control","value":"public, max-age=300"}],"source":"/data.json"}]}

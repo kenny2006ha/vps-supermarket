@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS 超市 · 库存与价格监控</title>
+<meta name="description" content="精选 VPS 套餐的价格、线路与库存快照，按线路等级和年化价格筛选。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">V</span><div><h1>VPS 超市</h1><p>库存监控 · 优惠推荐 · 有货提醒</p></div></div>
+  <div class="stats" id="stats">加载中…</div>
+</header>
+<div class="ticker-wrap" aria-label="补货播报"><span class="ticker-tag">补货播报</span><div class="ticker"><div class="ticker-track" id="ticker">加载中…</div></div></div>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>厂商</h2>
+    <input id="vendorSearch" type="search" placeholder="搜索厂商">
+    <nav id="vendorList"></nav>
+    <p class="note">左侧数字：套餐数 / 已确认有货数。库存为核查日快照，非实时。</p>
+  </aside>
+  <main>
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="搜索套餐、线路、机房…">
+      <label class="check"><input id="onlyInStock" type="checkbox"> 只看有货</label>
+      <select id="routeFilter" aria-label="按线路等级筛选">
+        <option value="">全部线路</option>
+        <option value="cn2gia">CN2 GIA</option>
+        <option value="premium">CMIN2 / 9929 / 优化线</option>
+        <option value="direct">三网直连</option>
+        <option value="ordinary">普通国际线</option>
+        <option value="nat">NAT</option>
+      </select>
+      <select id="sort" aria-label="排序">
+        <option value="default">默认排序</option>
+        <option value="annualAsc">年化价格 ↑</option>
+        <option value="annualDesc">年化价格 ↓</option>
+      </select>
+    </section>
+    <p class="result-line" id="resultLine"></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>厂商 / 套餐</th><th>配置</th><th>线路</th><th>机房</th><th>价格</th><th>库存</th><th>购买</th></tr></thead>
+        <tbody id="tbody"><tr><td colspan="7">加载中…</td></tr></tbody>
+      </table>
+    </div>
+    <footer><p id="footNote"></p><p>本站为个人选购记录，价格与库存以下单时商家页面为准；标注“待核实”的项目请下单前向商家确认流量、续费与退款条款。</p></footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
