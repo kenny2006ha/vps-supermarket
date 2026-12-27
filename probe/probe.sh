@@ -10,6 +10,11 @@ https://dedione.com/store/los-angeles-kvm-vps-cn2gia
 https://bandwagonhost.com/cart.php
 https://greencloudvps.com/billing/store/budget-kvm-sale
 https://www.dmit.io/cart.php
+https://www.qqg.net/cart/template/pc/qqg_net_v13/api/product.js
+https://www.qqg.net/cart/template/pc/qqg_net_v13/js/goods.js
+https://www.qqg.net/clientarea/template/pc/qqg_net_v13/utils/request.js
+https://www.qqg.net/clientarea/template/pc/qqg_net_v13/api/common.js
+https://www.qqg.net/cart/goodsList.htm
 U
 } | while read -r u; do
   i=$((i+1))
