@@ -1,0 +1,152 @@
+// QQG availability r5: normalize failures, retain current authentication, and keep transient API failures on the page.
+function qqgStorageGet(name, key) {
+  try { return window[name].getItem(key); } catch (e) { return null; }
+}
+function qqgStorageSet(name, key, value) {
+  try { window[name].setItem(key, value); return true; } catch (e) { return false; }
+}
+function qqgStorageRemove(name, key) {
+  try { window[name].removeItem(key); } catch (e) {}
+}
+// A response may reach both the global interceptor and a page/component catch.
+// Keep the failure rejected, while displaying that same failure only once.
+var qqgNotifiedErrors = typeof WeakSet === "function" ? new WeakSet() : null;
+var qqgNotifiedFallback = [];
+function qqgNotifyError(value) {
+  var structured = value && (typeof value === "object" || typeof value === "function") ? value : null;
+  var normalized = structured ? qqgNormalizeError(structured) : null;
+  var keys = [structured, normalized, normalized && normalized.original, normalized && normalized.response].filter(function (key) {
+    return key && (typeof key === "object" || typeof key === "function");
+  });
+  if (keys.some(function (key) { return qqgNotifiedErrors ? qqgNotifiedErrors.has(key) : qqgNotifiedFallback.indexOf(key) !== -1; })) return false;
+  var msg = normalized ? normalized.data.msg : value;
+  if (typeof msg !== "string" || !msg) return false;
+  try {
+    var message = (window.Vue && window.Vue.prototype && window.Vue.prototype.$message) || (window.ELEMENT && window.ELEMENT.Message);
+    if (!message) return false;
+    if (typeof message.error === "function") message.error(msg);
+    else if (typeof message === "function") message({type: "error", message: msg});
+    else return false;
+    keys.forEach(function (key) {
+      if (qqgNotifiedErrors) qqgNotifiedErrors.add(key);
+      else if (qqgNotifiedFallback.indexOf(key) === -1) {
+        qqgNotifiedFallback.push(key);
+        if (qqgNotifiedFallback.length > 64) qqgNotifiedFallback.shift();
+      }
+    });
+    return true;
+  } catch (e) { return false; }
+}
+
+function qqgNetText() {
+  var l = window.lang || {};
+  return l.qqg_network_error || ((qqgStorageGet('localStorage', 'lang') || '').indexOf('en') === 0 ?
+    'Network problem, please try again.' : '网络连接不稳定，请稍后重试。');
+}
+function qqgNormalizeError(error) {
+  var original = error;
+  if (!error || (typeof error !== 'object' && typeof error !== 'function')) error = {};
+  var body = error.data || (error.response && error.response.data);
+  var data = body && typeof body === 'object' && !Array.isArray(body) ? Object.assign({}, body) : {};
+  if (typeof data.msg !== 'string' || !data.msg) data.msg = typeof data.message === 'string' && data.message ? data.message : qqgNetText();
+  if (!data.status) data.status = (error.response && error.response.status) || error.status || 0;
+  try { error.data = data; if (error.data === data) return error; } catch (e) {}
+  return {data: data, original: original};
+}
+(function () {
+  var baseURL = '/console/v1';
+  var Axios = axios.create({baseURL: baseURL, timeout: 600000});
+  Axios.defaults.withCredentials = true;
+  var publicPages = ['login.htm', 'userStatus.htm', 'goodsList.htm', 'source.htm', 'news_detail.htm', 'helpTotal.htm',
+    'goods.htm', 'goods_iframe.htm', 'agreement.htm', 'regist.htm', 'forget.htm', 'oauth.htm', '404.htm'];
+  var page = location.pathname.split('/').pop();
+  var params = new URLSearchParams(location.search);
+  if (params.get('queryParam')) {
+    qqgStorageSet('localStorage', 'jwt', params.get('queryParam'));
+    params.delete('queryParam');
+    var clean = location.pathname + (params.toString() ? '?' + params.toString() : '') + (location.hash || '');
+    try { window.history.replaceState({}, '', clean); } catch (e) {}
+  }
+  var iframeToken = window.self !== window.top && page === 'goods_iframe.htm' ? params.get('iframe_token') : null;
+  var redirecting = false;
+  var originalPage = location.href;
+  function token() { return iframeToken || qqgStorageGet('localStorage', 'jwt') || ''; }
+  // The configurator, discounts and native HTTP requests share one effective identity.
+  function requestIdentity() {
+    var current = token();
+    if (current) return {token: current, language: ''};
+    var language = qqgStorageGet('localStorage', 'lang');
+    if (!language && typeof getBrowserLanguage === 'function') {
+      try { language = getBrowserLanguage(); } catch (e) {}
+    }
+    return {token: '', language: language || 'zh-cn'};
+  }
+  Axios.qqgRequestIdentity = requestIdentity;
+  function sentToken(config) {
+    if (!config) return null;
+    if (Object.prototype.hasOwnProperty.call(config, '__qqgAuthToken')) return config.__qqgAuthToken;
+    var headers = config.headers || {};
+    var auth = typeof headers.get === 'function' ? headers.get('Authorization') : (headers.Authorization || headers.authorization);
+    return auth ? String(auth).replace(/^Bearer\s+/i, '') : '';
+  }
+  function unauthorized(response) {
+    var error = qqgNormalizeError(response);
+    error.data.status = 401;
+    var sent = sentToken(response && response.config);
+    // A delayed failure from an older request must never delete a newer login token.
+    if (!iframeToken && (sent === null || sent === token())) {
+      qqgStorageRemove('localStorage', 'jwt');
+      if (publicPages.indexOf(page) < 0 && !redirecting) {
+        redirecting = true;
+        qqgStorageSet('sessionStorage', 'redirectUrl', originalPage);
+        location.href = '/login.htm';
+      }
+    }
+    return Promise.reject(error);
+  }
+  Axios.interceptors.request.use(function (config) {
+    config.headers = config.headers || {};
+    var identity = requestIdentity();
+    config.__qqgAuthToken = identity.token;
+    if (identity.token) config.headers.Authorization = 'Bearer ' + identity.token;
+    else {
+      delete config.headers.Authorization;
+      delete config.headers.authorization;
+      config.headers.language = identity.language;
+    }
+    return config;
+  }, function (error) { return Promise.reject(qqgNormalizeError(error)); });
+  Axios.interceptors.response.use(function (response) {
+    var body = response && response.data;
+    var code = Number(body && body.status);
+    if (code === 401 || code === 405) return unauthorized(response);
+    if (code === 400 && body.data && body.data.client_operate_methods && body.data.operate_password) {
+      var safe = window.clientOperateVue && window.clientOperateVue.$refs && window.clientOperateVue.$refs.safeRef;
+      if (safe && typeof safe.openDialog === 'function') safe.openDialog(body.data.client_operate_methods);
+    }
+    if (code >= 400 && code <= 599) {
+      var failure = qqgNormalizeError(response);
+      if (code === 500) qqgNotifyError(failure);
+      return Promise.reject(failure);
+    }
+    if (code === 302) {
+      location.href = baseURL + '/install';
+      return Promise.reject(qqgNormalizeError(response));
+    }
+    if (body && body.rule) {
+      try { qqgStorageSet('localStorage', 'menuList', JSON.stringify(body.rule)); } catch (e) {}
+    }
+    return response;
+  }, function (error) {
+    if (error && error.response && Number(error.response.status) === 401) {
+      var authResponse = Object.assign({}, error.response, {config: error.response.config || error.config});
+      return unauthorized(authResponse);
+    }
+    if (error && error.response && Number(error.response.status) === 302) location.href = baseURL + '/install';
+    var normalized = qqgNormalizeError(error);
+    if (error && error.response && Number(error.response.status) === 500) qqgNotifyError(normalized);
+    // Do not navigate away, repeat a write, or turn an HTTP error into a successful response.
+    return Promise.reject(normalized);
+  });
+  window.Axios = Axios;
+})();

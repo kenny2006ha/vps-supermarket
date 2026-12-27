@@ -1,12 +1,12 @@
 1 https://bandwagonhost.com/cart.php?a=add&pid=45 -> 200 83755
 2 https://bandwagonhost.com/cart.php?a=add&pid=88 -> 200 83755
 3 https://bytevirt.com/ -> 200 1825439
-4 https://bytevirt.com/cart.php?language=chinese-as&a=confproduct&i=0 -> 403 5203
-5 https://clients.zgovps.com/index.php?/cart/los-angeles-amd-intel-vps/ -> 200 185737
+4 https://bytevirt.com/cart.php?language=chinese-as&a=confproduct&i=0 -> 403 5189
+5 https://clients.zgovps.com/index.php?/cart/los-angeles-amd-intel-vps/ -> 200 185735
 6 https://dedione.com/store/los-angeles-kvm-vps-cmin2-cuii -> 200 97408
 7 https://dedione.com/store/los-angeles-kvm-vps-cn2gia/20260705-lax-vps-cn2-1c1g10g-special-3588 -> 200 124777
 8 https://dedione.com/store/special-vps-plans/20260520-lax-vps-cn-2c2g40g-special-2599 -> 200 124777
-9 https://greencloudvps.com/billing/store/ssd-kvm-vps/kvmjp-3-softbank -> 403 5254
+9 https://greencloudvps.com/billing/store/ssd-kvm-vps/kvmjp-3-softbank -> 403 5233
 10 https://hello.cloudcone.com/christmas-2026-ssd-vps-sale -> 200 44780
 11 https://hello.cloudcone.com/christmas-2026-storage-vps-sale/ -> 200 44228
 12 https://www.qqg.net/cart/goods.htm?id=19 -> 200 49974
@@ -15,4 +15,9 @@
 15 https://dedione.com/store/los-angeles-kvm-vps-cn2gia -> 200 102749
 16 https://bandwagonhost.com/cart.php -> 200 83755
 17 https://greencloudvps.com/billing/store/budget-kvm-sale -> 200 310783
-18 https://www.dmit.io/cart.php -> 403 5206
+18 https://www.dmit.io/cart.php -> 403 5189
+19 https://www.qqg.net/cart/template/pc/qqg_net_v13/api/product.js -> 200 967
+20 https://www.qqg.net/cart/template/pc/qqg_net_v13/js/goods.js -> 200 31498
+21 https://www.qqg.net/clientarea/template/pc/qqg_net_v13/utils/request.js -> 200 7776
+22 https://www.qqg.net/clientarea/template/pc/qqg_net_v13/api/common.js -> 200 12877
+23 https://www.qqg.net/cart/goodsList.htm -> 200 55317

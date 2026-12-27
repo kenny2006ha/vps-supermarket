@@ -1,0 +1,601 @@
+/* QQG order r27 + perf r3 */
+/* Local-only diagnostics, enabled exclusively by ?qqg_perf=1. No telemetry is sent. */
+(function () {
+  var enabled = new URLSearchParams(location.search).get('qqg_perf') === '1';
+  var marks = [];
+  window.qqgGoodsMark = function (name) {
+    if (enabled) marks.push({name:name, ms:Math.round(performance.now())});
+  };
+  if (!enabled) return;
+  function start() {
+    var panel=document.createElement('details');
+    panel.id='qqg-goods-perf';panel.open=true;
+    panel.style.cssText='position:fixed;bottom:8px;left:8px;z-index:2147483647;background:#fff;color:#111;border:1px solid #777;padding:10px;max-width:90vw;max-height:48vh;overflow:auto;font:12px monospace;text-align:left';
+    var title=document.createElement('summary');title.textContent='商品加载诊断（仅本次测试显示，可折叠）';panel.appendChild(title);
+    var pre=document.createElement('pre');pre.style.whiteSpace='pre-wrap';panel.appendChild(pre);document.body.appendChild(panel);
+    var runs=0;
+    function update() {
+      var nav=performance.getEntriesByType('navigation')[0];
+      var lines=['以下时间均从本次导航开始计，单位 ms。正常客户不显示此面板。'];
+      if(nav)lines.push('HTML 首字节: '+Math.round(nav.responseStart)+' | HTML 接收完成: '+Math.round(nav.responseEnd)+' | DOM就绪: '+Math.round(nav.domContentLoadedEventEnd));
+      lines.push('\n阶段：'+marks.map(function(m){return m.name+'='+m.ms;}).join(' → '));
+      lines.push('\n接口/商品脚本：开始时间 | 耗时 | 等待响应 | 路径（不显示查询参数）');
+      performance.getEntriesByType('resource').filter(function(r){
+        var u=new URL(r.name,location.href);
+        return u.origin===location.origin && (u.pathname.indexOf('/console/v1/product')===0 || /\/mf_cloud\/|\/goods\.js$/.test(u.pathname));
+      }).forEach(function(r){
+        lines.push(Math.round(r.startTime)+' | '+Math.round(r.duration)+' | '+(r.requestStart?Math.round(r.responseStart-r.requestStart):'?')+' | '+new URL(r.name).pathname);
+      });
+      lines.push('\n最慢的 8 个脚本/样式资源：');
+      performance.getEntriesByType('resource').filter(function(r){return r.initiatorType==='script'||r.initiatorType==='link';}).sort(function(a,b){return b.duration-a.duration;}).slice(0,8).forEach(function(r){var u=new URL(r.name);lines.push(Math.round(r.duration)+' ms | '+u.host+u.pathname);});
+      pre.textContent=lines.join('\n');
+      if(++runs<120)setTimeout(update,500);
+    }
+    update();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+// QQG r24: optional cart-count observation must not abort startup.
+try {
+  var qqgStorage = window.localStorage;
+  var orignalSetItem = qqgStorage.setItem;
+  if (!window.__qqgGoodsStorageR24) {
+    qqgStorage.setItem = function (key, newValue) {
+      var result = orignalSetItem.apply(this, arguments);
+      var setItemEvent = new Event("setItemEvent");
+      setItemEvent.newValue = newValue;
+      window.dispatchEvent(setItemEvent);
+      return result;
+    };
+    window.__qqgGoodsStorageR24 = true;
+  }
+} catch (_) {}
+// QQG r2: one-shot use of a read started early in <head>; any miss or failure falls back.
+function qqgEarlyRead(kind, params, fallback, active) {
+  function normal() {
+    if (active && !active()) return Promise.reject(new Error("Configuration attempt superseded"));
+    return fallback();
+  }
+  if (active && !active()) return normal();
+  var early = window.__qqgEarlyR2;
+  var pending = null;
+  try { pending = early && typeof early.take === "function" ? early.take(kind, params) : null; } catch (_) { pending = null; }
+  return pending ? pending.catch(normal) : normal();
+}
+(function (window, undefined) {
+  // An older cached request.js has no getter. Its iframe credential is captured once at startup.
+  let frameToken = "";
+  try {
+    if (window.self !== window.top && location.pathname.split("/").pop() === "goods_iframe.htm")
+      frameToken = new URLSearchParams(location.search).get("iframe_token") || "";
+  } catch (_) {}
+  function requestIdentity() {
+    if (typeof Axios.qqgRequestIdentity === "function") {
+      const identity = Axios.qqgRequestIdentity();
+      return JSON.stringify([identity.token, identity.language]);
+    }
+    function stored(key) { try { return window.localStorage.getItem(key) || ""; } catch (_) { return ""; } }
+    const token = frameToken || stored("jwt");
+    let language = token ? "" : stored("lang");
+    if (!token && !language) {
+      try { language = getBrowserLanguage(); } catch (_) {}
+      language = language || "zh-cn";
+    }
+    return JSON.stringify([token, language]);
+  }
+  // Start after parser scripts are ready; do not wait for images or widgets.
+  var qqgGoodsStarted = false;
+  function startGoods() {
+    if (qqgGoodsStarted) return;
+    qqgGoodsStarted = true;
+    const template = document.getElementsByClassName("goods")[0];
+    Vue.prototype.lang = window.lang;
+    window.addEventListener("setItemEvent", function (e) {
+      if (e.newValue && String(e.newValue).indexOf("cartNum") !== -1) {
+        vm._data.shoppingCarNum = e.newValue.split("-")[1] * 1;
+      }
+    });
+    const vm = new Vue({
+      components: {
+        asideMenu,
+        topMenu,
+        pagination,
+      },
+      created() {
+        const params = getUrlParams();
+        if (params.token) {
+          localStorage.setItem("jwt", params.token);
+        }
+        this.id = params.id;
+        // 公共设置有可能因首次访问或清理缓存而不存在，不能让配置页直接中断。
+        this.commonData = this.readCommonData();
+      },
+      mounted() {
+        if (window.self !== window.top) {
+          this.isIfram = true;
+        }
+        this.getList();
+      },
+      beforeDestroy() {
+        this._qqgDisposed = true;
+        ++this._qqgConfigGeneration;
+        ++this._qqgSwitchGeneration;
+        if (this._qqgConfigCancel) this._qqgConfigCancel.cancel("Page disposed");
+        if (this._qqgModule && !this._qqgModule._isDestroyed) this._qqgModule.$destroy();
+      },
+      updated() {
+        this.revealPage();
+      },
+      computed: {
+        calcProductGroup() {
+          // fillterKey 过滤关键字 secProductGroupList
+          const key = String(this.fillterKey || "").trim().toLowerCase();
+          const groups = Array.isArray(this.secProductGroupList) ? this.secProductGroupList : [];
+          return groups.filter(item => item && typeof item === "object" && Array.isArray(item.goodsList)).map(item => {
+            const goods = item.goodsList.filter(good => good && typeof good === "object" &&
+              String(good.name || "").toLowerCase().indexOf(key) !== -1);
+            return Object.assign({}, item, {goodsList: goods});
+          }).filter(item => item.goodsList.length);
+        },
+      },
+      data() {
+        return {
+          id: "",
+          isIfram: false,
+          shoppingCarNum: 0,
+          fillterKey: "",
+          params: {
+            page: 1,
+            limit: 20,
+            pageSizes: [20, 50, 100],
+            total: 200,
+            orderby: "id",
+            sort: "desc",
+            keywords: "",
+          },
+          commonData: {},
+          content: "",
+          loadError: false,
+          configLoading: true,
+          loadErrorTitle: "配置暂时无法加载",
+          loadErrorMessage: "请重新加载产品配置；不会影响购物车、价格或库存。",
+          loadErrorRetry: "重新加载",
+          productInfo: {},
+          secProductGroupList: [],
+          switchLoading: false,
+          switchLoaded: false,
+          switchError: false,
+        };
+      },
+      filters: {
+        formateTime(time) {
+          if (time && time !== 0) {
+            return formateDate(time * 1000);
+          } else {
+            return "--";
+          }
+        },
+      },
+      methods: {
+        readCommonData() {
+          try {
+            const raw = localStorage.getItem("common_set_before");
+            const data = raw ? JSON.parse(raw) : {};
+            return data && typeof data === "object" ? data : {};
+          } catch (error) {
+            return {};
+          }
+        },
+        revealPage() {
+          const loader = document.getElementById("mainLoading");
+          const page = document.getElementsByClassName("goods")[0];
+          if (loader) loader.style.display = "none";
+          if (page) page.style.display = "block";
+        },
+        errorCopy() {
+          let english = false;
+          try { english = localStorage.getItem("lang") === "en-us" || localStorage.getItem("qqg-language") === "en"; }
+          catch (_) { english = /^en/i.test(navigator.language || ""); }
+          return english ? {
+            title: "Configuration could not be loaded",
+            message: "Please load this product configuration again. Cart, pricing, and inventory are unchanged.",
+            retry: "Reload configuration"
+          } : {
+            title: "配置暂时无法加载",
+            message: "请重新加载产品配置；不会影响购物车、价格或库存。",
+            retry: "重新加载"
+          };
+        },
+        // R23.7: do not dismiss the independent recovery card until the Vue error UI exists.
+        errorPanelUsable() {
+          const page = document.getElementsByClassName("goods")[0];
+          const panel = page && page.querySelector(".qqg-config-error");
+          const retry = panel && panel.querySelector("button:not([disabled]), a[href]");
+          const visible = (node) => {
+            if (!node || node.nodeType !== 1 || !document.documentElement.contains(node)) return false;
+            const rect = node.getBoundingClientRect();
+            if (!(rect.width > 0 && rect.height > 0)) return false;
+            for (let current = node; current && current.nodeType === 1; current = current.parentElement) {
+              const style = window.getComputedStyle(current);
+              if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse" || Number(style.opacity) === 0 || style.pointerEvents === "none") return false;
+            }
+            return true;
+          };
+          return !!(visible(page) && visible(panel) && visible(retry) && !retry.disabled &&
+            retry.getAttribute("aria-disabled") !== "true" && String(retry.textContent || "").trim());
+        },
+        // R23.8: readiness means visible content after Vue has patched aria-busy.
+        configUIVisible(page, target, module) {
+          const visible = (node, layout) => {
+            if (!node || node.nodeType !== 1 || !document.documentElement.contains(node)) return false;
+            if (layout) {
+              const rect = node.getBoundingClientRect();
+              if (!(rect.width > 0 && rect.height > 0)) return false;
+            }
+            for (let current = node; current && current.nodeType === 1; current = current.parentElement) {
+              const style = window.getComputedStyle(current);
+              if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse" || Number(style.opacity) === 0) return false;
+            }
+            return true;
+          };
+          // Other server modules retain their original asynchronous rendering contract.
+          return visible(page, true) && visible(target, !!module) && (!module || visible(module.$el, true));
+        },
+        showLoadError() {
+          const runtime = window.QQGOrderRuntime;
+          const generation = this._qqgConfigGeneration;
+          const fallback = () => { if (runtime) runtime.fail("scripts"); };
+          const copy = this.errorCopy();
+          this.loadErrorTitle = copy.title;
+          this.loadErrorMessage = copy.message;
+          this.loadErrorRetry = copy.retry;
+          this.loadError = true;
+          this.configLoading = false;
+          try {
+            this.revealPage();
+            this.$nextTick(() => {
+              if (this._qqgDisposed || generation !== this._qqgConfigGeneration) return;
+              try {
+                if (this.errorPanelUsable()) { if (runtime) runtime.handled(); }
+                else fallback();
+              } catch (_) { fallback(); }
+            });
+          } catch (_) { fallback(); }
+        },
+        mountConfigContent(content, initialProduct, generation) {
+          const target = document.querySelector(".config-box .content");
+          if (!target) throw new Error("Missing product configuration container");
+          target.style.visibility = "hidden";
+          const holder = document.createElement("div");
+          holder.innerHTML = content;
+          const scripts = Array.from(holder.querySelectorAll("script"));
+          // Apply the same release version to the fallback module's language and controller.
+          let moduleVersioned = false;
+          scripts.forEach(script => {
+            const source = script.getAttribute("src");
+            if (!source) return;
+            const resource = new URL(source, location.href);
+            if (resource.origin === location.origin && (
+                resource.pathname === "/plugins/server/mf_cloud/template/clientarea/pc/qqg_net_v13/lang/index.js" ||
+                resource.pathname === "/plugins/server/mf_cloud/template/clientarea/pc/qqg_net_v13/js/mf_cloud.js")) {
+              resource.searchParams.set("qqg_compat", "20261116r234");
+              script.setAttribute("src", resource.pathname + resource.search + resource.hash);
+              moduleVersioned = true;
+            }
+          });
+          if (moduleVersioned) content = holder.innerHTML;
+          const expected = [
+            "/plugins/server/mf_cloud/template/clientarea/pc/qqg_net_v13/api/mf_cloud.js",
+            "/plugins/server/mf_cloud/template/clientarea/pc/qqg_net_v13/lang/index.js",
+            "/plugins/server/mf_cloud/template/clientarea/pc/qqg_net_v13/js/mf_cloud.js"
+          ];
+          const supported = scripts.length === expected.length && scripts.every((script, index) => {
+            if (!script.getAttribute("src") || script.type && script.type !== "text/javascript" && script.type !== "application/javascript") return false;
+            const url = new URL(script.getAttribute("src"), location.href);
+            return url.origin === location.origin && url.pathname === expected[index] && !script.hasAttribute("integrity") && !script.hasAttribute("nomodule");
+          });
+          if (!supported || !(window.jQuery || window.$)) {
+            if (window.jQuery || window.$) {
+              $.ajaxSetup({ cache: true });
+              $(target).empty().append(content);
+            } else {
+              if (scripts.length) throw new Error("Required template script loader is unavailable");
+              target.innerHTML = content;
+            }
+            return Promise.resolve();
+          }
+          // Keep other server modules on their original loading path.
+          scripts.forEach(script => script.remove());
+          $(target).empty().append(holder.innerHTML);
+          window.qqgGoodsMark("template_inserted");
+          if (!window.qqgMfCloudBundleV3Pending) {
+            window.qqgMfCloudBundleV3Pending = new Promise((resolve, reject) => {
+              const script = document.createElement("script");
+              let settled = false;
+              const finish = (error) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                script.onload = script.onerror = null;
+                if (error) { script.remove(); reject(error); } else { resolve(); }
+              };
+              const timer = setTimeout(() => finish(new Error("Product module load timed out")), 30000);
+              script.setAttribute("data-cfasync", "false");
+              script.async = true;
+              script.src = (window.__qqgEarlyR2 && window.__qqgEarlyR2.bundleUrl) || "/plugins/server/mf_cloud/template/clientarea/pc/qqg_net_v13/js/qqg-mf-cloud-bundle-20260911-v3.js?v=qqg-r23-4-20261116-perf-r4-861";
+              script.onload = () => finish(typeof window.qqgMfCloudStartV3 === "function" ? null : new Error("Product module unavailable"));
+              script.onerror = () => finish(new Error("Product module download failed"));
+              document.head.appendChild(script);
+            });
+            window.qqgMfCloudBundleV3Pending.catch(() => { window.qqgMfCloudBundleV3Pending = null; });
+          }
+          return window.qqgMfCloudBundleV3Pending.then(() => {
+            window.qqgGoodsMark("bundle_ready");
+            if (this._qqgDisposed || generation !== this._qqgConfigGeneration) return false;
+            if (initialProduct && initialProduct.current && !initialProduct.current())
+              throw new Error("Configuration request identity changed");
+            this._qqgModule = window.qqgMfCloudStartV3(initialProduct);
+            // Vue can return a comment $el after a render failure; it is not a usable product UI.
+            if (!this._qqgModule || !this._qqgModule.$el || this._qqgModule.$el.nodeType !== 1 ||
+                !document.documentElement.contains(this._qqgModule.$el) || !target.contains(this._qqgModule.$el))
+              throw new Error("Product module did not mount");
+            return this._qqgModule;
+          });
+        },
+        getList(retriedIdentity) {
+          const self = this;
+          const generation = this._qqgConfigGeneration = (this._qqgConfigGeneration || 0) + 1;
+          const active = () => !self._qqgDisposed && generation === self._qqgConfigGeneration;
+          if (this._qqgConfigCancel) this._qqgConfigCancel.cancel("Replaced configuration request");
+          if (this._qqgModule && !this._qqgModule._isDestroyed) this._qqgModule.$destroy();
+          this._qqgModule = null;
+          const cancel = typeof axios !== "undefined" && axios.CancelToken ? axios.CancelToken.source() : null;
+          this._qqgConfigCancel = cancel;
+          const runtime = window.QQGOrderRuntime;
+          const params = { id: this.id, flag: this.isIfram };
+          this.loadError = false;
+          this.configLoading = true;
+          const configTarget = document.querySelector(".config-box .content");
+          if (configTarget) configTarget.style.visibility = "hidden";
+          if (runtime) runtime.stage();
+          if (!params.id) {
+            this.showLoadError();
+            return Promise.resolve(false);
+          }
+          window.qqgGoodsMark("config_request_start");
+          const bounded = (promise, ms) => runtime ? runtime.timeout(promise, ms) : promise;
+          const identity = requestIdentity();
+          const sameIdentity = () => identity === requestIdentity();
+          const canRead = () => active() && sameIdentity();
+          const checkIdentity = () => {
+            if (!sameIdentity()) throw new Error("Configuration request identity changed");
+          };
+          const initialProduct = {
+            current: canRead,
+            id: this.id,
+            // QQG r2: reuse the matching read the page head already started, if any.
+            request: bounded(Promise.resolve().then(() => qqgEarlyRead("product", { id: params.id },
+              () => apiProductDetail({ id: params.id }), canRead)), 20000).catch(() => null)
+          };
+          this._qqgSwitchProduct = {meta: initialProduct, started: Date.now()};
+          const request = Promise.resolve().then(() => qqgEarlyRead("config", params, () => getOrederConfig(params, {
+            timeout: 20000,
+            cancelToken: cancel ? cancel.token : undefined
+          }), canRead));
+          return bounded(request, 20000).then(function (res) {
+            if (!active()) return false;
+            checkIdentity();
+            window.qqgGoodsMark("config_html_ready");
+            const body = res && res.data;
+            if (!body || typeof body !== "object" || Array.isArray(body) ||
+                (typeof body.status !== "number" && typeof body.status !== "string") ||
+                Number(body.status) !== 200 || !body.data || typeof body.data !== "object" || Array.isArray(body.data))
+              throw new Error("Invalid product configuration response");
+            const data = body.data;
+            const content = typeof data.content === "string" ? data.content : "";
+            if (!content || !content.trim()) throw new Error("Empty product configuration response");
+            self.content = content;
+            return new Promise((resolve, reject) => {
+              self.$nextTick(function () {
+                if (!active()) { resolve(false); return; }
+                try {
+                  checkIdentity();
+                  if (runtime) runtime.stage();
+                  Promise.resolve(self.mountConfigContent(content, initialProduct, generation)).then(() => {
+                    if (!active()) { resolve(false); return; }
+                    const mountedModule = self._qqgModule;
+                    try {
+                      self.$nextTick(function () {
+                        if (!active()) { resolve(false); return; }
+                        try {
+                          checkIdentity();
+                          const page = document.getElementsByClassName("goods")[0];
+                          const target = document.querySelector(".config-box .content");
+                          // Recheck at commit: Vue or an extension may have replaced the DOM since mounting.
+                          if (!page || !target || target !== configTarget ||
+                              !document.documentElement.contains(page) || !document.documentElement.contains(target) ||
+                              !page.contains(target)) throw new Error("Product configuration container disappeared");
+                          if (mountedModule && (self._qqgModule !== mountedModule || !mountedModule.$el ||
+                              mountedModule.$el.nodeType !== 1 || !document.documentElement.contains(mountedModule.$el) ||
+                              !target.contains(mountedModule.$el))) throw new Error("Product module disappeared before render");
+                          self.configLoading = false;
+                          target.style.visibility = "visible";
+                          self.revealPage();
+                          // The reactive aria-busy/visibility attributes update on the next Vue patch.
+                          self.$nextTick(function () {
+                            if (!active()) { resolve(false); return; }
+                            try {
+                              checkIdentity();
+                              if (document.getElementsByClassName("goods")[0] !== page ||
+                                  document.querySelector(".config-box .content") !== target || !page.contains(target) ||
+                                  (mountedModule && (self._qqgModule !== mountedModule || !mountedModule.$el || !target.contains(mountedModule.$el))) ||
+                                  !self.configUIVisible(page, target, mountedModule)) throw new Error("Product configuration is not visible");
+                              window.qqgGoodsMark("template_compiled_visible");
+                              if (runtime) runtime.rendered();
+                              resolve(true);
+                            } catch (error) { reject(error); }
+                          });
+                        } catch (error) { reject(error); }
+                      });
+                    } catch (error) { reject(error); }
+                  }, reject);
+                } catch (error) { reject(error); }
+              });
+            });
+          }).catch(function (error) {
+            if (!active()) return false;
+            // Retry once using fresh request headers. Repeated changes return to the normal retry UI.
+            if (!sameIdentity() && retriedIdentity !== true) return self.getList(true);
+            if (cancel) cancel.cancel("Configuration failed or timed out");
+            ++self._qqgConfigGeneration; // Late template/bundle callbacks cannot revive this attempt.
+            window.qqgGoodsMark("config_load_error");
+            self.showLoadError(error);
+            return false;
+          });
+        },
+        retryConfig() {
+          this.getList();
+        },
+        handleCommand(id) {
+          // 打开新页面 替换id
+          location.href = `goods.htm?id=${id}`;
+        },
+        switchActive(generation) {
+          return !this._qqgDisposed && generation === this._qqgSwitchGeneration;
+        },
+        switchRead(factory, generation) {
+          const isCurrent = () => this.switchActive(generation) && this._qqgSwitchIdentity === requestIdentity();
+          return Promise.resolve().then(() => {
+            if (!isCurrent()) throw new Error("Product switch superseded");
+            return factory();
+          }).then(response => {
+            if (!isCurrent()) throw new Error("Product switch superseded");
+            const body = response && response.data;
+            if (!body || typeof body !== "object" || Array.isArray(body) ||
+                (typeof body.status !== "number" && typeof body.status !== "string") ||
+                Number(body.status) !== 200 || !body.data || typeof body.data !== "object" || Array.isArray(body.data))
+              throw new Error("Invalid product switch response");
+            return body.data;
+          });
+        },
+        switchList(data) {
+          if (!Array.isArray(data.list) || data.list.some(item => !item || typeof item !== "object" ||
+              Array.isArray(item) || item.id == null || typeof item.name !== "string"))
+            throw new Error("Invalid product switch list");
+          return data.list;
+        },
+        ensureProductSwitch() {
+          const identity = requestIdentity();
+          if (this._qqgSwitchIdentity !== identity) {
+            this.switchLoading = this.switchLoaded = false;
+            this.productInfo = {};
+            this.secProductGroupList = [];
+          }
+          if (this.switchLoading || this.switchLoaded) return Promise.resolve();
+          this._qqgSwitchIdentity = identity;
+          const generation = this._qqgSwitchGeneration = (this._qqgSwitchGeneration || 0) + 1;
+          this.switchLoading = true;
+          this.switchError = false;
+          const pending = this.getGoodDetail(this.id, generation);
+          const runtime = window.QQGOrderRuntime;
+          // One deadline covers the whole catalogue, not a fresh timeout for every category.
+          const request = runtime ? runtime.timeout(pending, 20000) : pending;
+          return request.then(() => {
+            if (!this.switchActive(generation)) return;
+            this.switchLoaded = true;
+            this.switchLoading = false;
+          }, () => {
+            if (!this.switchActive(generation)) return;
+            ++this._qqgSwitchGeneration; // Late workers cannot overwrite a later retry.
+            this.switchError = true;
+            this.switchLoading = false;
+          });
+        },
+        getGoodDetail(id, generation) {
+          const read = () => {
+            const cached = this._qqgSwitchProduct;
+            const current = () => cached && String(cached.meta.id) === String(id) &&
+              cached.meta.current() && Date.now() - cached.started < 30000;
+            if (!current()) return apiProductDetail({id});
+            return cached.meta.request.then(response => {
+              if (!this.switchActive(generation) || this._qqgSwitchIdentity !== requestIdentity())
+                throw new Error("Product switch superseded");
+              const body = response && response.data;
+              const product = body && body.data && body.data.product;
+              if (current() && Number(body && body.status) === 200 && product &&
+                  String(product.id) === String(id) && product.product_group_id_first != null) return response;
+              return apiProductDetail({id});
+            });
+          };
+          return this.switchRead(read, generation).then(data => {
+            if (!this.switchActive(generation)) throw new Error("Product switch superseded");
+            if (!data.product || typeof data.product !== "object" || Array.isArray(data.product) ||
+                data.product.product_group_id_first == null) throw new Error("Invalid product group");
+            this.productInfo = data.product;
+            return this.getProductGroup_second(data.product.product_group_id_first, generation);
+          });
+        },
+        getProductGroup_second(id, generation) {
+          return this.switchRead(() => productGroupSecond(id), generation).then(data => {
+            if (!this.switchActive(generation)) throw new Error("Product switch superseded");
+            this.secProductGroupList = this.switchList(data).map(item => Object.assign({}, item, {goodsList: []}));
+            return this.getProductGoodList(generation);
+          });
+        },
+        getProductGoodList(generation) {
+          const queue = this.secProductGroupList.slice();
+          let failed = false;
+          const worker = () => {
+            if (!this.switchActive(generation)) return Promise.resolve();
+            const item = queue.shift();
+            if (!item) return Promise.resolve();
+            return this.switchRead(() => productGoods({page: 1, limit: 999999, id: item.id}), generation).then(data => {
+              if (!this.switchActive(generation)) throw new Error("Product switch superseded");
+              item.goodsList = this.switchList(data);
+            }).catch(() => { failed = true; }).then(worker);
+          };
+          return Promise.all([worker(), worker()]).then(() => {
+            if (failed || !this.switchActive(generation)) throw new Error("Product switch list incomplete");
+          });
+        },
+        // 每页展示数改变
+        sizeChange(e) {
+          this.params.limit = e;
+          this.params.page = 1;
+          // 获取列表
+        },
+        // 当前页改变
+        currentChange(e) {
+          this.params.page = e;
+        },
+
+        // 获取通用配置
+        getCommonData() {
+          this.commonData = this.readCommonData();
+
+        },
+      },
+    }).$mount(template);
+  }
+  // QQG r24: async language files and footer dependencies must be ready first.
+  function bootGoods() {
+    const runtime = window.QQGOrderRuntime;
+    if (!runtime) return; // Server-rendered recovery text remains readable.
+    runtime.ready(function () {
+      return typeof Vue === "function" && Vue.options && Vue.options.directives &&
+        Vue.options.directives.plugin && Vue.options.directives.copy && Vue.options.directives.time &&
+        window.lang && typeof window.lang === "object" &&
+        typeof asideMenu !== "undefined" && typeof topMenu !== "undefined" &&
+        typeof pagination !== "undefined" && typeof eventCode !== "undefined" &&
+        typeof customGoods !== "undefined" && typeof discountCode !== "undefined" &&
+        typeof getUrlParams === "function" && typeof getOrederConfig === "function" &&
+        typeof apiProductDetail === "function" && typeof Axios !== "undefined" &&
+        !!(window.jQuery || window.$);
+    }).then(function () {
+      try { startGoods(); } catch (_) { runtime.fail("scripts"); }
+    }, function () {});
+  }
+  // The runtime checks parsed DOM and required dependencies, not optional widgets.
+  bootGoods();
+})(window);

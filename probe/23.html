@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en" theme="default" id="addons_js" data-qqg-host-transfer="legacy-admin-only" addons_js='[{"id":17,"name":"IdcsmartRenew","title":"\u7eed\u8d39","url":""},{"id":18,"name":"IdcsmartRefund","title":"\u9000\u6b3e","url":""},{"id":19,"name":"IdcsmartFileDownload","title":"\u6587\u4ef6\u4e0b\u8f7d","url":""},{"id":20,"name":"PromoCode","title":"\u4f18\u60e0\u7801\u63d2\u4ef6(\u57fa\u7840\u7248)","url":""},{"id":21,"name":"IdcsmartNews","title":"\u65b0\u95fb\u4e2d\u5fc3","url":""},{"id":22,"name":"IdcsmartCertification","title":"\u5b9e\u540d\u8ba4\u8bc1","url":""},{"id":24,"name":"IdcsmartSshKey","title":"SSH\u5bc6\u94a5","url":""},{"id":25,"name":"QqgPayout","title":"QQG \u63d0\u73b0","url":""},{"id":26,"name":"IdcsmartHelp","title":"\u5e2e\u52a9\u4e2d\u5fc3","url":""},{"id":27,"name":"IdcsmartTicket","title":"\u7528\u6237\u5de5\u5355","url":""},{"id":29,"name":"IdcsmartCloud","title":"\u9b54\u65b9\u4e91\u7ba1\u7406","url":""},{"id":30,"name":"IdcsmartAnnouncement","title":"\u516c\u544a\u4e2d\u5fc3","url":""},{"id":42,"name":"AbnormalInspectionRecords","title":"\u5f02\u5e38\u5de1\u67e5\u8bb0\u5f55","url":""},{"id":43,"name":"ProductRelatedLimit","title":"\u5546\u54c1\u5173\u8054\u9650\u8d2d\/\u7eed\u8d39","url":""},{"id":44,"name":"IdcsmartWebhook","title":"Webhook","url":""},{"id":45,"name":"IdcsmartVoucher","title":"\u4ee3\u91d1\u5238\u63d2\u4ef6","url":""},{"id":46,"name":"IdcsmartStatistics","title":"\u7edf\u8ba1\u4fe1\u606f","url":""},{"id":47,"name":"ClientCare","title":"\u6d88\u606f\u901a\u77e5","url":""},{"id":48,"name":"ProductNumLimit","title":"\u5546\u54c1\u9650\u8d2d","url":""},{"id":51,"name":"HostTransfer","title":"\u4ea7\u54c1\u8f6c\u79fb","url":""},{"id":52,"name":"ClientCustomField","title":"\u7528\u6237\u8be6\u60c5\u81ea\u5b9a\u4e49\u5b57\u6bb5","url":""},{"id":53,"name":"ProductCashback","title":"\u5546\u54c1\u8fd4\u73b0","url":""},{"id":54,"name":"NoticeSendMerge","title":"\u901a\u77e5\u53d1\u9001\u5408\u5e76","url":""},{"id":55,"name":"CycleArtificialOrder","title":"\u5468\u671f\u4eba\u5de5\u8ba2\u5355","url":""},{"id":57,"name":"EventPromotion","title":"\u6d3b\u52a8\u4fc3\u9500\u63d2\u4ef6","url":""},{"id":58,"name":"FlowPacket","title":"\u6d41\u91cf\u5305","url":""},{"id":59,"name":"IdcsmartSale","title":"\u9500\u552e\u7ba1\u7406","url":""},{"id":60,"name":"ManualResource","title":"\u624b\u52a8\u8d44\u6e90\u7ba1\u7406","url":""},{"id":64,"name":"QqgReferral","title":"QQG \u63a8\u4ecb\u8ba1\u5212","url":""},{"id":67,"name":"QqgTier","title":"QQG \u4f1a\u5458\u7b49\u7ea7","url":""},{"id":73,"name":"ScrubbingCenter","title":"\u6e05\u6d17\u4e2d\u5fc3","url":""},{"id":74,"name":"ProductBatchManager","title":"\u5546\u54c1\u6279\u91cf\u7ba1\u7406","url":""},{"id":76,"name":"QqgAdManager","title":"\u5e7f\u544a\u63a8\u5e7f\u7ba1\u7406","url":""},{"id":78,"name":"QqgRegisterGuard","title":"\u6ce8\u518c\u90ae\u7bb1\u62e6\u622a","url":""}]'>
+
+<head><script data-qqg-inline-transport="20261125-r5" data-qqg-dcim-form="20261125-r2a" data-cfasync="false">/* QQG DCIM text-only transport compatibility, 20261125-r2a.
+ * Server-side multipart/file upload rejection remains unchanged.
+ */
+(function (w) {
+  'use strict';
+  if (w.__qqgDcimTextFormR2) return;
+  var version = '20261125-r2a';
+  var type = 'application/x-www-form-urlencoded;charset=UTF-8';
+  var denied = 'QQG_UPLOAD_DISABLED: file uploads are disabled';
+  if (!w.FormData || !w.URL || !w.URLSearchParams || !w.WeakMap) return;
+
+  function target(method, address) {
+    if (String(method || 'GET').toUpperCase() !== 'POST') return false;
+    try {
+      var url = new w.URL(address, w.document.baseURI || w.location.href);
+      return url.origin === w.location.origin && !url.username && !url.password &&
+        /^\/(?:index\.php\/)?(?:(?:console|mghgmtiu|admin)\/v1\/)?toplink_dcim(?:_downstream)?\/jsonrpc\/?$/.test(url.pathname);
+    } catch (e) { return false; }
+  }
+
+  function encode(body) {
+    if (!(body instanceof w.FormData)) return null;
+    var text = new w.URLSearchParams();
+    body.forEach(function (value, name) {
+      // Never stringify a File/Blob, even an empty file, into a text field.
+      if (typeof value !== 'string') throw new TypeError(denied);
+      text.append(name, value);
+    });
+    return text.toString();
+  }
+
+  if (typeof w.fetch === 'function' && w.Headers) {
+    var fetch = w.fetch;
+    w.fetch = function (input, options) {
+      var req = w.Request && input instanceof w.Request;
+      var address = req ? input.url : input;
+      var method = options && options.method || (req ? input.method : 'GET');
+      if (options && target(method, address) && options.body instanceof w.FormData) {
+        var body;
+        try { body = encode(options.body); }
+        catch (error) { return Promise.reject(error); }
+        var next = Object.assign({}, options);
+        next.headers = new w.Headers(options.headers || (req ? input.headers : undefined));
+        next.headers.set('Content-Type', type);
+        next.body = body;
+        return fetch.call(this, input, next);
+      }
+      return fetch.apply(this, arguments);
+    };
+  }
+
+  if (w.XMLHttpRequest) {
+    var states = new w.WeakMap();
+    var prototype = w.XMLHttpRequest.prototype;
+    var open = prototype.open;
+    var setHeader = prototype.setRequestHeader;
+    var send = prototype.send;
+
+    prototype.open = function (method, address) {
+      states.delete(this);
+      var result = open.apply(this, arguments);
+      if (target(method, address)) states.set(this, { contentTypes: [], sent: false });
+      return result;
+    };
+
+    prototype.setRequestHeader = function (name, value) {
+      var state = states.get(this);
+      if (state && !state.sent && this.readyState === 1 && String(name).toLowerCase() === 'content-type') {
+        // Retain the original type for requests that do not need conversion.
+        // Validate now, as native setRequestHeader does, rather than at send().
+        if (w.Headers) new w.Headers([[String(name), String(value)]]);
+        state.contentTypes.push([name, value]);
+        return;
+      }
+      return setHeader.apply(this, arguments);
+    };
+
+    prototype.send = function (body) {
+      var state = states.get(this);
+      if (!state || state.sent || this.readyState !== 1) return send.apply(this, arguments);
+      var converted = encode(body);
+      if (converted !== null) {
+        setHeader.call(this, 'Content-Type', type);
+        body = converted;
+      } else {
+        var self = this;
+        state.contentTypes.forEach(function (header) { setHeader.apply(self, header); });
+      }
+      state.sent = true;
+      return send.call(this, body);
+    };
+  }
+  w.__qqgDcimTextFormR2 = version;
+}(window));</script>
+
+
+<!-- QQG mobile edge r27 -->
+
+
+<script async src="/plugins/addon/qqg_ad_manager/attribution.js?v=20261115r18" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<!-- QQG_X_PIXEL_20261104_R15 -->
+<script async src="/plugins/addon/qqg_ad_manager/x-pixel.js?v=20261115r22" data-x-mode="notice" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+    <title>产品与套餐列表｜QQG.NET</title>
+    <link rel="icon" href="/favicon.ico">
+    <script src="/static/qqg/browser-compat-r34.js?v=20261114r34" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+    <!-- 公共 -->
+    <script type="7862a1744df8d1976cbff6be-text/javascript">
+        var url = "/clientarea/template/pc/qqg_net_v13/"
+        var system_version = "10.7.2"
+    </script>
+
+    <!-- 模板样式 -->
+    <link rel="stylesheet" href="/clientarea/template/pc/qqg_net_v13/css/common/reset.css?v=10.7.2">
+
+    <script src="/clientarea/template/pc/qqg_net_v13/theme/index.js?v=20260728-20" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+
+    <link rel="stylesheet" href="/clientarea/template/pc/qqg_net_v13/css/common/common.css?v=10.7.2">
+    <link rel="stylesheet" href="/upload/common/iconfont/iconfont.css?v=10.7.2">
+
+
+    <script src="/clientarea/template/pc/qqg_net_v13/js/common/vue.js?v=20260728-20" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+    <script src="/clientarea/template/pc/qqg_net_v13/js/common/element.js?v=20260728-20" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+
+
+    <script src="/clientarea/template/pc/qqg_net_v13/utils/util.js?v=qqg-availability-20261030-r5&qqg_compat=20261114r34" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+    <script src="/clientarea/template/pc/qqg_net_v13/lang/index.js?v=20260728-20&qqg_compat=20261114r34&qqg_coupon=20261027-coupon-r3-cn2-650&qqg_order=20261110r30" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+    <script src="/clientarea/template/pc/qqg_net_v13/js/common/common.js?v=qqg-availability-20261030-r5" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<!-- 页面独有样式 -->
+<link rel="stylesheet" href="/cart/template/pc/qqg_net_v13/css/goodsList.css?v=10.7.2">
+<link rel="stylesheet" href="/cart/template/pc/qqg_net_v13/css/qqg-catalog-v7.css?v=catalog-root-fix-20260821-1">
+<link rel="stylesheet" href="/static/qqg/store-v15.css?v=20260726-15">
+<link rel="stylesheet" href="/static/qqg/store-v16.css?v=20260726-16">
+<link rel="stylesheet" href="/static/qqg/store-v17.css?v=20260726-17">
+<link rel="stylesheet" href="/static/qqg/store-v18.css?v=20260726-18">
+<link rel="stylesheet" href="/static/qqg/store-v22.css?v=20260728-22">
+<!-- QQG r12: accessible server-rendered catalog reference (known categories only) -->
+<script type="application/json" id="qqg-catalog-seo-data">{"default_description":"浏览 QQG.NET 产品与套餐列表，按分类选择服务，并进入商品页查看配置选项和订购信息。","categories":{"1-23":{"title":"香港 CF 三网精品 · 流量计费 套餐｜$14.90/月起｜QQG.NET","description":"QQG.NET 香港 CF 三网精品 · 流量计费：官网列出 $14.90–$199.95/月；香港机房，在线选择并下单。本分类实际在售套餐、价格与库存以页面和结算页为准。"},"1-22":{"title":"香港-CF 国际 BGP 套餐｜优惠后 $11.99/月起｜QQG.NET","description":"QQG.NET 香港-CF 国际 BGP：官网列出 优惠后 $11.99–$99.90/月；香港机房，在线选择并下单。所列为使用优惠码 QQGNET5zc 后的价格。本分类实际在售套餐、价格与库存以页面和结算页为准。"},"7-15":{"title":"洛杉矶 BGP 年付特惠 套餐｜$10/年起｜QQG.NET","description":"QQG.NET 洛杉矶 BGP 年付特惠：官网列出 $10–$39/年；美国洛杉矶 LA2 机房，在线选择并下单。本分类实际在售套餐、价格与库存以页面和结算页为准。"},"5-19":{"title":"美国独立服务器 套餐｜$99/月起｜QQG.NET","description":"QQG.NET 美国独立服务器：官网列出 $99–$400/月；美国机房，在线选择并下单。本分类实际在售套餐、价格与库存以页面和结算页为准。"}}}</script><meta name="description" content="浏览 QQG.NET 产品与套餐列表，按分类选择服务，并进入商品页查看配置选项和订购信息。"><script data-qqg-upload-off="20261125-r1a" data-cfasync="false" src="/qqg-form-policy-20261125-r1a.js" defer></script></head>
+
+<body class="dy8-store-page dy8-catalog-page qqg-mobile-catalog-v5">
+  <!-- mounted之前显示 -->
+  <div id="mainLoading">
+    <div class="ddr ddr1"></div>
+    <div class="ddr ddr2"></div>
+    <div class="ddr ddr3"></div>
+    <div class="ddr ddr4"></div>
+    <div class="ddr ddr5"></div>
+  </div>
+  <div class="template">
+    <el-container>
+      <aside-menu @getruleslist="getRule"></aside-menu>
+      <el-container>
+        <top-menu></top-menu>
+        <el-main>
+          <header class="qqg-page-intro">
+            <div>
+              <span class="qqg-kicker">Cloud products</span>
+              <h1 v-text="lang.qqg_catalog_title">产品与套餐列表</h1>
+              <p>{{lang.qqg_catalog_desc}}</p>
+            </div>
+            <div class="qqg-head-actions">
+              <a href="/cart/shoppingCar.htm">{{lang.qqg_view_cart}}</a>
+              <a class="primary" href="/home.htm">{{lang.qqg_member_center}}</a>
+            </div>
+          </header>
+          <section class="qqg-coupon-banner" aria-label="QQG.NET 五折优惠">
+            <div class="qqg-coupon-copy">
+              <span class="qqg-coupon-kicker">LIMITED OFFER</span>
+              <strong>{{lang.qqg_offer_title}}</strong>
+              <small>{{lang.qqg_offer_desc}}</small>
+            </div>
+            <code>QQGNET5zc</code>
+            <button type="button" onclick="if (!window.__cfRLUnblockHandlers) return false; if(navigator.clipboard){navigator.clipboard.writeText('QQGNET5zc')}this.textContent=lang.qqg_copied;setTimeout(()=>this.textContent=lang.qqg_copy_code,1500)" data-cf-modified-7862a1744df8d1976cbff6be-="">{{lang.qqg_copy_code}}</button>
+          </section>
+
+          <!-- 自己的东西 -->
+          <div class="main-card">
+            <div v-if="commonData.cart_instruction == 1 && commonData.cart_instruction_content" class="cart-des"
+              v-html="commonData.cart_instruction_content">
+            </div>
+            <div class="main-title" v-else>{{lang.qqg_products_plans}}</div>
+            <div class="main-content-box">
+              <section class="dy-category-panel" aria-label="产品分类">
+                <div class="dy-category-row dy-primary-row">
+                  <span class="dy-row-title">{{lang.qqg_product_category}}</span>
+                  <div class="dy-primary-groups">
+                    <button type="button" v-for="item in first_group_list" :key="item.id"
+                      :class="{active: select_first_obj.id === item.id}"
+                      @click="select_first_obj.id = item.id; selectFirstType(item.id)">
+                      <i :class="qqgCategoryKind(item.name)">
+                        <svg v-if="qqgCategoryKind(item.name) === 'cloud'" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18h9.4a4.4 4.4 0 0 0 .3-8.8A5.7 5.7 0 0 0 6 8.3 4.9 4.9 0 0 0 7.2 18Z"/></svg>
+                        <svg v-if="qqgCategoryKind(item.name) === 'defense'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5.5 5.6v5.3c0 4.4 2.7 7.9 6.5 10.1 3.8-2.2 6.5-5.7 6.5-10.1V5.6L12 3Z"/><path d="m9.2 12 1.8 1.8 3.9-4"/></svg>
+                        <svg v-if="qqgCategoryKind(item.name) === 'dedicated'" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/><circle cx="16" cy="17" r="1"/></svg>
+                        <svg v-if="qqgCategoryKind(item.name) === 'multi'" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v3"/></svg>
+                      </i>
+                      <b>{{item.name}}</b>
+                    </button>
+                  </div>
+                </div>
+                <div class="dy-category-row dy-secondary-row">
+                  <span class="dy-row-title">{{qqgSelectedFirstName()}}</span>
+                  <div class="dy-secondary-groups" v-loading="secondLoading">
+                    <button type="button" v-for="item in second_group_list" :key="item.id"
+                      :class="{active: select_second_obj.id === item.id}"
+                      @click="select_second_obj.id = item.id; selectSecondType(item.id)">
+                      <i>{{qqgRegionIcon(item.name)}}</i><span>{{item.name}}</span>
+                    </button>
+                  </div>
+                  <div class="dy-search" v-if="!isDomain">
+                    <el-input :placeholder="lang.goods_search_placeholder" clearable v-model="searchValue"
+                      @keyup.enter.native="searchGoods"></el-input>
+                    <el-button type="primary" @click="searchGoods" :loading="searchLoading">{{lang.search}}</el-button>
+                  </div>
+                </div>
+              </section>
+              <div class="second-desc" v-if="select_second_obj.description">
+                <scroll-text mode="loop">
+                  {{select_second_obj.description}}
+                </scroll-text>
+              </div>
+              <div class="qqg-list-state-v5" v-if="(goodsError || categoryError) &amp;&amp; !goodSLoading &amp;&amp; !secondLoading" role="alert"><span v-text="'商品暂时无法加载，请重试。'"></span><button type="button" @click="qqgRetryCatalog">重新加载</button></div>
+              <div class="shopping-box" v-loading="goodSLoading">
+                <template v-if="!isDomain">
+                  <div class="no-goods" v-if="goodsList.length === 0 && !goodSLoading && !secondLoading && !goodsError && !categoryError">
+                    <el-empty :description="lang.no_goods"></el-empty>
+                  </div>
+                  <div v-else class="goods-list-div">
+                    <template v-for="(item,index) in goodsList">
+                      <div class="shopping-item"
+                        :data-qqg-product-id="item.id"
+                        :data-qqg-product-module="item.module || ''"
+                        :class="{
+                          'product-defense': String(item.name || '').includes('高防') || String(item.name || '').toLowerCase().includes('ddos'),
+                          'product-dedicated': String(item.name || '').includes('独立') || String(item.name || '').includes('物理'),
+                          'product-multi': String(item.name || '').includes('站群') || String(item.name || '').includes('多IP') || String(item.name || '').includes('多 IP')
+                        }">
+                        <div class="client-box" v-if="item.client_level_name && item.client_level_name !== ''">
+                          <span>{{lang.shoppingCar_tip_text15}}</span>
+                        </div>
+                        <div v-html="item.description" class="goods-description"></div>
+                        <div class="goods-content">
+                          <div class="goods-tag"
+                            v-if="item.pay_ontrial && (item.pay_ontrial && item.pay_ontrial.status) === 1 || item.aodun_firewall_product">
+                            <div class="tag-item" v-if="item.pay_ontrial && (item.pay_ontrial && item.pay_ontrial.status) === 1 ">
+                              {{lang.support_trial}}
+                            </div>
+                            <div class="tag-item" v-if="item.aodun_firewall_product">
+                              {{lang.firewall_text1}}
+                            </div>
+                          </div>
+                          <div class="goods-name" :class="{'sold-out':item.stock_control === 1 && item.qty <= 0}">
+                            <span class="dy-product-badge" :class="qqgCategoryKind(item.name)">
+                              <svg v-if="qqgCategoryKind(item.name) === 'cloud'" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 18h9.4a4.4 4.4 0 0 0 .3-8.8A5.7 5.7 0 0 0 6 8.3 4.9 4.9 0 0 0 7.2 18Z"/></svg>
+                              <svg v-if="qqgCategoryKind(item.name) === 'defense'" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5.5 5.6v5.3c0 4.4 2.7 7.9 6.5 10.1 3.8-2.2 6.5-5.7 6.5-10.1V5.6L12 3Z"/><path d="m9.2 12 1.8 1.8 3.9-4"/></svg>
+                              <svg v-if="qqgCategoryKind(item.name) === 'dedicated'" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/><circle cx="16" cy="17" r="1"/></svg>
+                              <svg v-if="qqgCategoryKind(item.name) === 'multi'" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 10v2h11v-2M12 12v3"/></svg>
+                            </span>
+                            <div class="goods-name-text">{{ item.name }}</div>
+                            <div class="qty-box" v-if="item.stock_control === 1">
+                              <span v-if="item.qty > 0">{{lang.stock}}：<span
+                                  class="stock-num">{{item.qty}}</span></span>
+                              <img src="/cart/template/pc/qqg_net_v13/img/sold_out.svg" alt=""
+                                v-else>
+                            </div>
+                          </div>
+                          <div class="goods-active">
+                            <template v-if="item.activeList.length > 0 || item.addon_coin === 1">
+                              <div class="active-name" v-if="item.addon_coin === 1">
+                                {{lang.coin_text10}}{{item.addon_coin_name}}
+                              </div>
+                              <template v-for="active in item.activeList">
+                                <el-popover placement="top-start" trigger="hover">
+                                  <div class="active-item">
+                                    <span v-if="active.type === 'percent'">{{lang.goods_text1}} {{active.value}}%</span>
+                                    <span v-if="active.type === 'reduce'"> {{lang.goods_text2}} {{active.full}}
+                                      {{lang.goods_text3}} {{active.value}}</span>
+                                  </div>
+                                  <div class="active-name" slot="reference">
+                                    {{active.name}}
+                                  </div>
+                                </el-popover>
+                              </template>
+                            </template>
+                            <template v-else>
+                              <div class="active-name" style="opacity: 0;">
+                                {{lang.subaccount_text55}}
+                              </div>
+                            </template>
+                          </div>
+                          <div class="dy-spec-grid">
+                            <div><i class="dy-spec-icon cpu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg></i><span><small>CPU</small><b>{{qqgSpec(item, 'cpu')}}</b></span></div>
+                            <div><i class="dy-spec-icon memory"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 10v4m4-4v4m4-4v4m4-4v4M6 17v2m4-2v2m4-2v2m4-2v2"/></svg></i><span><small>{{lang.qqg_memory}}</small><b>{{qqgSpec(item, 'memory')}}</b></span></div>
+                            <div><i class="dy-spec-icon disk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M5 9h14M7 15h4"/><circle cx="17" cy="15" r="1"/></svg></i><span><small>{{lang.qqg_disk}}</small><b>{{qqgSpec(item, 'disk')}}</b></span></div>
+                            <div><i class="dy-spec-icon speed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-8 12h7l-1 8 8-12h-7l1-8Z"/></svg></i><span><small>{{lang.qqg_bandwidth_protection}}</small><b>{{qqgSpec(item, 'speed')}}</b></span></div>
+                          </div>
+                          <div class="price-box">
+                            <div class="price-box-left">
+                              <span class="item-price">
+                                <span
+                                  class="item-price-prefix">{{commonData.currency_prefix}}</span>{{item.price_discounted || item.price}}<span
+                                  class="item-price-cycle">{{item.cycle ? '/' +  item.cycle : ''}}</span>
+                              </span>
+                              <span class="original-price"
+                                v-if="item.price_discounted && item.price != item.price_discounted">
+                                <span class="item-price-prefix">{{commonData.currency_prefix}}</span> {{item.price}}
+                              </span>
+                            </div>
+                            <el-button :disabled="item.stock_control === 1 && item.qty <= 0" class="buy-btn"
+                              type="primary" @click="goOrder(item)">{{lang.buy}}</el-button>
+                          </div>
+                        </div>
+                      </div>
+                    </template>
+                  </div>
+                </template>
+                <template v-else>
+                  <div class="domain-box">
+                    <div class="register-type">
+                      <span class="reg-ridio" :class="regType === '1' ? 'isActice' : ''"
+                        @click="regType = '1'">{{lang.template_text93}}</span>
+                      <template v-if="domainConfig.batch_search_domain === 1">
+                        <el-divider direction="vertical"></el-divider>
+                        <span class="reg-ridio" :class="regType === '2' ? 'isActice' : ''"
+                          @click="regType = '2'">{{lang.template_text94}}</span>
+                      </template>
+                    </div>
+                    <div class="domain-search" v-if="regType === '1'">
+                      <el-input :placeholder="lang.template_text92" v-model="domainInput" clearable
+                        @keyup.enter.native="handelDomainSearch">
+                        <div class="suffix-box" slot="append" @click="isShowSuffixBox = !isShowSuffixBox">
+                          {{selectSuffix}}
+                          <i class="el-icon-arrow-down select-btn"></i>
+                        </div>
+                      </el-input>
+                      <el-button class="search-button" @click="handelDomainSearch"
+                        :loading="isSearching">{{lang.template_text95}}</el-button>
+                      <div class="suffix-list" v-show="isShowSuffixBox">
+                        <div class="suffix-item" @click="handelSelectSuffix(item.suffix)"
+                          :class="selectSuffix === item.suffix ? 'suffix-active' : ''" v-for="item in suffixList"
+                          :key="item.suffix">{{item.suffix}}</div>
+                      </div>
+                    </div>
+                    <div class="batch-search-box" v-if="regType === '2'">
+                      <div class="batch-tips" v-loading="batchLoading">
+                        <el-input v-model="textarea2" resize="none" class="input-batch" type="textarea"
+                          :placeholder="`${lang.template_text106}\n${lang.template_text107}${domainConfig.number_limit}${lang.template_text108}${domainConfig.number_limit}${lang.template_text109}\n${lang.template_text110}\n${lang.template_text111}`">
+                        </el-input>
+                      </div>
+                      <div class="batch-btn">
+                        <div class="upload-btn" @click="isShowUpload = true">
+                          <svg t="1750672276335" class="icon" viewBox="0 0 1024 1024" version="1.1"
+                            xmlns="http://www.w3.org/2000/svg" p-id="10857" width="16" height="16">
+                            <path
+                              d="M938.855808 638.776382l0 270.299169c0 27.41028-22.210861 49.634444-49.621141 49.634444l-754.442728 0c-27.41028 0-49.647747-22.224164-49.647747-49.634444L85.144192 638.776382c0-27.41028 22.224164-49.634444 49.634444-49.634444s49.634444 22.224164 49.634444 49.634444l0 220.664725 655.17384 0L839.58692 638.776382c0-27.41028 22.224164-49.634444 49.634444-49.634444S938.855808 611.366102 938.855808 638.776382zM349.445764 351.817788l112.918769-115.288746 0 429.77837c0 27.411303 22.224164 49.634444 49.634444 49.634444 27.41028 0 49.634444-22.223141 49.634444-49.634444L561.633421 236.534158 674.547073 351.812671c9.722432 9.927093 22.591531 14.904455 35.470863 14.904455 12.524245 0 25.071002-4.716418 34.725896-14.172791 19.583011-19.184945 19.913539-50.608631 0.733711-70.190619L547.478026 80.195483c-9.335622-9.535167-22.116717-14.905478-35.46063-14.905478-13.338796 0-26.120914 5.370311-35.456536 14.900362L278.542924 282.3486c-19.184945 19.588127-18.86465 51.010791 0.722454 70.190619C298.847365 371.724163 330.271052 371.394658 349.445764 351.817788z"
+                              p-id="10858" fill="var(--color-primary)"></path>
+                          </svg>
+                          {{lang.template_text132}}
+                        </div>
+                        <el-button @click="batchSearchDomain" type="primary"
+                          :loading="batchLoading">{{lang.template_text112}}</el-button>
+                      </div>
+                    </div>
+                    <div class="domain-content">
+                      <div class="domain-left">
+                        <div class="domain-one" v-if="regType === '1'">
+                          <div class="domain-one-list" v-if="domainList.length !==0" v-loading="isSearching">
+                            <div class="search-title">
+                              <span>{{lang.template_text96}}</span>
+                              <span class="search-fillter is_select" @click="openFilter"><i
+                                  class="el-icon-search"></i>{{isShowFilrer ? lang.wx_tip15: lang.wx_tip14}}</span>
+                            </div>
+                            <div class="fillter-list" v-if="isShowFilrer && fillterDomainSuffix.length > 0">
+                              <div class="fillter-item" :class="{'is_select':selectFilterSuffix.includes(item)}"
+                                v-for="item in fillterDomainSuffix" :key="item" @click="handelFilterSuffix(item)">
+                                {{item}}
+                              </div>
+                            </div>
+                            <div class="domain-list">
+                              <div class="domain-item" v-for="(item,index) in calcDomainList" :key="index">
+                                <div class="item-left">
+                                  <span class="domain-name">{{item.name}}</span>
+                                  <span class="domain-status" v-if="item.avail === 0">{{lang.template_text97}}</span>
+                                  <span class="domain-status"
+                                    v-if="(item.avail === 1 || item.avail === -2) && item.description">{{item.description}}</span>
+                                </div>
+                                <div class="item-right">
+                                  <div class="premium-type" v-if="item.type && item.type === 'premium'">
+                                    {{lang.template_text98}}
+                                  </div>
+                                  <el-popover placement="bottom" trigger="hover" v-if="item.avail === 1">
+                                    <div class="pirce-box" slot="reference" v-loading="item.priceLoading">
+                                      <span class="now-price">{{commonData.currency_prefix}}<span
+                                          style="font-size: 0.18rem;  color: var(--color-price-text);">{{item.showPrice}}
+                                        </span><span style="color: #485169;">/{{lang.common_cloud_text112}}</span>
+                                      </span>
+                                      <i style="margin-left: 0.1rem;color: #F6F7FB;" class="el-icon-arrow-down"></i>
+                                    </div>
+                                    <div class="price-list">
+                                      <div class="price-item">
+                                        <div class="price-year"></div>
+                                        <div class="price-new">{{lang.template_text99}}</div>
+                                        <div class="price-renew">{{lang.template_text100}}</div>
+                                      </div>
+                                      <div class="price-item" v-for="items in item.priceArr" :key="items.buyyear">
+                                        <div class="price-year">{{items.buyyear}}{{lang.template_text101}}</div>
+                                        <div class="price-new">{{commonData.currency_prefix}}{{items.buyprice}}</div>
+                                        <div class="price-renew">{{commonData.currency_prefix}}{{items.renewprice}}
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </el-popover>
+                                  <el-button class="add-btn" type="primary" :plain="isAddCart(item)"
+                                    :disabled="isAddCart(item)" v-if="item.avail === 1 "
+                                    @click="addCart(item)">{{lang.template_text102}}
+                                  </el-button>
+                                  <div class="whois-box" v-if="item.avail === 0" @click="goWhois(item)">
+                                    {{lang.template_text103}}
+                                  </div>
+                                  <div v-if="item.avail === -1">{{lang.template_text104}}</div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          <template v-else>
+                            <div class="search-title">{{lang.template_text93}}</div>
+                            <div class="start-search" v-loading="isSearching">
+                              <img src="/clientarea/template/pc/qqg_net_v13/img/goodsList/search_domain.png" alt="">
+                              <p>{{lang.template_text105}}</p>
+                            </div>
+                          </template>
+                        </div>
+                        <div class="batch-box" v-else>
+                          <div class="batch-main">
+                            <template
+                              v-if="availList.length !== 0 || unavailList.length !==0 || faillList.length !== 0">
+                              <div class="search-title">{{lang.template_text113}}({{availList.length}})</div>
+                              <div class="avail-list" v-loading="batchLoading">
+                                <!-- 可注册域名 -->
+                                <el-checkbox-group v-model="batchCheckGroup" @change="handleBatchChange">
+                                  <div class="batch-item" v-for="(item,index) in availList" :key="index">
+                                    <div class="item-left">
+                                      <el-checkbox :label="item.name">
+                                        <span class="domain-name">{{item.name}}</span>
+                                      </el-checkbox>
+                                      <span class="domain-status"
+                                        v-if="item.avail === 0">{{lang.template_text114}}</span>
+                                      <span class="domain-status"
+                                        v-if="(item.avail === 1 || item.avail === -2) && item.description">{{item.description}}</span>
+                                    </div>
+                                    <div class="item-right">
+                                      <div class="premium-type" v-if="item.type && item.type === 'premium'">
+                                        {{lang.template_text115}}
+                                      </div>
+                                      <el-popover placement="bottom" trigger="hover" v-if="item.avail === 1">
+                                        <div class="pirce-box" slot="reference" v-loading="item.priceLoading">
+                                          <span class="now-price">{{commonData.currency_prefix}}<span
+                                              style="font-size: 0.18rem;  color: var(--color-price-text);">{{item.showPrice}}
+                                            </span><span style="color: #485169;">/{{lang.common_cloud_text112}}</span>
+                                          </span>
+                                          <i style="margin-left: 0.1rem;color: #F6F7FB;" class="el-icon-arrow-down"></i>
+                                        </div>
+                                        <div class="price-list">
+                                          <div class="price-item">
+                                            <div class="price-year"></div>
+                                            <div class="price-new">{{lang.template_text99}}</div>
+                                            <div class="price-renew">{{lang.template_text100}}</div>
+                                          </div>
+                                          <div class="price-item" v-for="items in item.priceArr" :key="items.buyyear">
+                                            <div class="price-year">{{items.buyyear}}{{lang.template_text101}}</div>
+                                            <div class="price-new">{{commonData.currency_prefix}}{{items.buyprice}}
+                                            </div>
+                                            <div class="price-renew">
+                                              {{commonData.currency_prefix}}{{items.renewprice}}
+                                            </div>
+                                          </div>
+                                        </div>
+                                      </el-popover>
+                                      <el-button class="add-btn" type="primary" :plain="isAddCart(item)"
+                                        :disabled="isAddCart(item)" v-if="item.avail === 1 "
+                                        @click="addCart(item)">{{lang.template_text102}}</el-button>
+                                    </div>
+                                  </div>
+                                </el-checkbox-group>
+                              </div>
+                              <div class="all-check" v-if="availList.length > 0">
+                                <el-checkbox :indeterminate="isBatchIndeterminate" v-model="isBatchAllCheck"
+                                  @change="handleBatchCheckAllChange">{{lang.template_text116}}</el-checkbox>
+                                <el-button @click="addAllCart" type="primary"
+                                  :loading="addAllLoading">{{lang.template_text117}}
+                                </el-button>
+                              </div>
+                              <el-collapse v-model="activeNames" v-loading="batchLoading">
+                                <el-collapse-item name="1" style="margin-top: 0.6rem;" v-show="unavailList.length > 0">
+                                  <template slot="title">
+                                    <div class="unavail-title">
+                                      <span>{{lang.template_text118}}({{unavailList.length}})</span>
+                                      <span class="open-text"
+                                        v-if="activeNames.includes('1')">{{lang.template_text119}}</span>
+                                      <span class="open-text" v-else>{{lang.template_text120}}</span>
+                                    </div>
+                                  </template>
+                                  <div class="unavail-list">
+                                    <div class="unavail-item" v-for="(item,index) in unavailList" :key="index">
+                                      <span class="unavail-name">{{item.name}}</span>
+                                      <span class="unavail-reason">{{item.reason}}</span>
+                                    </div>
+                                  </div>
+                                </el-collapse-item>
+                                <el-collapse-item name="2" style="margin-top: 0.4rem;" v-show="faillList.length > 0">
+                                  <template slot="title">
+                                    <div class="unavail-title">
+                                      <span>{{lang.template_text121}}({{faillList.length}})</span>
+                                      <span class="open-text"
+                                        v-if="activeNames.includes('2')">{{lang.template_text119}}</span>
+                                      <span class="open-text" v-else>{{lang.template_text120}}</span>
+                                    </div>
+                                  </template>
+                                  <div class="unavail-list">
+                                    <div class="unavail-item" v-for="(item,index) in faillList" :key="index">
+                                      <span class="unavail-name">{{item.name}}</span>
+                                      <span class="unavail-reason">{{item.reason}}</span>
+                                    </div>
+                                  </div>
+                                </el-collapse-item>
+                              </el-collapse>
+                            </template>
+                            <template v-else>
+                              <div class="search-title">{{lang.template_text94}}</div>
+                              <div class="batch-search" v-loading="batchLoading">
+                                <img src="/clientarea/template/pc/qqg_net_v13/img/goodsList/search_domain.png"
+                                  alt="">
+                                <p>{{lang.template_text122}}</p>
+                              </div>
+                            </template>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="domain-right">
+                        <div class="car-top">
+                          <span>
+                            {{lang.template_text123}}
+                          </span>
+                          <span class="clear-car" @click="deleteClearCart()">
+                            <svg t="1750669572885" class="icon" viewBox="0 0 1024 1024" version="1.1"
+                              xmlns="http://www.w3.org/2000/svg" p-id="9781" width="16" height="16">
+                              <path
+                                d="M895.398771 267.822944 671.950695 267.822944 671.950695 100.238145c0-46.261745-37.501958-83.792903-83.790889-83.792903l-167.583792 0c-46.287924 0-83.79391 37.531157-83.79391 83.792903l0 167.584799-223.445056 0c-61.698102 0-111.723535 50.024426-111.723535 111.723535l0 55.860257c0 41.398553 22.522722 77.540227 55.981082 96.841965 0.190299 56.371748-0.120825 280.654522-0.120825 377.979786 3.818059 112.787799 111.723535 111.723535 111.723535 111.723535l307.238966 0 0-0.872958 20.968111 0c2.225187 0.568883 4.557103 0.872958 6.961514 0.872958s4.736326-0.304075 6.961514-0.872958l181.59341 0c2.225187 0.568883 4.557103 0.872958 6.961514 0.872958s4.735319-0.304075 6.960507-0.872958l132.69366 0c0 0 107.902455 1.066278 111.721521-111.532229 0-97.144027-0.310117-320.985791-0.119818-377.298133 33.45836-19.301738 55.983096-55.443412 55.983096-96.842972L1007.1213 379.546479C1007.122306 317.84737 957.096873 267.822944 895.398771 267.822944zM811.604862 965.328556l-83.790889 0L727.813973 742.644695c0-15.43837-12.494276-27.929625-27.930632-27.929625-15.43837 0-27.932646 12.491255-27.932646 27.929625l0 222.683861-139.65316 0L532.297535 742.644695c0-15.43837-12.491255-27.929625-27.930632-27.929625-15.43837 0-27.929625 12.491255-27.929625 27.929625l0 223.44707c0 0-69.151976 0-139.654167 0L336.783111 742.644695c0-15.43837-12.491255-27.929625-27.930632-27.929625-15.43837 0-27.929625 12.491255-27.929625 27.929625l0 223.44707-83.79391 0c-47.459923 0-84.064758-31.259351-83.790889-83.792903 0.351398-71.180823 0.136935-263.033253 0.040275-335.168591l781.981174 0c-0.097667 72.050761-0.311123 263.506483 0.040275 334.540303C895.670627 934.122569 859.066799 965.328556 811.604862 965.328556zM951.260036 435.406736c0 30.849554-25.01171 55.860257-55.860257 55.860257L113.337047 491.266993c-30.849554 0-55.862271-25.01171-55.862271-55.860257L57.474777 379.546479c0-30.849554 25.013724-55.863278 55.862271-55.863278l279.308334 0 0-167.583792c0-46.259732 37.502965-83.792903 83.790889-83.792903l55.860257 0c46.287924 0 83.792903 37.533171 83.792903 83.792903l0 167.583792 279.308334 0c30.849554 0 55.860257 25.013724 55.860257 55.863278L951.258022 435.406736z"
+                                p-id="9782"></path>
+                            </svg>
+                            {{lang.template_text124}}</span>
+                        </div>
+                        <div class="car-box" v-loading="isCarLoading">
+                          <div class="car-no" v-if="carList.length === 0">
+                            {{lang.template_text125}}
+                            <span v-show="carList.length === 0">{{lang.template_text126}}</span>
+                            <span v-if="!isLogin" class="blue-a-text" @click="goLogin"> {{lang.template_text127}}</span>
+                          </div>
+                          <div class="car-list" v-else>
+                            <el-checkbox-group v-model="checkList" @change="handleCheckedCitiesChange">
+                              <div class="car-item" v-for="(item,index) in carList" :key="index">
+                                <div class="caritem-top">
+                                  <div class="car-name">
+                                    <el-checkbox :label="item.positions">
+                                      <span class="shop-name">{{item.config_options.domain}}</span>
+                                    </el-checkbox>
+                                    <div class="car-del" @click="deleteCart(item)">
+                                      <svg t="1750669572885" class="icon" viewBox="0 0 1024 1024" version="1.1"
+                                        xmlns="http://www.w3.org/2000/svg" p-id="9781" width="16" height="16">
+                                        <path
+                                          d="M895.398771 267.822944 671.950695 267.822944 671.950695 100.238145c0-46.261745-37.501958-83.792903-83.790889-83.792903l-167.583792 0c-46.287924 0-83.79391 37.531157-83.79391 83.792903l0 167.584799-223.445056 0c-61.698102 0-111.723535 50.024426-111.723535 111.723535l0 55.860257c0 41.398553 22.522722 77.540227 55.981082 96.841965 0.190299 56.371748-0.120825 280.654522-0.120825 377.979786 3.818059 112.787799 111.723535 111.723535 111.723535 111.723535l307.238966 0 0-0.872958 20.968111 0c2.225187 0.568883 4.557103 0.872958 6.961514 0.872958s4.736326-0.304075 6.961514-0.872958l181.59341 0c2.225187 0.568883 4.557103 0.872958 6.961514 0.872958s4.735319-0.304075 6.960507-0.872958l132.69366 0c0 0 107.902455 1.066278 111.721521-111.532229 0-97.144027-0.310117-320.985791-0.119818-377.298133 33.45836-19.301738 55.983096-55.443412 55.983096-96.842972L1007.1213 379.546479C1007.122306 317.84737 957.096873 267.822944 895.398771 267.822944zM811.604862 965.328556l-83.790889 0L727.813973 742.644695c0-15.43837-12.494276-27.929625-27.930632-27.929625-15.43837 0-27.932646 12.491255-27.932646 27.929625l0 222.683861-139.65316 0L532.297535 742.644695c0-15.43837-12.491255-27.929625-27.930632-27.929625-15.43837 0-27.929625 12.491255-27.929625 27.929625l0 223.44707c0 0-69.151976 0-139.654167 0L336.783111 742.644695c0-15.43837-12.491255-27.929625-27.930632-27.929625-15.43837 0-27.929625 12.491255-27.929625 27.929625l0 223.44707-83.79391 0c-47.459923 0-84.064758-31.259351-83.790889-83.792903 0.351398-71.180823 0.136935-263.033253 0.040275-335.168591l781.981174 0c-0.097667 72.050761-0.311123 263.506483 0.040275 334.540303C895.670627 934.122569 859.066799 965.328556 811.604862 965.328556zM951.260036 435.406736c0 30.849554-25.01171 55.860257-55.860257 55.860257L113.337047 491.266993c-30.849554 0-55.862271-25.01171-55.862271-55.860257L57.474777 379.546479c0-30.849554 25.013724-55.863278 55.862271-55.863278l279.308334 0 0-167.583792c0-46.259732 37.502965-83.792903 83.790889-83.792903l55.860257 0c46.287924 0 83.792903 37.533171 83.792903 83.792903l0 167.583792 279.308334 0c30.849554 0 55.860257 25.013724 55.860257 55.863278L951.258022 435.406736z"
+                                          p-id="9782"></path>
+                                      </svg>
+                                      {{lang.template_text128}}
+                                    </div>
+                                  </div>
+                                  <div class="car-year">
+                                    <el-select v-model="item.selectYear" @change="(val)=>changeCart(val,item)">
+                                      <el-option v-for="items in item.priceArr" :key="items.buyyear"
+                                        :label="items.buyyear + lang.template_text101" :value="items.buyyear">
+                                      </el-option>
+                                    </el-select>
+                                  </div>
+                                </div>
+                                <div class="car-bottom">
+                                  <span>{{lang.template_text87}}：</span>
+                                  <div v-loading="item.priceLoading" class="car-price">
+                                    {{commonData.currency_prefix}}<span
+                                      style="font-size: 0.18rem; margin-right: 0.02rem;">{{priceCalc(item)}} </span>
+                                  </div>
+                                </div>
+                              </div>
+                            </el-checkbox-group>
+                          </div>
+                        </div>
+                        <div class="car-money">
+                          <el-checkbox :indeterminate="isIndeterminate" v-model="isAllCheck"
+                            @change="handleCheckAllChange">{{lang.template_text129}}</el-checkbox>
+                          <div class="mon-right">
+                            <p class="now-price">
+                              {{lang.template_text87}}:
+                              <span class="money-text">{{commonData.currency_prefix}}<span
+                                  style="font-size: 0.24rem;">{{totalMoneyCalc.toFixed(2)}}</span>
+                              </span>
+                            </p>
+                            <p class="original-price" v-if="showOriginal">
+                              <span class="hide">{{lang.template_text87}}:{{commonData.currency_prefix}}</span>
+                              {{originalPrice}}
+                            </p>
+                          </div>
+                        </div>
+                        <div class="car-settle">
+                          <el-button type="primary" class="settle-btn"
+                            @click="goBuyDomain">{{lang.template_text130}}</el-button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </template>
+              </div>
+              <p v-if="!isDomain && !scrollDisabled && goodsList.length !==0" class="tips">{{lang.goods_loading}}</p>
+              <!-- <p v-if="!isDomain && scrollDisabled && goodsList.length !== 0" class="tips">{{lang.no_more_goods}}</p> -->
+            </div>
+          </div>
+        </el-main>
+        <div class="up-dialog">
+          <el-dialog width="6.8rem" :visible.sync="isShowUpload" :show-close=false>
+            <div class="dia-title">{{lang.template_text131}}</div>
+            <div class="dia-concent">
+              <p class="up-tips">{{lang.template_text132}}</p>
+              <div class="file-box">
+                <input accept="text/plain" type="file" id="upFile" autocomplete="off" tabindex="-1"
+                  style="display: none;">
+                <input class="file-name" :placeholder="lang.template_text133" readonly :value="fileName">
+                <!-- 选择文件按钮 -->
+                <div class="file-btn" @click="selectFile">{{lang.template_text134}}</div>
+              </div>
+            </div>
+            <div class="dia-foter">
+              <el-button class="confim-btn" @click="confirmUpload">{{lang.template_text135}}</el-button>
+              <el-button class="cancel-btn" @click="cancelUpload">{{lang.template_text136}}</el-button>
+            </div>
+          </el-dialog>
+        </div>
+      </el-container>
+    </el-container>
+  </div>
+  <!-- QQG r11: category facts rendered on the server -->
+    <!-- =======页面独有======= -->
+  <script src="/clientarea/template/pc/qqg_net_v13/components/scrollText/scrollText.js" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+  <script src="/cart/template/pc/qqg_net_v13/api/goodsList.js" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+  <script src="/cart/template/pc/qqg_net_v13/js/goodsList.js?v=20261116r23-2" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+  <script src="/static/qqg/qqg-catalog-dcim-live-v1.js?v=dcim-direct-id-20260828-2" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+  <script src="/cart/template/pc/qqg_net_v13/api/product.js" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<!-- QQG r3: chat widget is loaded once by footer.php -->
+<!-- QQG mobile edge r27 -->
+<!-- QQG checkout startup r30 -->
+<link rel="stylesheet" href="/static/qqg/qqg-layout-bcf7007f6025cc50.css?v=10.7.2">
+<script src="/static/qqg/qqg-member-mobile-20260911-v5.js" type="7862a1744df8d1976cbff6be-text/javascript"></script><link rel="stylesheet" href="/static/qqg/qqg-member-mobile-20260911-v6.css?v=10.7.2">
+<script src="/static/qqg/qqg-member-mobile-20260911-v6.js" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<link rel="stylesheet" href="/static/qqg/qqg-template-fix-r4.css?v=20261029-r4">
+<!-- =======公共======= -->
+<script src="/clientarea/template/pc/qqg_net_v13/utils/directive.js?v=20260728-20" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<script src="/clientarea/template/pc/qqg_net_v13/js/common/axios.min.js?v=20260728-20" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<script src="/clientarea/template/pc/qqg_net_v13/utils/request.js?v=qqg-availability-20261031-r6&qqg_perf=r4" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<script src="/clientarea/template/pc/qqg_net_v13/api/common.js?v=20260828-mfcloud-panel-1" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<script src="/clientarea/template/pc/qqg_net_v13/components/coinActive/coinActive.js?v=20260728-20" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<script src="/clientarea/template/pc/qqg_net_v13/components/asideMenu/asideMenu.js?v=20260828-nav-icons-1" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<script src="/clientarea/template/pc/qqg_net_v13/components/topMenu/topMenu.js?v=qqg-template-fix-r4-20261029" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<!-- QQG-CHATWOOT-10.7.2 -->
+<script src="/static/qqg/qqg-chat-r1111-5ad689e4.js" type="7862a1744df8d1976cbff6be-text/javascript"></script>
+<script src="/cdn-cgi/scripts/7d0fa10a/cloudflare-static/rocket-loader.min.js" data-cf-settings="7862a1744df8d1976cbff6be-|49" defer></script></body>
+
+</html>
