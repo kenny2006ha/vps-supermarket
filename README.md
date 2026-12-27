@@ -14,6 +14,6 @@
 3. 部署后在 Vercel 项目 Settings → Domains 绑定自己的子域名，并按提示在 Cloudflare 加 CNAME。
 
 ## 更新数据
-- 自动核查：`api/deals.js` 读取 `SOURCES` 里的商家分类页（DediOne、GreenCloud、ZgoCloud），解析价格和剩余台数，边缘缓存 30 分钟。分类页里的新套餐会自动出现。
+- 自动核查：`api/deals.js` 读取 `SOURCES` 里的商家分类页和接口（DediOne、GreenCloud、ZgoCloud、QQG.NET），解析价格和剩余台数，边缘缓存 30 分钟。分类页里的新套餐会自动出现。
 - 价格/配置：改 `data.json` 后重新部署；同步改对应条目的 `checkedDate`。
 - 限制：其他商家的页面读不到可靠的库存（需要验证、由脚本渲染或不公开），沿用 `data.json` 基线。

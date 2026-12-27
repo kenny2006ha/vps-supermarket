@@ -13,6 +13,7 @@ const SOURCES = [
   { merchant: "DediOne", parser: "lagom", url: "https://dedione.com/store/los-angeles-kvm-vps-cmin2-cuii" },
   { merchant: "GreenCloud", parser: "six", url: "https://greencloudvps.com/billing/store/budget-kvm-sale" },
   { merchant: "ZgoCloud", parser: "zgo", url: "https://clients.zgovps.com/index.php?/cart/los-angeles-amd-intel-vps/" },
+  { merchant: "QQG.NET", parser: "mfcloud", url: "https://www.qqg.net/console/v1/product?page=1&limit=200" },
 ];
 
 const CYCLES = { monthly: ["month", 12], quarterly: ["quarter", 4], "semi-annually": ["half", 2], annually: ["year", 1] };
@@ -44,7 +45,33 @@ function item(name, priceText, cycleText, qtyText, href, pageUrl, extra) {
   };
 }
 
+const CN_CYCLES = { 月: "monthly", 季: "quarterly", 半年: "semi-annually", 年: "annually" };
+
 const PARSERS = {
+  // QQG.NET（魔方财务）：下单页由脚本渲染，改读它自己调用的公开商品接口
+  mfcloud(body, url) {
+    let list;
+    try { list = JSON.parse(body).data.list; } catch (e) { return []; }
+    if (!Array.isArray(list)) return [];
+    return list.filter((p) => p.module === "mf_cloud").map((p) => {
+      const name = clean(p.name);
+      const group = clean(p.product_group_name_second);
+      const spec = name.match(/(\d+)C(\d+)G/i);
+      const it = item(name, `$${p.price}`, CN_CYCLES[p.cycle] || "", "", `/cart/goods.htm?id=${Number(p.id)}`, url, {
+        cpu: spec ? `${spec[1]} 核` : "", ram: spec ? `${spec[2]} GB` : "",
+        location: (group.match(/香港|洛杉矶/) || [""])[0], group,
+      });
+      if (!it) return null;
+      // stock_control 为 0 表示商家没有启用库存限制，此时 qty 不代表剩余台数
+      if (Number(p.stock_control) === 1) {
+        it.qty = Number(p.qty);
+        it.stock = it.qty > 0 ? "in" : "out";
+      } else {
+        it.unlimited = true;
+      }
+      return it;
+    }).filter(Boolean);
+  },
   // DediOne 使用的 WHMCS Lagom 主题
   lagom(html, url) {
     return blocks(html, /<div class="package[^"]*" id="product\d+"/g).map((b) => {
@@ -116,7 +143,14 @@ async function fetchPage(url) {
 }
 
 // 线路只按套餐名里明写的标识判断，认不出就标待核实
-function route(name) {
+function route(name, group) {
+  if (group) {
+    if (/CN2/i.test(group)) return ["cn2gia", group];
+    if (/9929/.test(group)) return ["premium", group];
+    if (/直连/.test(group)) return ["direct", group];
+    if (/BGP/i.test(group)) return ["ordinary", group];
+    return ["unknown", group];
+  }
   if (/CMIN2/i.test(name)) return ["premium", "CMIN2（按套餐名）"];
   if (/CN2/i.test(name)) return ["cn2gia", "CN2（按套餐名）"];
   if (/INTL/i.test(name)) return ["ordinary", "国际线路（按套餐名）"];
@@ -124,7 +158,7 @@ function route(name) {
 }
 
 const stockLabel = (it) =>
-  (it.stock === "in" ? "有货" : "缺货") + (it.qty === null ? "" : `，剩 ${it.qty} 台`) + "（自动核查）";
+  it.unlimited ? "可订购，商家未设库存上限（自动核查）" : (it.stock === "in" ? "有货" : "缺货") + (it.qty === null ? "" : `，剩 ${it.qty} 台`) + "（自动核查）";
 
 async function buildDeals() {
   const checkedAt = new Date().toISOString();
@@ -157,7 +191,7 @@ async function buildDeals() {
   let id = Math.max(...baseline.deals.map((d) => d.id));
   for (const it of found) {
     if (used.has(it)) continue;
-    const [routeTier, routeLabel] = route(it.name);
+    const [routeTier, routeLabel] = route(it.name, it.group);
     deals.push({
       id: ++id, merchant: it.merchant, planName: it.name,
       priceUsd: it.priceUsd, billing: it.billing, annualEquivUsd: it.annualEquivUsd,
