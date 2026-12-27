@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="loading">
+<head>
+<base href="https://clients.zgovps.com/" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui">
+<title>Place new Order - ZgoCloud</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-touch-fullscreen" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="72x72" href="https://clients.zgovps.com/templates/baseline/dist/images/favicon.ico">
+<link rel="apple-touch-icon" sizes="144x144" href="https://clients.zgovps.com/templates/baseline/dist/images/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="https://clients.zgovps.com/templates/baseline/dist/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://clients.zgovps.com/templates/baseline/dist/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="https://clients.zgovps.com/templates/baseline/dist/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="96x96" href="https://clients.zgovps.com/templates/baseline/dist/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192"  href="https://clients.zgovps.com/templates/baseline/dist/images/favicon.ico">
+<link rel="stylesheet" type="text/css" id="theme-style-light" href="https://clients.zgovps.com/templates/baseline/dist/css/custom.min.css?v=6a1464dd-3-1794590647">
+<link rel="stylesheet" type="text/css" id="theme-style-dark" media="not all" href="https://clients.zgovps.com/templates/baseline/dist/css/custom_darkmode.min.css?v=6a1464dd-3-1794590647">
+<script>
+            (function () {
+                try {
+                    if (localStorage.getItem('hb_theme') === 'dark') {
+                        document.getElementById('theme-style-dark').media = 'all';
+                        document.getElementById('theme-style-light').media = 'not all';
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                    }
+                } catch (e) {}
+            })();
+        </script>
+<link rel="stylesheet" type="text/css" href="templates/common/css/selectize.bootstrap4.css">
+<style id="theme-custom-css">
+/* ===== ZgoCloud Baseline 完整美化：开始 ===== */
+/* Baseline 沿用 template_2019 页面标记，属于正常情况。 */
+/* 一、基础配色 */
+body.template_2019 {
+--zgo-primary: #6558e8;
+--zgo-bg: #f4f6fa;
+--zgo-surface: #ffffff;
+--zgo-soft: #f8f9fc;
+--zgo-text: #243247;
+--zgo-muted: #66758a;
+--zgo-border: #e3e8ef;
+--zgo-product-border: #cad4e4;
+--zgo-nav: #102337;
+--zgo-nav-soft: #19324b;
+--zgo-selected: #2d365e;
+--zgo-shadow: 0 4px 18px rgba(16, 35, 55, .045);
+--body-bg: var(--zgo-bg);
+--body-color: var(--zgo-text);
+--body-color-rgb: 36, 50, 71;
+--border-color: var(--zgo-border);
+--navbar-bg: var(--zgo-surface);
+--brand-primary: var(--zgo-primary);
+background-color: var(--zgo-bg);
+color: var(--zgo-text);
+font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+"PingFang SC", "Microsoft YaHei", Arial, sans-serif !important;
+}
+/* 二、跟随主题原有深色模式 */
+html[data-theme="dark"] body.template_2019,
+body.template_2019[data-theme="dark"] {
+--zgo-primary: #a69bff;
+--zgo-bg: #0e1826;
+--zgo-surface: #172437;
+--zgo-soft: #1c2c41;
+--zgo-text: #e7edf6;
+--zgo-muted: #a5b4c8;
+--zgo-border: #304259;
+--zgo-product-border: #405570;
+--zgo-shadow: 0 4px 18px rgba(0, 0, 0, .12);
+--body-color-rgb: 231, 237, 246;
+}
+/* 三、深蓝侧边栏及 Logo 区域 */
+body.template_2019 .sidebar,
+body.template_2019 .navbar .navbar-left {
+background: var(--zgo-nav);
+}
+body.template_2019 .navbar.fixed-top {
+background: var(--zgo-surface);
+border-bottom: none;
+}
+body.template_2019 .navbar .navbar-body {
+border-bottom: 1px solid var(--zgo-border);
+}
+body.template_2019 .navbar .navbar-left {
+background: var(--zgo-nav);
+border-bottom: none;
+box-shadow: none;
+}
+body.template_2019 .sidebar .sidebar-heading {
+color: #a7b8cb;
+}
+body.template_2019 .sidebar .nav-item > .nav-link {
+color: #cbd7e6;
+border-radius: 8px;
+}
+body.template_2019 .sidebar .nav-item > .nav-link .material-icons {
+color: #aebfd4;
+}
+body.template_2019 .sidebar .nav-item .nav-subnav .nav-item > .nav-link,
+body.template_2019 .sidebar .nav-item > .nav-link.nav-link-dropdown:not(.collapsed) {
+background: var(--zgo-nav-soft);
+color: #cbd7e6;
+}
+body.template_2019 .sidebar .nav-item > .nav-link:hover:not(.active):not(.disabled) {
+background: var(--zgo-nav-soft) !important;
+color: #ffffff;
+}
+body.template_2019 .sidebar .nav-item > .nav-link.active,
+body.template_2019 .sidebar .nav-item .nav-subnav .nav-item > .nav-link.active {
+background: var(--zgo-selected);
+color: #ffffff;
+box-shadow: inset 3px 0 0 #a69bff;
+}
+/* 四、页面、卡片和弹窗 */
+body.template_2019 .section-main {
+background-color: var(--zgo-bg);
+}
+body.template_2019 .card,
+body.template_2019 .modal-content {
+background-color: var(--zgo-surface);
+color: var(--zgo-text);
+border-color: var(--zgo-border);
+border-radius: 10px;
+box-shadow: var(--zgo-shadow);
+}
+body.template_2019 .card-header,
+body.template_2019 .card-footer,
+body.template_2019 .modal-header,
+body.template_2019 .modal-footer {
+background-color: var(--zgo-surface);
+border-color: var(--zgo-border);
+}
+body.template_2019 .card-header:first-child {
+border-radius: 10px 10px 0 0;
+}
+body.template_2019 .card-footer:last-child {
+border-radius: 0 0 10px 10px;
+}
+/* 五、蓝紫色主按钮 */
+body.template_2019 .btn-primary {
+color: #ffffff;
+background: #6558e8;
+border-color: #6558e8;
+}
+body.template_2019 .btn-primary:not(:disabled):not(.disabled):hover,
+body.template_2019 .btn-primary:not(:disabled):not(.disabled):active {
+color: #ffffff;
+background: #5144cf;
+border-color: #5144cf;
+}
+body.template_2019 .btn-primary:focus {
+box-shadow: 0 0 0 3px rgba(101, 88, 232, .24);
+}
+body.template_2019 .btn-outline-primary {
+color: var(--zgo-primary);
+border-color: var(--zgo-primary);
+}
+body.template_2019 .btn-outline-primary:not(:disabled):not(.disabled):hover {
+color: #ffffff;
+background: #6558e8;
+border-color: #6558e8;
+}
+/* 六、品牌文字和普通内容链接 */
+body.template_2019 .text-primary {
+color: var(--zgo-primary) !important;
+}
+body.template_2019 .btn-link,
+body.template_2019 .section-main a:not(.btn):not(.badge):not(.nav-link):not(.dropdown-item):not(.page-link):not([class*="text-"]) {
+color: var(--zgo-primary);
+}
+/* 七、输入框 */
+body.template_2019 .form-control {
+color: var(--zgo-text);
+background-color: var(--zgo-surface);
+border-radius: 8px;
+}
+body.template_2019 .form-control:not(.is-invalid):not(.is-valid):not(.parsley-error):not(.parsley-success) {
+border-color: var(--zgo-border);
+}
+body.template_2019 .form-control:not(.is-invalid):not(.is-valid):not(.parsley-error):not(.parsley-success):focus {
+border-color: var(--zgo-primary);
+box-shadow: 0 0 0 3px rgba(101, 88, 232, .13);
+}
+body.template_2019 .form-control::placeholder {
+color: var(--zgo-muted);
+}
+body.template_2019 .form-control:disabled,
+body.template_2019 .form-control[readonly] {
+background-color: var(--zgo-soft);
+}
+/* 八、表格 */
+body.template_2019 .table {
+color: var(--zgo-text);
+}
+body.template_2019 .table th,
+body.template_2019 .table td {
+border-color: var(--zgo-border);
+}
+body.template_2019 .table thead:not(.thead-dark) th:not([class*="table-"]):not([class*="bg-"]) {
+color: var(--zgo-muted);
+background-color: var(--zgo-soft);
+}
+body.template_2019 .table-hover tbody tr:not([class*="table-"]):not([class*="bg-"]):hover {
+color: var(--zgo-text);
+background-color: var(--zgo-soft);
+}
+/* 九、分页 */
+body.template_2019 .page-link {
+color: var(--zgo-primary);
+background-color: var(--zgo-surface);
+border-color: var(--zgo-border);
+}
+body.template_2019 .page-item.active .page-link {
+color: #ffffff;
+background-color: #6558e8;
+border-color: #6558e8;
+}
+/* 十、购买产品卡片 */
+/* 白色底、灰蓝边框、蓝紫顶边 */
+body.template_2019 .section-main form.bordered-section:has(select[name="cycle"]) {
+background-color: var(--zgo-surface, #ffffff);
+border: 1px solid var(--zgo-product-border);
+border-top: 3px solid var(--zgo-primary, #6558e8);
+border-radius: 12px;
+box-shadow: 0 5px 18px rgba(16, 35, 55, .07);
+transition: border-color .18s ease, box-shadow .18s ease;
+}
+/* 操作卡片内选项或按钮时突出显示 */
+body.template_2019 .section-main form.bordered-section:has(select[name="cycle"]):focus-within {
+border-color: var(--zgo-primary, #6558e8);
+box-shadow:
+0 0 0 3px rgba(101, 88, 232, .12),
+0 8px 24px rgba(16, 35, 55, .09);
+}
+/* 鼠标悬停效果 */
+@media (hover: hover) {
+body.template_2019 .section-main form.bordered-section:has(select[name="cycle"]):hover {
+border-color: var(--zgo-primary, #6558e8);
+box-shadow: 0 8px 24px rgba(16, 35, 55, .12);
+}
+}
+/* 尊重系统减少动画设置 */
+@media (prefers-reduced-motion: reduce) {
+body.template_2019 .section-main form.bordered-section:has(select[name="cycle"]) {
+transition: none;
+}
+}
+/* ===== 补充：顶栏白线 + 悬停文字 ===== */
+body.template_2019 .navbar .navbar-body .navbar-menu .nav-link {
+color: var(--zgo-text);
+}
+body.template_2019 .navbar .navbar-body .navbar-menu .nav-link .material-icons {
+color: var(--zgo-muted);
+}
+body.template_2019 .navbar .navbar-body .navbar-menu .nav-link:hover:not(.active):not(.disabled),
+body.template_2019 .navbar .navbar-body .navbar-menu .nav-link:focus:not(.active):not(.disabled) {
+color: var(--zgo-primary);
+opacity: 1;
+}
+body.template_2019 .navbar .navbar-body .navbar-menu .nav-link:hover:not(.active):not(.disabled) .material-icons,
+body.template_2019 .navbar .navbar-body .navbar-menu .nav-link:focus:not(.active):not(.disabled) .material-icons {
+color: var(--zgo-primary);
+}
+/* ===== 补充结束 ===== */
+/* ===== 补充：手机端顶栏 + 底部链接优化 ===== */
+/* 底部链接（全尺寸略放大，更易读） */
+body.template_2019 .footer-content .footer,
+body.template_2019 .footer-content .footer small {
+font-size: .9rem;
+}
+body.template_2019 .footer-content .footer .nav-link {
+padding: .35rem .6rem;
+color: var(--zgo-muted) !important;
+}
+body.template_2019 .footer-content .footer .nav-link:hover {
+color: var(--zgo-primary) !important;
+}
+@media (max-width: 991.98px) {
+/* —— 顶栏：统一深蓝、去掉白线与断层 —— */
+body.template_2019 .navbar.fixed-top,
+body.template_2019 .navbar .navbar-left {
+background: var(--zgo-nav);
+border-bottom: none;
+box-shadow: none;
+}
+body.template_2019 .navbar .navbar-left .btn-left-navbar,
+body.template_2019 .navbar .navbar-left .btn-left-navbar .material-icons {
+color: #cbd7e6;
+}
+body.template_2019 .navbar .navbar-left .btn-left-navbar:hover,
+body.template_2019 .navbar .navbar-left .btn-left-navbar:hover .material-icons {
+color: #ffffff;
+}
+/* Order 按钮：更大、更醒目，与顶栏协调 */
+body.template_2019 .navbar .navbar-left .navbar-order-toggler {
+padding: .45rem .95rem !important;
+font-size: 1rem;
+font-weight: 600;
+border-radius: 10px;
+line-height: 1.25;
+letter-spacing: .01em;
+background: var(--zgo-primary) !important;
+color: #ffffff !important;
+border: none !important;
+box-shadow: 0 1px 2px rgba(0, 0, 0, .18);
+}
+body.template_2019 .navbar .navbar-left .navbar-order-toggler:hover,
+body.template_2019 .navbar .navbar-left .navbar-order-toggler:focus {
+filter: brightness(1.08);
+color: #ffffff !important;
+}
+/* 搜索/语言条：覆盖主题 width:100%+justify-content:end，搜索靠左 */
+body.template_2019 .navbar.sub-bar {
+background: var(--zgo-nav-soft) !important;
+box-shadow: none !important;
+margin-bottom: 0 !important;
+border: none !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-body {
+background: var(--zgo-nav-soft) !important;
+border: none !important;
+display: flex !important;
+justify-content: space-between !important;
+align-items: center !important;
+padding-left: .2rem !important;
+padding-right: .2rem !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-body .navbar-menu,
+body.template_2019 .navbar.sub-bar .navbar-body .navbar-menu.navbar-nav,
+body.template_2019 .navbar.sub-bar .navbar-body .navbar-nav {
+background: var(--zgo-nav-soft) !important;
+border: none !important;
+width: auto !important;
+max-width: none !important;
+flex: 0 0 auto !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-body .navbar-menu .nav-link,
+body.template_2019 .navbar.sub-bar .navbar-body .navbar-search .input-group,
+body.template_2019 .navbar.sub-bar .navbar-body .navbar-search .input-group input,
+body.template_2019 .navbar.sub-bar .navbar-body .navbar-search .input-group-text {
+background: var(--zgo-nav-soft) !important;
+border: none !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-body > .navbar-menu:first-child,
+body.template_2019 .navbar.sub-bar .navbar-body > .navbar-nav:first-child {
+margin-right: auto !important;
+margin-left: 0 !important;
+justify-content: flex-start !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-body > .navbar-menu:last-child,
+body.template_2019 .navbar.sub-bar .navbar-body > .navbar-nav:last-child {
+margin-left: auto !important;
+margin-right: 0 !important;
+justify-content: flex-end !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-search {
+position: static !important;
+z-index: auto;
+}
+/* 展开的搜索框正常占位，不覆盖下方内容 */
+body.template_2019 .navbar.sub-bar .navbar-search .collapse.show,
+body.template_2019 .navbar.sub-bar .navbar-search form {
+position: static !important;
+transform: none !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-search .input-group {
+border-radius: 10px !important;
+overflow: hidden;
+}
+body.template_2019 .navbar.sub-bar .navbar-search input {
+color: #ffffff !important;
+font-size: .95rem;
+}
+body.template_2019 .navbar.sub-bar .navbar-search input::placeholder {
+color: rgba(203, 215, 230, .7);
+}
+body.template_2019 .navbar.sub-bar .nav-link {
+color: #cbd7e6 !important;
+padding: .55rem .7rem !important;
+}
+body.template_2019 .navbar.sub-bar .material-icons {
+color: #cbd7e6 !important;
+font-size: 1.55rem !important;
+width: 1.55rem;
+height: 1.55rem;
+line-height: 1.55rem !important;
+}
+body.template_2019 .navbar.sub-bar .nav-link:hover,
+body.template_2019 .navbar.sub-bar .nav-link:focus,
+body.template_2019 .navbar.sub-bar .nav-link:hover .material-icons,
+body.template_2019 .navbar.sub-bar .nav-link:focus .material-icons {
+color: #ffffff !important;
+opacity: 1 !important;
+}
+body.template_2019 .content-wrapper,
+body.template_2019 .main-content,
+body.template_2019 #content-wrapper {
+padding-left: .75rem;
+padding-right: .75rem;
+}
+body.template_2019 .card,
+body.template_2019 .panel,
+body.template_2019 .box {
+border-radius: 12px;
+}
+body.template_2019 .btn-primary,
+body.template_2019 .btn.btn-primary {
+min-height: 2.5rem;
+padding: .55rem 1.1rem;
+border-radius: 10px;
+font-weight: 500;
+}
+/* —— 底部空白再压：取消撑高、收卡片与页脚间距 —— */
+body.template_2019,
+body.template_2019 html,
+html body.template_2019 {
+min-height: 0 !important;
+height: auto !important;
+}
+body.template_2019 .wrapper,
+body.template_2019 .app,
+body.template_2019 .page,
+body.template_2019 .section-main,
+body.template_2019 .body-content,
+body.template_2019 .content-wrapper,
+body.template_2019 .main-content,
+body.template_2019 #content-wrapper,
+body.template_2019 .content-area {
+min-height: 0 !important;
+height: auto !important;
+margin-bottom: 0 !important;
+padding-bottom: 0 !important;
+flex-grow: 0 !important;
+}
+body.template_2019 .body-content > .container,
+body.template_2019 .body-content > .container-fluid,
+body.template_2019 section.section,
+body.template_2019 .section-content,
+body.template_2019 .section-main > .container,
+body.template_2019 .section-main > .container-fluid {
+margin-bottom: 0 !important;
+padding-bottom: .25rem !important;
+min-height: 0 !important;
+}
+body.template_2019 .root-boxes {
+margin-bottom: 0 !important;
+padding-bottom: 0 !important;
+gap: .5rem !important;
+}
+body.template_2019 .root-boxes .root-box {
+height: auto !important;
+min-height: 0 !important;
+padding: .7rem .85rem !important;
+margin-bottom: .5rem !important;
+}
+body.template_2019 .root-boxes .root-box:last-child {
+margin-bottom: 0 !important;
+}
+body.template_2019 .root-boxes .root-box .root-box-title,
+body.template_2019 .root-boxes .root-box h3,
+body.template_2019 .root-boxes .root-box h4 {
+margin-bottom: .25rem !important;
+}
+body.template_2019 .root-boxes .root-box p,
+body.template_2019 .root-boxes .root-box .root-box-desc {
+margin-bottom: 0 !important;
+}
+body.template_2019 .footer-content,
+body.template_2019 footer,
+body.template_2019 .footer {
+margin-top: 0 !important;
+padding-top: .25rem !important;
+}
+body.template_2019 .footer-content {
+padding-bottom: .5rem !important;
+padding-top: .25rem !important;
+}
+body.template_2019 .footer-content .footer,
+body.template_2019 .footer-content .footer small {
+font-size: 1rem;
+margin: 0 !important;
+padding-top: 0 !important;
+}
+body.template_2019 .footer-content .footer .nav {
+gap: .15rem .4rem;
+flex-wrap: wrap;
+justify-content: center;
+margin: 0 !important;
+padding: 0 !important;
+}
+body.template_2019 .footer-content .footer .nav-link {
+padding: .35rem .6rem;
+border-radius: 8px;
+}
+body.template_2019 .footer-content .footer .nav-link:hover,
+body.template_2019 .footer-content .footer .nav-link:focus {
+color: var(--zgo-primary) !important;
+background: rgba(255, 255, 255, .04);
+}
+body.template_2019 .help-section,
+body.template_2019 .support-section,
+body.template_2019 .section-help,
+body.template_2019 .featured-boxes,
+body.template_2019 .boxes-wrapper,
+body.template_2019 .dashboard-boxes,
+body.template_2019 .home-boxes {
+margin-bottom: .25rem !important;
+padding-bottom: 0 !important;
+}
+body.template_2019 .card.mb-4,
+body.template_2019 .card.mb-5,
+body.template_2019 .mb-4,
+body.template_2019 .mb-5,
+body.template_2019 .mb-3 {
+margin-bottom: .5rem !important;
+}
+body.template_2019 .py-5,
+body.template_2019 .py-4,
+body.template_2019 .my-5,
+body.template_2019 .my-4 {
+padding-top: .5rem !important;
+padding-bottom: .5rem !important;
+margin-top: .35rem !important;
+margin-bottom: .35rem !important;
+}
+/* 页脚上方若仍有大空隙，常见是 sticky footer / 100vh */
+body.template_2019 .d-flex.flex-column.min-vh-100,
+body.template_2019 .min-vh-100,
+body.template_2019 .vh-100 {
+min-height: 0 !important;
+height: auto !important;
+}
+/* 搜索框常显内嵌：放大镜在框内左侧，语言图标在右侧（nav 内联 min-height:100px 无法覆盖，故用 -50px 抵消空的第二行） */
+body.template_2019 .navbar.sub-bar {
+flex-direction: row !important;
+flex-wrap: nowrap !important;
+align-items: flex-start !important;
+background: transparent !important;
+margin-bottom: -50px !important;
+padding: 0 !important;
+pointer-events: none;
+}
+body.template_2019 .navbar.sub-bar > .navbar-body {
+pointer-events: auto;
+height: 50px !important;
+background: var(--zgo-nav-soft) !important;
+}
+body.template_2019 .navbar.sub-bar > .navbar-body:first-child {
+order: 2;
+width: auto !important;
+flex: 0 0 auto !important;
+padding-left: 0 !important;
+}
+body.template_2019 .navbar.sub-bar > .navbar-body:first-child > .navbar-menu:first-child {
+display: none !important;
+}
+body.template_2019 .navbar.sub-bar > .navbar-search {
+order: 1;
+display: flex !important;
+align-items: center !important;
+flex: 1 1 auto !important;
+width: auto !important;
+min-width: 0;
+padding: 0 .25rem 0 .6rem !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-search form,
+body.template_2019 .navbar.sub-bar .navbar-search .input-group {
+width: 100% !important;
+height: auto !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-search .input-group {
+background: rgba(255,255,255,.10) !important;
+border-radius: 10px !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-search input#navbar-search-box {
+height: 36px !important;
+padding-left: 2.3rem !important;
+background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23cbd7e6'%3E%3Cpath d='M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z'/%3E%3C/svg%3E") no-repeat .6rem center / 1.3rem !important;
+border: none !important;
+box-shadow: none !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-search .input-group-text,
+body.template_2019 .navbar.sub-bar .navbar-search .input-group-prepend {
+background: transparent !important;
+}
+body.template_2019 .navbar.sub-bar .navbar-search .navbar-search-results {
+pointer-events: auto;
+}
+/* 整体间距适度放宽（2026-10-25 Kim：页面不满一屏） */
+body.template_2019 .root-boxes {
+margin-top: 1.25rem !important;
+margin-bottom: 1.25rem !important;
+}
+body.template_2019 .root-boxes .root-box {
+padding: 1.4rem 1.25rem !important;
+margin-bottom: 1rem !important;
+}
+body.template_2019 .root-boxes .root-box .root-box-title,
+body.template_2019 .root-boxes .root-box h3,
+body.template_2019 .root-boxes .root-box h4 {
+margin-bottom: .6rem !important;
+}
+body.template_2019 .root-boxes .root-box p,
+body.template_2019 .root-boxes .root-box .root-box-desc {
+margin-bottom: .75rem !important;
+}
+body.template_2019 .footer-content {
+padding-top: 1.25rem !important;
+padding-bottom: 1.5rem !important;
+}
+body.template_2019 .footer-content .footer .nav {
+gap: .35rem .6rem;
+margin-top: .5rem !important;
+}
+/* 语言菜单文字加深 */
+body.template_2019 .navbar.sub-bar .dropdown-menu .dropdown-item {
+color: #1f2a44 !important;
+font-weight: 500;
+}
+body.template_2019 .navbar.sub-bar .dropdown-menu .dropdown-item:hover,
+body.template_2019 .navbar.sub-bar .dropdown-menu .dropdown-item:focus {
+color: var(--zgo-primary) !important;
+}
+}
+/* ===== 手机端补充结束 ===== */
+/* ===== 补充：深色模式顶栏/页脚可读性 ===== */
+/* 统一深色令牌 */
+html[data-theme="dark"] body.template_2019,
+body.template_2019[data-theme="dark"] {
+--navbar-bg: #172437;
+--body-bg: var(--zgo-bg);
+--body-color: var(--zgo-text);
+--border-color: var(--zgo-border);
+--zgo-dark-text: #e7edf6;
+--zgo-dark-text-soft: #c5d2e3;
+--zgo-dark-muted: #a5b4c8;
+--zgo-dark-panel: #172437;
+--zgo-dark-elev: #1c2c41;
+--zgo-dark-surface: #0e1826;
+color: var(--zgo-dark-text) !important;
+background-color: var(--zgo-bg) !important;
+}
+/* —— 顶栏 —— */
+html[data-theme="dark"] body.template_2019 .navbar.fixed-top,
+html[data-theme="dark"] body.template_2019 .navbar.fixed-top .navbar-body,
+html[data-theme="dark"] body.template_2019 .navbar > .navbar-body,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-collapse {
+background: #172437 !important;
+background-color: #172437 !important;
+border-color: var(--zgo-border) !important;
+box-shadow: none !important;
+}
+html[data-theme="dark"] body.template_2019 .navbar.fixed-top .navbar-body,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-body {
+border-bottom: 1px solid var(--zgo-border) !important;
+border-top: none !important;
+}
+html[data-theme="dark"] body.template_2019 .navbar.fixed-top .navbar-menu,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-body .navbar-menu,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-body .navbar-nav {
+background: transparent !important;
+}
+html[data-theme="dark"] body.template_2019 .navbar .navbar-body .navbar-menu .nav-link,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-body .navbar-menu .nav-link.nav-link,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-body .navbar-menu .nav-item > .nav-link,
+html[data-theme="dark"] body.template_2019 .navbar.fixed-top .nav-link {
+color: #d7e1ee !important;
+background: transparent !important;
+background-color: transparent !important;
+border-left-color: #304259 !important;
+border-right-color: #304259 !important;
+box-shadow: none !important;
+}
+html[data-theme="dark"] body.template_2019 .navbar.fixed-top .nav-link .material-icons,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-body .navbar-menu .nav-link .material-icons,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-search-icon .material-icons,
+html[data-theme="dark"] body.template_2019 .navbar .input-group-text .material-icons {
+color: #b7c6d9 !important;
+}
+html[data-theme="dark"] body.template_2019 .navbar.fixed-top .nav-link:hover,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-body .navbar-menu .nav-link:hover:not(.active):not(.disabled) {
+color: #ffffff !important;
+background: rgba(255, 255, 255, .04) !important;
+}
+html[data-theme="dark"] body.template_2019 .navbar .navbar-body .navbar-search .input-group,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-search .input-group,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-search .input-group-text,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-search .input-group-prepend,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-search .input-icon-placeholder,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-search-icon,
+html[data-theme="dark"] body.template_2019 .navbar .input-group-text,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-search .form-control,
+html[data-theme="dark"] body.template_2019 .navbar .navbar-search input,
+html[data-theme="dark"] body.template_2019 .navbar.fixed-top .form-control {
+background: #1c2c41 !important;
+background-color: #1c2c41 !important;
+color: #e7edf6 !important;
+border-color: transparent !important;
+box-shadow: none !important;
+}
+html[data-theme="dark"] body.template_2019 .navbar .navbar-search input::placeholder {
+color: #8fa0b5 !important;
+}
+html[data-theme="dark"] body.template_2019 .navbar.fixed-top .text-success,
+html[data-theme="dark"] body.template_2019 .navbar.fixed-top .credits {
+color: #6ddea8 !important;
+}
+/* 开关：无外圈 */
+body.template_2019 a.theme-toggle-btn-control,
+body.template_2019 .theme-toggle-btn-control {
+border: 0 !important;
+border-radius: 0 !important;
+background: transparent !important;
+box-shadow: none !important;
+min-width: 0 !important;
+padding: 10px 20px !important;
+}
+body.template_2019 .theme-toggle-btn-control .material-icons,
+body.template_2019 .theme-toggle-btn .material-icons {
+font-size: 1.0625em !important;
+width: 1.625em !important;
+height: 1.625em !important;
+line-height: 1 !important;
+}
+html[data-theme="dark"] body.template_2019 .theme-toggle-btn {
+background-color: #1c2c41 !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .theme-toggle-btn .theme-toggle-btn-icon-light { opacity: 0.45 !important; }
+html[data-theme="dark"] body.template_2019 .theme-toggle-btn .theme-toggle-btn-icon-dark {
+opacity: 1 !important;
+color: #d7d2ff !important;
+}
+@media (min-width: 768px) {
+body.template_2019 .navbar .btn-left-navbar.theme-toggle-btn-control { display: none !important; }
+}
+html[data-theme="dark"] body.template_2019 .navbar .dropdown-menu,
+html[data-theme="dark"] body.template_2019 .dropdown-menu {
+background: #172437 !important;
+border-color: var(--zgo-border) !important;
+}
+html[data-theme="dark"] body.template_2019 .navbar .dropdown-menu .dropdown-item,
+html[data-theme="dark"] body.template_2019 .dropdown-menu .dropdown-item { color: #e7edf6 !important; }
+html[data-theme="dark"] body.template_2019 .navbar .dropdown-menu .dropdown-item:hover,
+html[data-theme="dark"] body.template_2019 .navbar .dropdown-menu .dropdown-item:focus,
+html[data-theme="dark"] body.template_2019 .dropdown-menu .dropdown-item:hover,
+html[data-theme="dark"] body.template_2019 .dropdown-menu .dropdown-item:focus {
+background: #1c2c41 !important;
+color: #c4bbff !important;
+}
+html[data-theme="dark"] body.template_2019 .navbar .dropdown-divider,
+html[data-theme="dark"] body.template_2019 .dropdown-divider {
+border-top-color: var(--zgo-border) !important;
+}
+/* —— 页面标题 / 正文 —— */
+html[data-theme="dark"] body.template_2019 .section-main,
+html[data-theme="dark"] body.template_2019 .body-content,
+html[data-theme="dark"] body.template_2019 .main-content {
+color: var(--zgo-dark-text) !important;
+}
+html[data-theme="dark"] body.template_2019 :is(h1, h2, h3, h4, .h1, .h2, .h3, .h4),
+html[data-theme="dark"] body.template_2019 .display-1,
+html[data-theme="dark"] body.template_2019 .display-2,
+html[data-theme="dark"] body.template_2019 .display-3,
+html[data-theme="dark"] body.template_2019 .display-4,
+html[data-theme="dark"] body.template_2019 .section-heading,
+html[data-theme="dark"] body.template_2019 .page-header,
+html[data-theme="dark"] body.template_2019 .card-title {
+color: #f2f6fb !important;
+}
+html[data-theme="dark"] body.template_2019 :is(h5, h6, .h5, .h6),
+html[data-theme="dark"] body.template_2019 .text-muted,
+html[data-theme="dark"] body.template_2019 .text-secondary,
+html[data-theme="dark"] body.template_2019 small,
+html[data-theme="dark"] body.template_2019 .small,
+html[data-theme="dark"] body.template_2019 .form-text {
+color: var(--zgo-dark-muted) !important;
+}
+html[data-theme="dark"] body.template_2019 p,
+html[data-theme="dark"] body.template_2019 li,
+html[data-theme="dark"] body.template_2019 label,
+html[data-theme="dark"] body.template_2019 .card,
+html[data-theme="dark"] body.template_2019 .card-body {
+color: var(--zgo-dark-text) !important;
+}
+html[data-theme="dark"] body.template_2019 .root-boxes .root-box span {
+opacity: 1;
+color: var(--zgo-dark-muted);
+}
+/* —— Dashboard 服务分类页签 —— */
+html[data-theme="dark"] body.template_2019 .nav-tabs-wrapper .nav-tabs li.nav-item a.nav-link,
+html[data-theme="dark"] body.template_2019 .nav-tabs-wrapper .nav-tabs .nav-link {
+color: #c5d2e3 !important;
+font-weight: 400 !important;
+}
+html[data-theme="dark"] body.template_2019 .nav-tabs-wrapper .nav-tabs li.nav-item.active a.nav-link,
+html[data-theme="dark"] body.template_2019 .nav-tabs-wrapper .nav-tabs .nav-link.active,
+html[data-theme="dark"] body.template_2019 .nav-tabs-wrapper .nav-tabs li.nav-item a.nav-link.active {
+color: #f2f6fb !important;
+font-weight: 500 !important;
+}
+html[data-theme="dark"] body.template_2019 .nav-tabs-wrapper .nav-tabs li.nav-item:hover:not(.active) a.nav-link {
+color: #e7edf6 !important;
+}
+html[data-theme="dark"] body.template_2019 .nav-tabs-wrapper .nav-tabs .slider {
+background: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .nav-tabs .nav-link {
+color: #c5d2e3 !important;
+}
+html[data-theme="dark"] body.template_2019 .nav-tabs .nav-link.active,
+html[data-theme="dark"] body.template_2019 .nav-tabs .nav-item.show .nav-link {
+color: #f2f6fb !important;
+background-color: transparent !important;
+border-color: transparent transparent #a69bff !important;
+}
+html[data-theme="dark"] body.template_2019 .nav-tabs {
+border-bottom-color: #304259 !important;
+}
+/* —— 表格 / 产品名 —— */
+html[data-theme="dark"] body.template_2019 .table,
+html[data-theme="dark"] body.template_2019 .table td,
+html[data-theme="dark"] body.template_2019 .table th,
+html[data-theme="dark"] body.template_2019 .table thead th,
+html[data-theme="dark"] body.template_2019 .table tbody td {
+color: var(--zgo-dark-text) !important;
+background-color: transparent !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .table thead th {
+color: var(--zgo-dark-soft, #c5d2e3) !important;
+border-bottom-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .table thead th.static {
+color: var(--zgo-dark-muted) !important;
+}
+html[data-theme="dark"] body.template_2019 .table-hover tbody tr:hover,
+html[data-theme="dark"] body.template_2019 .table-hover tbody tr:hover > td,
+html[data-theme="dark"] body.template_2019 .table-hover tbody tr:hover > th {
+color: #f2f6fb !important;
+background-color: rgba(255, 255, 255, .04) !important;
+}
+html[data-theme="dark"] body.template_2019 .table-striped tbody tr:nth-of-type(odd),
+html[data-theme="dark"] body.template_2019 .table-striped tbody tr:nth-of-type(odd) > td {
+background-color: rgba(255, 255, 255, .03) !important;
+}
+html[data-theme="dark"] body.template_2019 .table-status tr,
+html[data-theme="dark"] body.template_2019 .table-client td,
+html[data-theme="dark"] body.template_2019 .table-summary td.kolz1,
+html[data-theme="dark"] body.template_2019 .table-summary td.kolz2 {
+color: var(--zgo-dark-text-soft) !important;
+}
+html[data-theme="dark"] body.template_2019 .table a:not(.btn):not(.badge),
+html[data-theme="dark"] body.template_2019 .table a:not(.btn):not(.badge):link,
+html[data-theme="dark"] body.template_2019 .table a:not(.btn):not(.badge):visited,
+html[data-theme="dark"] body.template_2019 .section-main .table a,
+html[data-theme="dark"] body.template_2019 .section-main table a {
+color: #d7d2ff !important;
+}
+html[data-theme="dark"] body.template_2019 .table a:not(.btn):not(.badge):hover {
+color: #c4bbff !important;
+}
+html[data-theme="dark"] body.template_2019 .table td small,
+html[data-theme="dark"] body.template_2019 .table td .text-muted,
+html[data-theme="dark"] body.template_2019 .table td span:not(.badge):not(.status):not(.material-icons),
+html[data-theme="dark"] body.template_2019 .table .domain,
+html[data-theme="dark"] body.template_2019 .table .desc {
+color: var(--zgo-dark-muted) !important;
+}
+html[data-theme="dark"] body.template_2019 .section-main a:not(.btn):not(.badge):not(.nav-link):not(.dropdown-item):not(.page-link):not([class*="text-"]) {
+color: #c4bbff !important;
+}
+/* —— 白底表面通杀：卡片 / 面板 / 列表 / 工具类 —— */
+html[data-theme="dark"] body.template_2019 .card,
+html[data-theme="dark"] body.template_2019 .card-body,
+html[data-theme="dark"] body.template_2019 .card-header,
+html[data-theme="dark"] body.template_2019 .card-footer,
+html[data-theme="dark"] body.template_2019 .modal-content,
+html[data-theme="dark"] body.template_2019 .modal-header,
+html[data-theme="dark"] body.template_2019 .modal-footer,
+html[data-theme="dark"] body.template_2019 .list-group,
+html[data-theme="dark"] body.template_2019 .list-group-item,
+html[data-theme="dark"] body.template_2019 .well,
+html[data-theme="dark"] body.template_2019 .panel,
+html[data-theme="dark"] body.template_2019 .panel-body,
+html[data-theme="dark"] body.template_2019 .panel-heading,
+html[data-theme="dark"] body.template_2019 .panel-footer,
+html[data-theme="dark"] body.template_2019 .panel-default,
+html[data-theme="dark"] body.template_2019 .box,
+html[data-theme="dark"] body.template_2019 .widget,
+html[data-theme="dark"] body.template_2019 .content-box,
+html[data-theme="dark"] body.template_2019 .jumbotron,
+html[data-theme="dark"] body.template_2019 .popover,
+html[data-theme="dark"] body.template_2019 .popover-body,
+html[data-theme="dark"] body.template_2019 .popover-header,
+html[data-theme="dark"] body.template_2019 .toast,
+html[data-theme="dark"] body.template_2019 .toast-header,
+html[data-theme="dark"] body.template_2019 .toast-body,
+html[data-theme="dark"] body.template_2019 .bg-white,
+html[data-theme="dark"] body.template_2019 .bg-light,
+html[data-theme="dark"] body.template_2019 .bg-white-50,
+html[data-theme="dark"] body.template_2019 .bg-body,
+html[data-theme="dark"] body.template_2019 .bg-body-tertiary,
+html[data-theme="dark"] body.template_2019 .bg-body-secondary,
+html[data-theme="dark"] body.template_2019 .table-responsive,
+html[data-theme="dark"] body.template_2019 .section-main .rounded:not(.badge):not(.btn):not(.status):not(.progress-bar),
+html[data-theme="dark"] body.template_2019 .section-main .shadow,
+html[data-theme="dark"] body.template_2019 .section-main .shadow-sm,
+html[data-theme="dark"] body.template_2019 .section-main .shadow-lg {
+background-color: var(--zgo-dark-panel) !important;
+background-image: none !important;
+color: var(--zgo-dark-text) !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .list-group-item-action:hover,
+html[data-theme="dark"] body.template_2019 .list-group-item-action:focus,
+html[data-theme="dark"] body.template_2019 .list-group-item.active {
+background-color: var(--zgo-dark-elev) !important;
+color: #f2f6fb !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .list-group-item a,
+html[data-theme="dark"] body.template_2019 .list-group-item a:link,
+html[data-theme="dark"] body.template_2019 .list-group-item a:visited {
+color: #d7d2ff !important;
+}
+html[data-theme="dark"] body.template_2019 .list-group-item a.text-danger,
+html[data-theme="dark"] body.template_2019 a.text-danger {
+color: #ff8a8a !important;
+}
+/* 服务页左侧菜单白框 */
+html[data-theme="dark"] body.template_2019 .section-main .nav.flex-column,
+html[data-theme="dark"] body.template_2019 .section-main .nav-pills,
+html[data-theme="dark"] body.template_2019 .section-main .nav-pills .nav-link,
+html[data-theme="dark"] body.template_2019 .section-main .sidenav,
+html[data-theme="dark"] body.template_2019 .section-main .sidebar-nav,
+html[data-theme="dark"] body.template_2019 .section-main .service-menu,
+html[data-theme="dark"] body.template_2019 .section-main .menu-services,
+html[data-theme="dark"] body.template_2019 .section-main .account-menu,
+html[data-theme="dark"] body.template_2019 .section-main .vertical-menu {
+background-color: var(--zgo-dark-panel) !important;
+color: var(--zgo-dark-text) !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .section-main .nav-pills .nav-link,
+html[data-theme="dark"] body.template_2019 .section-main .nav.flex-column .nav-link,
+html[data-theme="dark"] body.template_2019 .section-main .list-group a {
+color: #c5d2e3 !important;
+background-color: transparent !important;
+}
+html[data-theme="dark"] body.template_2019 .section-main .nav-pills .nav-link.active,
+html[data-theme="dark"] body.template_2019 .section-main .nav.flex-column .nav-link.active,
+html[data-theme="dark"] body.template_2019 .section-main .list-group a.active {
+color: #f2f6fb !important;
+background-color: var(--zgo-dark-elev) !important;
+}
+/* —— 提示框 / alert（自动续费浅蓝白底） —— */
+html[data-theme="dark"] body.template_2019 .alert,
+html[data-theme="dark"] body.template_2019 .alert-info,
+html[data-theme="dark"] body.template_2019 .alert-primary,
+html[data-theme="dark"] body.template_2019 .alert-secondary,
+html[data-theme="dark"] body.template_2019 .alert-light,
+html[data-theme="dark"] body.template_2019 .alert-dark,
+html[data-theme="dark"] body.template_2019 .alert-success,
+html[data-theme="dark"] body.template_2019 .alert-warning,
+html[data-theme="dark"] body.template_2019 .alert-danger,
+html[data-theme="dark"] body.template_2019 .notice,
+html[data-theme="dark"] body.template_2019 .callout,
+html[data-theme="dark"] body.template_2019 .info-box,
+html[data-theme="dark"] body.template_2019 .message-box {
+background-color: #1a2f48 !important;
+background-image: none !important;
+color: #e7edf6 !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .alert-success {
+background-color: #163528 !important;
+border-color: #2a5a42 !important;
+color: #b8f0d0 !important;
+}
+html[data-theme="dark"] body.template_2019 .alert-warning {
+background-color: #3a2e14 !important;
+border-color: #6a5520 !important;
+color: #ffe6a8 !important;
+}
+html[data-theme="dark"] body.template_2019 .alert-danger {
+background-color: #3a1a1e !important;
+border-color: #6a3038 !important;
+color: #ffc2c8 !important;
+}
+html[data-theme="dark"] body.template_2019 .alert a,
+html[data-theme="dark"] body.template_2019 .alert .alert-link {
+color: #d7d2ff !important;
+}
+/* —— 工单回复气泡 / 会话消息 —— */
+html[data-theme="dark"] body.template_2019 .ticket-reply,
+html[data-theme="dark"] body.template_2019 .ticket-message,
+html[data-theme="dark"] body.template_2019 .ticketmsg,
+html[data-theme="dark"] body.template_2019 .ticket-msg,
+html[data-theme="dark"] body.template_2019 .ticket-body,
+html[data-theme="dark"] body.template_2019 .msg-body,
+html[data-theme="dark"] body.template_2019 .message-body,
+html[data-theme="dark"] body.template_2019 .conversation-item,
+html[data-theme="dark"] body.template_2019 .conversation .message,
+html[data-theme="dark"] body.template_2019 .chat-bubble,
+html[data-theme="dark"] body.template_2019 .reply-body,
+html[data-theme="dark"] body.template_2019 .reply-content,
+html[data-theme="dark"] body.template_2019 .section-main blockquote,
+html[data-theme="dark"] body.template_2019 .section-main .blockquote,
+html[data-theme="dark"] body.template_2019 .section-main .media,
+html[data-theme="dark"] body.template_2019 .section-main .media-body {
+background-color: var(--zgo-dark-elev) !important;
+background-image: none !important;
+color: var(--zgo-dark-text) !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .ticket-reply p,
+html[data-theme="dark"] body.template_2019 .ticket-message p,
+html[data-theme="dark"] body.template_2019 .ticketmsg p,
+html[data-theme="dark"] body.template_2019 .msg-body p,
+html[data-theme="dark"] body.template_2019 .message-body p,
+html[data-theme="dark"] body.template_2019 .media-body p,
+html[data-theme="dark"] body.template_2019 .section-main blockquote p {
+color: var(--zgo-dark-text) !important;
+}
+/* —— 表单 / 下拉（白框输入区） —— */
+html[data-theme="dark"] body.template_2019 .form-control,
+html[data-theme="dark"] body.template_2019 .custom-select,
+html[data-theme="dark"] body.template_2019 select.form-control,
+html[data-theme="dark"] body.template_2019 select,
+html[data-theme="dark"] body.template_2019 textarea,
+html[data-theme="dark"] body.template_2019 input[type="text"],
+html[data-theme="dark"] body.template_2019 input[type="email"],
+html[data-theme="dark"] body.template_2019 input[type="password"],
+html[data-theme="dark"] body.template_2019 input[type="number"],
+html[data-theme="dark"] body.template_2019 input[type="search"],
+html[data-theme="dark"] body.template_2019 input[type="url"],
+html[data-theme="dark"] body.template_2019 input[type="tel"],
+html[data-theme="dark"] body.template_2019 .form-select,
+html[data-theme="dark"] body.template_2019 .input-group-text {
+background-color: var(--zgo-dark-elev) !important;
+color: var(--zgo-dark-text) !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .form-control:hover,
+html[data-theme="dark"] body.template_2019 .form-control:focus,
+html[data-theme="dark"] body.template_2019 select:focus,
+html[data-theme="dark"] body.template_2019 textarea:focus {
+background: #1c2c41 !important;
+color: #e7edf6 !important;
+border-color: #405570 !important;
+}
+html[data-theme="dark"] body.template_2019 .form-control::placeholder,
+html[data-theme="dark"] body.template_2019 input::placeholder,
+html[data-theme="dark"] body.template_2019 textarea::placeholder {
+color: #8fa0b5 !important;
+}
+html[data-theme="dark"] body.template_2019 .form-credentials:not(.form-credentials-modal),
+html[data-theme="dark"] body.template_2019 .form-group,
+html[data-theme="dark"] body.template_2019 .form-row,
+html[data-theme="dark"] body.template_2019 fieldset,
+html[data-theme="dark"] body.template_2019 .fieldset,
+html[data-theme="dark"] body.template_2019 .section-main form > .row,
+html[data-theme="dark"] body.template_2019 .section-main .tab-content,
+html[data-theme="dark"] body.template_2019 .section-main .tab-pane {
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .section-main form.card,
+html[data-theme="dark"] body.template_2019 .section-main form .card,
+html[data-theme="dark"] body.template_2019 .section-main .tab-content > .card,
+html[data-theme="dark"] body.template_2019 .section-main .border,
+html[data-theme="dark"] body.template_2019 .section-main .border-top,
+html[data-theme="dark"] body.template_2019 .section-main .border-bottom,
+html[data-theme="dark"] body.template_2019 .section-main .border-left,
+html[data-theme="dark"] body.template_2019 .section-main .border-right {
+border-color: #304259 !important;
+}
+/* Select2 / 插件下拉残留白底 */
+html[data-theme="dark"] body.template_2019 .select2-container--default .select2-selection--single,
+html[data-theme="dark"] body.template_2019 .select2-container--default .select2-selection--multiple,
+html[data-theme="dark"] body.template_2019 .select2-dropdown {
+background-color: var(--zgo-dark-elev) !important;
+color: var(--zgo-dark-text) !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .select2-container--default .select2-selection--single .select2-selection__rendered,
+html[data-theme="dark"] body.template_2019 .select2-results__option {
+color: var(--zgo-dark-text) !important;
+}
+html[data-theme="dark"] body.template_2019 .breadcrumb,
+html[data-theme="dark"] body.template_2019 .breadcrumb-item,
+html[data-theme="dark"] body.template_2019 .breadcrumb-item a {
+color: var(--zgo-dark-muted) !important;
+background-color: transparent !important;
+}
+html[data-theme="dark"] body.template_2019 .pagination .page-link {
+background: var(--zgo-dark-elev) !important;
+color: var(--zgo-dark-text) !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .pagination .page-item.active .page-link {
+background: #6558e8 !important;
+border-color: #6558e8 !important;
+color: #fff !important;
+}
+/* 内联 style 白底兜底（主题/插件残留） */
+html[data-theme="dark"] body.template_2019 .section-main [style*="background:#fff"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="background: #fff"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="background:#ffffff"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="background: #ffffff"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="background-color:#fff"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="background-color: #fff"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="background-color:#ffffff"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="background-color: #ffffff"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="background:#FFF"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="background: #FFF"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="background:#FFFFFF"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="background: #FFFFFF"] {
+background: var(--zgo-dark-panel) !important;
+background-color: var(--zgo-dark-panel) !important;
+color: var(--zgo-dark-text) !important;
+}
+/* 页脚 */
+html[data-theme="dark"] body.template_2019 .footer-content,
+html[data-theme="dark"] body.template_2019 .footer-content .footer,
+html[data-theme="dark"] body.template_2019 .footer-content .footer small {
+color: #c5d2e3 !important;
+}
+html[data-theme="dark"] body.template_2019 .footer-content .footer .nav-link {
+color: #d0dae8 !important;
+}
+html[data-theme="dark"] body.template_2019 .footer-content .footer .nav-link:hover {
+color: #c4bbff !important;
+}
+/* 兜底：主题残留深灰字 */
+html[data-theme="dark"] body.template_2019 .section-main [style*="color:#373a3c"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="color: #373a3c"],
+html[data-theme="dark"] body.template_2019 .section-main [style*="color:#4f5457"] {
+color: var(--zgo-dark-text) !important;
+}
+/* —— HostBill 主题残留白框（核验 A/C/D） —— */
+html[data-theme="dark"] body.template_2019 .info-box,
+html[data-theme="dark"] body.template_2019 .info-box .info-box-items,
+html[data-theme="dark"] body.template_2019 .info-box-items,
+html[data-theme="dark"] body.template_2019 .info-box .info-box-header,
+html[data-theme="dark"] body.template_2019 .info-box .info-box-body {
+background-color: var(--zgo-dark-panel) !important;
+background-image: none !important;
+color: var(--zgo-dark-text) !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .info-box a:not(.btn):not(.badge),
+html[data-theme="dark"] body.template_2019 .info-box-items a:not(.btn):not(.badge) {
+color: #d7d2ff !important;
+}
+html[data-theme="dark"] body.template_2019 .info-box .table,
+html[data-theme="dark"] body.template_2019 .info-box-items .table,
+html[data-theme="dark"] body.template_2019 .info-box .table td,
+html[data-theme="dark"] body.template_2019 .info-box .table th {
+background-color: transparent !important;
+color: var(--zgo-dark-text) !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 section.input-self-box,
+html[data-theme="dark"] body.template_2019 section.input-self-box.fluid,
+html[data-theme="dark"] body.template_2019 .input-self-box,
+html[data-theme="dark"] body.template_2019 .input-self-box.fluid {
+background-color: var(--zgo-dark-panel) !important;
+background-image: none !important;
+color: var(--zgo-dark-text) !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .input-self-box label,
+html[data-theme="dark"] body.template_2019 .input-self-box p,
+html[data-theme="dark"] body.template_2019 .input-self-box .form-text {
+color: var(--zgo-dark-text-soft) !important;
+}
+html[data-theme="dark"] body.template_2019 .leftnavigation-box,
+html[data-theme="dark"] body.template_2019 ul.leftnavigation-box,
+html[data-theme="dark"] body.template_2019 .leftnavigation-box .nav-item,
+html[data-theme="dark"] body.template_2019 ul.leftnavigation-box .nav-item,
+html[data-theme="dark"] body.template_2019 .leftnavigation-box .nav-link,
+html[data-theme="dark"] body.template_2019 ul.leftnavigation-box .nav-link {
+background-color: var(--zgo-dark-panel) !important;
+background-image: none !important;
+color: #c5d2e3 !important;
+border-color: #304259 !important;
+}
+html[data-theme="dark"] body.template_2019 .leftnavigation-box .nav-item.active,
+html[data-theme="dark"] body.template_2019 .leftnavigation-box .nav-item.active .nav-link,
+html[data-theme="dark"] body.template_2019 .leftnavigation-box .nav-link.active {
+background-color: var(--zgo-dark-elev) !important;
+color: #f2f6fb !important;
+}
+html[data-theme="dark"] body.template_2019 .leftnavigation-box .nav-link:hover,
+html[data-theme="dark"] body.template_2019 .leftnavigation-box .nav-item:hover > .nav-link {
+color: #f2f6fb !important;
+background-color: rgba(255, 255, 255, .04) !important;
+}
+html[data-theme="dark"] body.template_2019 .leftnavigation-box a.text-danger,
+html[data-theme="dark"] body.template_2019 .leftnavigation-box .nav-link.text-danger {
+color: #ff8a8a !important;
+}
+/* —— 细节抛光：服务侧栏 / 控制面板入口 / 徽章 / 次要按钮 —— */
+html[data-theme="dark"] body.template_2019 .section-main ul.leftnavigation-box,
+html[data-theme="dark"] body.template_2019 .section-main ul.leftnavigation-box.nav.flex-column {
+background: #121c2b !important;
+border: 1px solid #304259 !important;
+border-radius: 10px !important;
+padding: 10px 8px !important;
+margin-right: 0 !important;
+}
+html[data-theme="dark"] body.template_2019 .section-main ul.leftnavigation-box > .nav-item {
+background: transparent !important;
+margin: 3px 0 !important;
+border: 0 !important;
+border-radius: 8px !important;
+}
+html[data-theme="dark"] body.template_2019 .section-main ul.leftnavigation-box.nav.flex-column > .nav-item > .nav-link {
+background: transparent !important;
+color: #d5e0ee !important;
+padding: 10px 14px !important;
+border-radius: 8px !important;
+border: 0 !important;
+min-height: 40px;
+line-height: 1.35 !important;
+display: flex !important;
+align-items: center !important;
+}
+html[data-theme="dark"] body.template_2019 .section-main ul.leftnavigation-box.nav.flex-column > .nav-item > .nav-link.active {
+background: #24344d !important;
+color: #ffffff !important;
+box-shadow: inset 3px 0 0 #6558e8 !important;
+}
+html[data-theme="dark"] body.template_2019 .section-main ul.leftnavigation-box.nav.flex-column > .nav-item > .nav-link:hover {
+background: rgba(255, 255, 255, .08) !important;
+color: #ffffff !important;
+}
+html[data-theme="dark"] body.template_2019 .section-main ul.leftnavigation-box .nav-link.text-danger,
+html[data-theme="dark"] body.template_2019 .section-main ul.leftnavigation-box .nav-link.text-danger:hover {
+color: #ff8a8a !important;
+}
+/* 控制面板入口：去掉双层 widget 空条 */
+html[data-theme="dark"] body.template_2019 .section-account-service .w-100 > .widget {
+background: transparent !important;
+border: 0 !important;
+box-shadow: none !important;
+padding: 0 !important;
+}
+html[data-theme="dark"] body.template_2019 .section-account-service .widget > .widget.widget-append,
+html[data-theme="dark"] body.template_2019 .section-account-service .widget.widget-append {
+background: #172437 !important;
+border: 1px solid #304259 !important;
+border-radius: 10px !important;
+padding: 14px 16px !important;
+display: flex !important;
+align-items: center !important;
+flex-wrap: wrap !important;
+gap: 8px !important;
+}
+html[data-theme="dark"] body.template_2019 .section-account-service .widget.widget-append > .btn.btn-primary {
+margin: 0 !important;
+}
+html[data-theme="dark"] body.template_2019 .section-account-service .widget.widget-append br {
+display: none !important;
+}
+html[data-theme="dark"] body.template_2019 .section-account-service #vm-menu:empty {
+display: none !important;
+}
+html[data-theme="dark"] body.template_2019 .section-account-service .cloud:not(:has(li)) {
+display: none !important;
+}
+/* 状态徽章：去掉近白/粉彩底 */
+html[data-theme="dark"] body.template_2019 .badge.badge-Cancelled,
+html[data-theme="dark"] body.template_2019 .badge.badge-Canceled,
+html[data-theme="dark"] body.template_2019 .badge.badge-Closed,
+html[data-theme="dark"] body.template_2019 .badge.badge-Draft,
+html[data-theme="dark"] body.template_2019 .badge.badge-Dead,
+html[data-theme="dark"] body.template_2019 .badge.badge-Creditnote {
+background-color: #2a3548 !important;
+color: #c5d2e3 !important;
+border: 0 !important;
+}
+html[data-theme="dark"] body.template_2019 .badge.badge-Active,
+html[data-theme="dark"] body.template_2019 .badge.badge-Paid,
+html[data-theme="dark"] body.template_2019 .badge.badge-Open,
+html[data-theme="dark"] body.template_2019 .badge.badge-Opened {
+background-color: rgba(45, 199, 107, .16) !important;
+color: #7dcea0 !important;
+border: 0 !important;
+}
+html[data-theme="dark"] body.template_2019 .badge.badge-Answered,
+html[data-theme="dark"] body.template_2019 .badge.badge-Suspended {
+background-color: rgba(246, 187, 66, .16) !important;
+color: #f6d58a !important;
+border: 0 !important;
+}
+html[data-theme="dark"] body.template_2019 .badge.badge-Terminated,
+html[data-theme="dark"] body.template_2019 .badge.badge-Unpaid,
+html[data-theme="dark"] body.template_2019 .badge.badge-Refunded {
+background-color: rgba(217, 37, 46, .16) !important;
+color: #ff8a8a !important;
+border: 0 !important;
+}
+/* 次要按钮 / View all / 筛选 */
+html[data-theme="dark"] body.template_2019 .btn.btn-secondary,
+html[data-theme="dark"] body.template_2019 .btn.btn-sm.btn-secondary,
+html[data-theme="dark"] body.template_2019 #service-filters,
+html[data-theme="dark"] body.template_2019 .btn-view-all,
+html[data-theme="dark"] body.template_2019 a.btn.btn-secondary {
+background-color: #1c2c41 !important;
+color: #e7edf6 !important;
+border: 1px solid #304259 !important;
+box-shadow: none !important;
+}
+html[data-theme="dark"] body.template_2019 .btn.btn-secondary:hover,
+html[data-theme="dark"] body.template_2019 .btn.btn-sm.btn-secondary:hover,
+html[data-theme="dark"] body.template_2019 .btn-view-all:hover,
+html[data-theme="dark"] body.template_2019 a.btn.btn-secondary:hover {
+background-color: #24344d !important;
+color: #ffffff !important;
+border-color: #405570 !important;
+}
+/* 工单附件缩略图框 */
+html[data-theme="dark"] body.template_2019 .hbfiles .hbfile,
+html[data-theme="dark"] body.template_2019 .hbfile-placeholder-box {
+background-color: #121c2b !important;
+border-color: #304259 !important;
+color: var(--zgo-dark-text) !important;
+}
+/* —— 白天模式：服务侧栏可读性 —— */
+body.template_2019:not([data-theme="dark"]) ul.leftnavigation-box,
+html:not([data-theme="dark"]) body.template_2019 ul.leftnavigation-box {
+background: #ffffff !important;
+border: 1px solid #e3e8ef !important;
+border-radius: 10px !important;
+padding: 10px 8px !important;
+margin-right: 0 !important;
+}
+body.template_2019:not([data-theme="dark"]) ul.leftnavigation-box > .nav-item,
+html:not([data-theme="dark"]) body.template_2019 ul.leftnavigation-box > .nav-item {
+background: transparent !important;
+margin: 3px 0 !important;
+border: 0 !important;
+border-radius: 8px !important;
+}
+body.template_2019:not([data-theme="dark"]) ul.leftnavigation-box.nav.flex-column > .nav-item > .nav-link,
+html:not([data-theme="dark"]) body.template_2019 ul.leftnavigation-box.nav.flex-column > .nav-item > .nav-link,
+body.template_2019:not([data-theme="dark"]) ul.leftnavigation-box .nav-link,
+html:not([data-theme="dark"]) body.template_2019 ul.leftnavigation-box .nav-link {
+color: #2f3a4a !important;
+background: transparent !important;
+padding: 10px 14px !important;
+border-radius: 8px !important;
+min-height: 40px;
+line-height: 1.35 !important;
+display: flex !important;
+align-items: center !important;
+}
+body.template_2019:not([data-theme="dark"]) ul.leftnavigation-box.nav.flex-column > .nav-item > .nav-link.active,
+html:not([data-theme="dark"]) body.template_2019 ul.leftnavigation-box.nav.flex-column > .nav-item > .nav-link.active {
+color: #1a73e8 !important;
+background: #eef3fb !important;
+box-shadow: inset 3px 0 0 #6558e8 !important;
+font-weight: 500 !important;
+}
+body.template_2019:not([data-theme="dark"]) ul.leftnavigation-box.nav.flex-column > .nav-item > .nav-link:hover,
+html:not([data-theme="dark"]) body.template_2019 ul.leftnavigation-box.nav.flex-column > .nav-item > .nav-link:hover {
+color: #172437 !important;
+background: #f3f6fa !important;
+}
+body.template_2019:not([data-theme="dark"]) ul.leftnavigation-box .nav-link.text-danger,
+html:not([data-theme="dark"]) body.template_2019 ul.leftnavigation-box .nav-link.text-danger {
+color: #d9252e !important;
+}
+/* Service details left nav: Proxmox/cloudhosting column, not .leftnavigation-box */
+html[data-theme="dark"] body.template_2019 .section-main.service-layout-left .cloud .cloud-top,
+html[data-theme="dark"] body.template_2019 .section-main .cloud .cloud-top,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top ul.level-1,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top ul.level-1 .menu-item,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .cloud-nav,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .cloud-nav .level-1,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .cloud-nav .level-1 .menu-item {
+background: var(--zgo-dark-panel) !important;
+background-color: var(--zgo-dark-panel) !important;
+color: var(--zgo-dark-text) !important;
+box-shadow: none !important;
+}
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top ul.level-1 .menu-item > a,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top ul.level-1 .menu-item > a span,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .cloud-nav .level-1 .menu-item a,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .cloud-nav .level-1 .menu-item a span {
+color: var(--zgo-dark-text-soft, #c5d2e3) !important;
+background: transparent !important;
+background-color: transparent !important;
+text-shadow: none !important;
+}
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top ul.level-1 .menu-item.current-menu-item,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top ul.level-1 .menu-item.current-menu-item > a,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top ul.level-1 .menu-item.current-menu-item > a span,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .cloud-nav .level-1 .menu-item.current-menu-item,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .cloud-nav .level-1 .menu-item.current-menu-item > a,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .cloud-nav .level-1 .menu-item.current-menu-item > a span {
+color: #f2f6fb !important;
+background: var(--zgo-dark-elev) !important;
+background-color: var(--zgo-dark-elev) !important;
+font-weight: 500 !important;
+}
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top ul.level-1 .menu-item:hover > a,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .cloud-nav .level-1 .menu-item:hover > a {
+color: #ffffff !important;
+}
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top h1,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top h1.os-logo,
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .cloud-header h1 {
+color: #f2f6fb !important;
+}
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .dropdown-menu {
+background: var(--zgo-dark-elev) !important;
+border-color: var(--zgo-border, #304259) !important;
+}
+html[data-theme="dark"] body.template_2019 .cloud .cloud-top .dropdown-menu a {
+color: var(--zgo-dark-text) !important;
+background: transparent !important;
+}
+/* ===== 深色模式补充结束 ===== */
+/* ===== 手机端 Logo 修复 ===== */
+/* ZgoCloud 手机顶栏 Logo 修复（仅 ≤993px） */
+@media (max-width: 993px){
+.navbar .navbar-left .navbar-brand{
+flex:0 0 auto; height:auto; display:flex; align-items:center;
+margin-right:.5rem; overflow:visible;
+}
+.navbar .navbar-left .navbar-brand img{
+height:20px; width:auto; max-width:none; max-height:none;
+}
+.navbar .navbar-left > .d-flex{ flex:0 1 auto; min-width:0; }
+.navbar .navbar-left .d-flex{flex-wrap:nowrap;}
+.navbar .navbar-left a.btn-left-navbar.theme-toggle-btn-control{ flex:0 0 48px; width:48px; min-width:48px; height:26px; padding:0; margin:0 2px; display:flex; align-items:center; justify-content:center; box-sizing:border-box; } .navbar .navbar-left .theme-toggle-btn-control .theme-toggle-btn{ flex:0 0 44px; width:44px; min-width:44px; height:22px; margin:0; font-size:8.8px; } .navbar .navbar-left .navbar-order-toggler{ font-size:.95rem; padding:4px 10px; margin:0 4px; display:inline-flex; align-items:center; } .navbar .navbar-left .navbar-order-toggler i{ font-size:14px; width:14px; margin-left:0 !important; }
+.navbar .navbar-left .btn-left-navbar{ margin:2px 1px; padding:4px 5px; }
+}
+@media (max-width: 360px){
+.navbar .navbar-left .navbar-brand img{ height:20px; }
+}
+/* ===== 手机端 Logo 修复结束 ===== */
+/* ===== ZgoCloud Baseline 完整美化：结束 ===== */
+</style>
+<script type="text/javascript">
+        var jsLang = {
+            yes: "",
+            no: "",
+            search: {
+                error: {
+                    source: "Cannot search. No source used, and Search API module was not included",
+                    noResultsHeader: "No Results",
+                    noResults: "Your search returned no results",
+                    noEndpoint: "No search endpoint was specified",
+                    serverError: "There was an issue querying the server."
+                }
+            },
+            more: "More",
+            viewAllResults: "View All Results",
+            errors: {
+                noInvoiceCheckedForDownload: "",
+                canNotPayWithStatus: "",
+                invoiceMerged: "",
+            }
+        };
+    </script>
+<script type="text/javascript" src="https://clients.zgovps.com/templates/baseline/dist/js/main.min.js?v=6a1464dd"></script>
+<script type="text/javascript">
+            $(function () {
+                $('.theme-toggle-btn-control').attr('aria-checked', document.documentElement.getAttribute('data-theme') === 'dark' ? 'true' : 'false');
+            });
+            $(document).on('click', '.theme-toggle-btn-control', function (e) {
+                e.preventDefault();
+                var light = document.getElementById('theme-style-light'),
+                    dark = document.getElementById('theme-style-dark'),
+                    isDark = document.documentElement.getAttribute('data-theme') === 'dark',
+                    next = isDark ? 'light' : 'dark';
+
+                light.media = next === 'dark' ? 'not all' : 'all';
+                dark.media = next === 'dark' ? 'all' : 'not all';
+                document.documentElement.setAttribute('data-theme', next);
+                $('.theme-toggle-btn-control').attr('aria-checked', next === 'dark' ? 'true' : 'false');
+                try {
+                    localStorage.setItem('hb_theme', next);
+                } catch (e) {}
+            });
+        </script>
+<script type="text/javascript">
+        
+    </script>
+<script type="text/javascript" src="https://clients.zgovps.com/?cmd=hbchat&amp;action=embed"></script>
+<script type="text/javascript">
+
+        var infos = [];
+        var errors = [];
+        var pos_popups = "topright";
+
+        
+        var pnotify_stack = {
+            topleft: {"dir1": "down", "dir2": "right", "push": "top"},
+            bottomleft: {"dir1": "right", "dir2": "up", "push": "top"},
+            bottomright: {"dir1": "up", "dir2": "left", "firstpos1": 25, "firstpos2": 25},
+            modal: {"dir1": "down", "dir2": "right", "push": "top", "modal": true, "overlay_close": true},
+        };
+        var pntf_opts = {
+            history: false,
+            buttons: {sticker: false},
+            hide: false, sticker: false, icon: false
+        };
+        switch (pos_popups) {
+            case "topleft":
+                pntf_opts.stack = pnotify_stack.topleft;
+                pntf_opts.addclass = "stack-topleft";
+                break;
+            case "topcenter":
+                pntf_opts.stack = pnotify_stack.modal;
+                pntf_opts.addclass = "stack-modal stack-topcenter";
+                $("<style type='text/css'>.ui-pnotify-modal-overlay{visibility: hidden}</style>").appendTo("head");
+                break;
+            case "bottomleft":
+                pntf_opts.stack = pnotify_stack.bottomleft;
+                pntf_opts.addclass = "stack-bottomleft";
+                break;
+            case "bottomright":
+                pntf_opts.stack = pnotify_stack.bottomright;
+                pntf_opts.addclass = "stack-bottomright";
+                break;
+            case "modal":
+                pntf_opts.stack = pnotify_stack.modal;
+                pntf_opts.addclass = "stack-modal";
+                break;
+        }
+        $(document).ready(function () {
+            setTimeout(function () {
+                $.each(infos, function(index, item) {
+                    pntf_opts.text = item;
+                    pntf_opts.type = 'info';
+                    new PNotify(pntf_opts);
+                });
+                $.each(errors, function(index, item) {
+                    pntf_opts.text = item;
+                    pntf_opts.type = 'error';
+                    new PNotify(pntf_opts);
+                });
+            }, 300);
+        });
+        
+    </script>
+<meta name="csrf-token" content="79c212472b104bafdc3f5a3343a00f86"/>
+<script type="text/javascript" src="includes/modules/Other/state_province_select/script.js?v=d142378f9eb6e76da92b518dc8e728ff"></script>
+<script>
+	 $(function () { 
+	     $.fn.stateProvinceSelect.states = {"AF":["Badakhshan","Badghis","Baghlan","Balkh","Bamyan","Daykundi","Farah","Faryab","Ghazni","Gh\u014dr","Helmand","Herat","Jowzjan","Kabul","Kandahar","Kapisa","Khost","Kunar","Kunduz Province","Laghman","Logar","Nangarhar","Nimruz","Nuristan","Paktia","Paktika","Panjshir","Parwan","Samangan","Sar-e Pol","Takhar","Urozgan","Zabul"],"AL":["Berat County","Berat District","Bulqiz\u00eb District","Delvin\u00eb District","Devoll District","Dib\u00ebr County","Dib\u00ebr District","Durr\u00ebs County","Durr\u00ebs District","Elbasan County","Fier County","Fier District","Gjirokast\u00ebr County","Gjirokast\u00ebr District","Gramsh District","Has District","Kavaj\u00eb District","Kolonj\u00eb District","Kor\u00e7\u00eb County","Kor\u00e7\u00eb District","Kruj\u00eb District","Ku\u00e7ov\u00eb District","Kuk\u00ebs County","Kuk\u00ebs District","Kurbin District","Lezh\u00eb County","Lezh\u00eb District","Librazhd District","Lushnj\u00eb District","Mal\u00ebsi e Madhe District","Mallakast\u00ebr District","Mat District","Mirdit\u00eb District","Peqin District","P\u00ebrmet District","Pogradec District","Puk\u00eb District","Sarand\u00eb District","Shkod\u00ebr County","Shkod\u00ebr District","Skrapar District","Tepelen\u00eb District","Tirana County","Tirana District","Tropoj\u00eb District","Vlor\u00eb County","Vlor\u00eb District"],"DZ":["Adrar","A\u00efn Defla","A\u00efn T\u00e9mouchent","Algiers","Annaba","Batna","B\u00e9char","B\u00e9ja\u00efa","B\u00e9ni Abb\u00e8s","Biskra","Blida","Bordj Baji Mokhtar","Bordj Bou Arr\u00e9ridj","Bou\u00efra","Boumerd\u00e8s","Chlef","Constantine","Djanet","Djelfa","El Bayadh","El M'ghair","El Menia","El Oued","El Tarf","Gharda\u00efa","Guelma","Illizi","In Guezzam","In Salah","Jijel","Khenchela","Laghouat","M'Sila","Mascara","M\u00e9d\u00e9a","Mila","Mostaganem","Naama","Oran","Ouargla","Ouled Djellal","Oum El Bouaghi","Relizane","Sa\u00efda","S\u00e9tif","Sidi Bel Abb\u00e8s","Skikda","Souk Ahras","Tamanghasset","T\u00e9bessa","Tiaret","Timimoun","Tindouf","Tipasa","Tissemsilt","Tizi Ouzou","Tlemcen","Touggourt"],"AD":["Andorra la Vella","Canillo","Encamp","Escaldes-Engordany","La Massana","Ordino","Sant Juli\u00e0 de L\u00f2ria"],"AO":["Bengo Province","Benguela Province","Bi\u00e9 Province","Cabinda Province","Cuando Cubango Province","Cuanza Norte Province","Cuanza Sul","Cunene Province","Huambo Province","Hu\u00edla Province","Luanda Province","Lunda Norte Province","Lunda Sul Province","Malanje Province","Moxico Province","U\u00edge Province","Zaire Province"],"AG":["Barbuda","Redonda","Saint George Parish","Saint John Parish","Saint Mary Parish","Saint Paul Parish","Saint Peter Parish","Saint Philip Parish"],"AR":["Buenos Aires","Catamarca","Chaco","Chubut","Ciudad Aut\u00f3noma de Buenos Aires","C\u00f3rdoba","Corrientes","Entre R\u00edos","Formosa","Jujuy","La Pampa","La Rioja","Mendoza","Misiones","Neuqu\u00e9n","R\u00edo Negro","Salta","San Juan","San Luis","Santa Cruz","Santa Fe","Santiago del Estero","Tierra del Fuego","Tucum\u00e1n"],"AM":["Aragatsotn Region","Ararat Province","Armavir Region","Gegharkunik Province","Kotayk Region","Lori Region","Shirak Region","Syunik Province","Tavush Region","Vayots Dzor Region","Yerevan"],"AU":["Australian Capital Territory","New South Wales","Northern Territory","Queensland","South Australia","Tasmania","Victoria","Western Australia"],"AT":["Burgenland","Carinthia","Lower Austria","Salzburg","Styria","Tyrol","Upper Austria","Vienna","Vorarlberg"],"AZ":["Absheron District","Agdam District","Agdash District","Aghjabadi District","Agstafa District","Agsu District","Astara District","Babek District","Baku","Balakan District","Barda District","Beylagan District","Bilasuvar District","Dashkasan District","Fizuli District","Ganja","G\u0259d\u0259b\u0259y","Gobustan District","Goranboy District","Goychay","Goygol District","Hajigabul District","Imishli District","Ismailli District","Jabrayil District","Jalilabad District","Julfa District","Kalbajar District","Kangarli District","Khachmaz District","Khizi District","Khojali District","Kurdamir District","Lachin District","Lankaran","Lankaran District","Lerik District","Martuni","Masally District","Mingachevir","Nakhchivan Autonomous Republic","Neftchala District","Oghuz District","Ordubad District","Qabala District","Qakh District","Qazakh District","Quba District","Qubadli District","Qusar District","Saatly District","Sabirabad District","Sadarak District","Salyan District","Samukh District","Shabran District","Shahbuz District","Shaki","Shaki District","Shamakhi District","Shamkir District","Sharur District","Shirvan","Shusha District","Siazan District","Sumqayit","Tartar District","Tovuz District","Ujar District","Yardymli District","Yevlakh","Yevlakh District","Zangilan District","Zaqatala District","Zardab District"],"BH":["Capital Governorate","Central Governorate","Muharraq Governorate","Northern Governorate","Southern Governorate"],"BD":["Bagerhat District","Bahadia","Bandarban District","Barguna District","Barisal District","Barisal Division","Bhola District","Bogra District","Brahmanbaria District","Chandpur District","Chapai Nawabganj District","Chittagong District","Chittagong Division","Chuadanga District","Comilla District","Cox's Bazar District","Dhaka District","Dhaka Division","Dinajpur District","Faridpur District","Feni District","Gaibandha District","Gazipur District","Gopalganj District","Habiganj District","Jamalpur District","Jessore District","Jhalokati District","Jhenaidah District","Joypurhat District","Khagrachari District","Khulna District","Khulna Division","Kishoreganj District","Kurigram District","Kushtia District","Lakshmipur District","Lalmonirhat District","Madaripur District","Meherpur District","Moulvibazar District","Munshiganj District","Mymensingh District","Mymensingh Division","Naogaon District","Narail District","Narayanganj District","Natore District","Netrokona District","Nilphamari District","Noakhali District","Pabna District","Panchagarh District","Patuakhali District","Pirojpur District","Rajbari District","Rajshahi District","Rajshahi Division","Rangamati Hill District","Rangpur District","Rangpur Division","Satkhira District","Shariatpur District","Sherpur District","Sirajganj District","Sunamganj District","Sylhet District","Sylhet Division","Tangail District","Thakurgaon District"],"BB":["Christ Church","Saint Andrew","Saint George","Saint James","Saint John","Saint Joseph","Saint Lucy","Saint Michael","Saint Peter","Saint Philip","Saint Thomas"],"BY":["Brest Region","Gomel Region","Grodno Region","Minsk","Minsk Region","Mogilev Region","Vitebsk Region"],"BE":["Antwerpen","Limburg","Oost-Vlaanderen","Vlaams-Brabant","West-Vlaanderen","Waals-Brabant","Henegouwen","Luik","Luxemburg","Namen"],"BZ":["Belize District","Cayo District","Corozal District","Orange Walk District","Stann Creek District","Toledo District"],"BJ":["Alibori Department","Atakora Department","Atlantique Department","Borgou Department","Collines Department","Donga Department","Kouffo Department","Littoral Department","Mono Department","Ou\u00e9m\u00e9 Department","Plateau Department","Zou Department"],"BM":["Devonshire Parish","Hamilton Parish","Paget Parish","Pembroke Parish","Saint George's Parish","Sandys Parish","Smith's Parish,","Southampton Parish","Warwick Parish"],"BT":["Bumthang District","Chukha District","Dagana District","Gasa District","Haa District","Lhuntse District","Mongar District","Paro District","Pemagatshel District","Punakha District","Samdrup Jongkhar District","Samtse District","Sarpang District","Thimphu District","Trashigang District","Trongsa District","Tsirang District","Wangdue Phodrang District","Zhemgang District"],"BO":["Beni Department","Chuquisaca Department","Cochabamba Department","La Paz Department","Oruro Department","Pando Department","Potos\u00ed Department","Santa Cruz Department","Tarija Department"],"BQ":["Bonaire","Saba","Sint Eustatius"],"BA":["Bosnian Podrinje Canton","Br\u010dko District","Canton 10","Central Bosnia Canton","Federation of Bosnia and Herzegovina","Herzegovina-Neretva Canton","Posavina Canton","Republika Srpska","Sarajevo Canton","Tuzla Canton","Una-Sana Canton","West Herzegovina Canton","Zenica-Doboj Canton"],"BW":["Central District","Ghanzi District","Kgalagadi District","Kgatleng District","Kweneng District","Ngamiland","North-East District","North-West District","South-East District","Southern District"],"BR":["Acre","Alagoas","Amap\u00e1","Amazonas","Bahia","Cear\u00e1","Distrito Federal","Goi\u00e1s","Esp\u00edrito Santo","Maranh\u00e3o","Mato Grosso","Mato Grosso do Sul","Minas Gerais","Par\u00e1","Para\u00edba","Paran\u00e1","Pernambuco","Piau\u00ed","Rio de Janeiro","Rio Grande do Norte","Rio Grande do Sul","Rond\u00f4nia","Roraima","S\u00e3o Paulo","Santa Catarina","Sergipe","Tocantins"],"BN":["Belait District","Brunei-Muara District","Temburong District","Tutong District"],"BG":["Blagoevgrad Province","Burgas Province","Dobrich Province","Gabrovo Province","Haskovo Province","Kardzhali Province","Kyustendil Province","Lovech Province","Montana Province","Pazardzhik Province","Pernik Province","Pleven Province","Plovdiv Province","Razgrad Province","Ruse Province","Shumen","Silistra Province","Sliven Province","Smolyan Province","Sofia City Province","Sofia Province","Stara Zagora Province","Targovishte Province","Varna Province","Veliko Tarnovo Province","Vidin Province","Vratsa Province","Yambol Province"],"BF":["Bal\u00e9 Province","Bam Province","Banwa Province","Baz\u00e8ga Province","Boucle du Mouhoun Region","Bougouriba Province","Boulgou","Cascades Region","Centre","Centre-Est Region","Centre-Nord Region","Centre-Ouest Region","Centre-Sud Region","Como\u00e9 Province","Est Region","Ganzourgou Province","Gnagna Province","Gourma Province","Hauts-Bassins Region","Houet Province","Ioba Province","Kadiogo Province","K\u00e9n\u00e9dougou Province","Komondjari Province","Kompienga Province","Kossi Province","Koulp\u00e9logo Province","Kouritenga Province","Kourw\u00e9ogo Province","L\u00e9raba Province","Loroum Province","Mouhoun","Nahouri Province","Namentenga Province","Nayala Province","Nord Region, Burkina Faso","Noumbiel Province","Oubritenga Province","Oudalan Province","Passor\u00e9 Province","Plateau-Central Region","Poni Province","Sahel Region","Sangui\u00e9 Province","Sanmatenga Province","S\u00e9no Province","Sissili Province","Soum Province","Sourou Province","Sud-Ouest Region","Tapoa Province","Tuy Province","Yagha Province","Yatenga Province","Ziro Province","Zondoma Province","Zoundw\u00e9ogo Province"],"BI":["Bubanza Province","Bujumbura Mairie Province","Bujumbura Rural Province","Bururi Province","Cankuzo Province","Cibitoke Province","Gitega Province","Karuzi Province","Kayanza Province","Kirundo Province","Makamba Province","Muramvya Province","Muyinga Province","Mwaro Province","Ngozi Province","Rumonge Province","Rutana Province","Ruyigi Province"],"KH":["Banteay Meanchey","Battambang","Kampong Cham","Kampong Chhnang","Kampong Speu","Kampong Thom","Kampot","Kandal","Kep","Koh Kong","Kratie","Mondulkiri","Oddar Meanchey","Pailin","Phnom Penh","Preah Vihear","Prey Veng","Pursat","Ratanakiri","Siem Reap","Sihanoukville","Stung Treng","Svay Rieng","Takeo"],"CM":["Adamawa","Centre","East","Far North","Littoral","North","Northwest","South","Southwest","West"],"CA":["Alberta","British Columbia","Manitoba","New Brunswick","Newfoundland","Northwest Territories","Nova Scotia","Nunavut","Ontario","Prince Edward Island","Quebec","Saskatchewan","Yukon Territory"],"CV":["Barlavento Islands","Boa Vista","Brava","Maio Municipality","Mosteiros","Paul","Porto Novo","Praia","Ribeira Brava Municipality","Ribeira Grande","Ribeira Grande de Santiago","Sal","Santa Catarina","Santa Catarina do Fogo","Santa Cruz","S\u00e3o Domingos","S\u00e3o Filipe","S\u00e3o Louren\u00e7o dos \u00d3rg\u00e3os","S\u00e3o Miguel","S\u00e3o Vicente","Sotavento Islands","Tarrafal","Tarrafal de S\u00e3o Nicolau"],"CF":["Bamingui-Bangoran Prefecture","Bangui","Basse-Kotto Prefecture","Haut-Mbomou Prefecture","Haute-Kotto Prefecture","K\u00e9mo Prefecture","Lobaye Prefecture","Mamb\u00e9r\u00e9-Kad\u00e9\u00ef","Mbomou Prefecture","Nana-Gr\u00e9bizi Economic Prefecture","Nana-Mamb\u00e9r\u00e9 Prefecture","Ombella-M'Poko Prefecture","Ouaka Prefecture","Ouham Prefecture","Ouham-Pend\u00e9 Prefecture","Sangha-Mba\u00e9r\u00e9","Vakaga Prefecture"],"TD":["Bahr el Gazel","Batha Region","Borkou","Ennedi Region","Ennedi-Est","Ennedi-Ouest","Gu\u00e9ra Region","Hadjer-Lamis","Kanem Region","Lac Region","Logone Occidental Region","Logone Oriental Region","Mandoul Region","Mayo-Kebbi Est Region","Mayo-Kebbi Ouest Region","Moyen-Chari Region","N'Djamena","Ouadda\u00ef Region","Salamat Region","Sila Region","Tandjil\u00e9 Region","Tibesti Region","Wadi Fira Region"],"CL":["Ais\u00e9n del General Carlos Iba\u00f1ez del Campo","Antofagasta","Arica y Parinacota","Atacama","Biob\u00edo","Coquimbo","La Araucan\u00eda","Libertador General Bernardo O'Higgins","Los Lagos","Los R\u00edos","Magallanes y de la Ant\u00e1rtica Chilena","Maule","\u00d1uble","Regi\u00f3n Metropolitana de Santiago","Tarapac\u00e1","Valpara\u00edso"],"CN":{"Beijing":"Beijing - \u5317\u4eac","Shanghai":"Shanghai - \u4e0a\u6d77","Tianjin":"Tianjin - \u5929\u6d25","Chongqing":"Chongqing - \u91cd\u5e86","Hong Kong":"Hong Kong - \u9999\u6e2f","Macao":"Macao - \u6fb3\u95e8","Anhui":"Anhui - \u5b89\u5fbd","Fujian":"Fujian - \u798f\u5efa","Gansu":"Gansu - \u7518\u8083","Guangdong":"Guangdong - \u5e7f\u4e1c","Guangxi":"Guangxi - \u5e7f\u897f","Guizhou":"Guizhou - \u8d35\u5dde","Hainan":"Hainan - \u6d77\u5357","Hebei":"Hebei - \u6cb3\u5317","Henan":"Henan - \u6cb3\u5357","Heilongjiang":"Heilongjiang - \u9ed1\u9f99\u6c5f","Hubei":"Hubei - \u6e56\u5317","Hunan":"Hunan - \u6e56\u5357","Jilin":"Jilin - \u5409\u6797","Jiangsu":"Jiangsu - \u6c5f\u82cf","Jiangxi":"Jiangxi - \u6c5f\u897f","Liaoning":"Liaoning - \u8fbd\u5b81","Inner Mongolia":"Inner Mongolia - \u5185\u8499\u53e4","Ningxia":"Ningxia - \u5b81\u590f","Qinghai":"Qinghai - \u9752\u6d77","Shandong":"Shandong - \u5c71\u4e1c","Shanxi":"Shanxi - \u5c71\u897f","Shaanxi":"Shaanxi - \u9655\u897f","Sichuan":"Sichuan - \u56db\u5ddd","Taiwan":"Taiwan - \u53f0\u6e7e","Tibet":"Tibet - \u897f\u85cf","Xinjiang":"Xinjiang - \u65b0\u7586","Yunnan":"Yunnan - \u4e91\u5357","Zhejiang":"Zhejiang - \u6d59\u6c5f"},"CO":["Amazonas","Antioquia","Arauca","Archipi\u00e9lago de San Andr\u00e9s, Providencia y Santa Catalina","Atl\u00e1ntico","Bogot\u00e1 D.C.","Bol\u00edvar","Boyac\u00e1","Caldas","Caquet\u00e1","Casanare","Cauca","Cesar","Choc\u00f3","C\u00f3rdoba","Cundinamarca","Guain\u00eda","Guaviare","Huila","La Guajira","Magdalena","Meta","Nari\u00f1o","Norte de Santander","Putumayo","Quind\u00edo","Risaralda","Santander","Sucre","Tolima","Valle del Cauca","Vaup\u00e9s","Vichada"],"KM":["Anjouan","Grande Comore","Moh\u00e9li"],"CG":["Bouenza Department","Brazzaville","Cuvette Department","Cuvette-Ouest Department","Kouilou Department","L\u00e9koumou Department","Likouala Department","Niari Department","Plateaux Department","Pointe-Noire","Pool Department","Sangha Department"],"CR":["Alajuela Province","Guanacaste Province","Heredia Province","Lim\u00f3n Province","Provincia de Cartago","Puntarenas Province","San Jos\u00e9 Province"],"CI":["Abidjan","Agn\u00e9by","Bafing Region","Bas-Sassandra District","Bas-Sassandra Region","Como\u00e9 District","Dengu\u00e9l\u00e9 District","Dengu\u00e9l\u00e9 Region","Dix-Huit Montagnes","Fromager","G\u00f4h-Djiboua District","Haut-Sassandra","Lacs District","Lacs Region","Lagunes District","Lagunes region","Marahou\u00e9 Region","Montagnes District","Moyen-Cavally","Moyen-Como\u00e9","N'zi-Como\u00e9","Sassandra-Marahou\u00e9 District","Savanes Region","Sud-Bandama","Sud-Como\u00e9","Vall\u00e9e du Bandama District","Vall\u00e9e du Bandama Region","Woroba District","Worodougou","Yamoussoukro","Zanzan Region"],"HR":["Bjelovar-Bilogora","Brod-Posavina","Dubrovnik-Neretva","Istria","Karlovac","Koprivnica-Kri\u017eevci","Krapina-Zagorje","Lika-Senj","Me\u0111imurje","Osijek-Baranja","Po\u017eega-Slavonia","Primorje-Gorski Kotar","\u0160ibenik-Knin","Sisak-Moslavina","Split-Dalmatia","Vara\u017edin","Virovitica-Podravina","Vukovar-Syrmia","Zadar","Zagreb","Zagreb"],"CU":["Artemisa Province","Camag\u00fcey Province","Ciego de \u00c1vila Province","Cienfuegos Province","Granma Province","Guant\u00e1namo Province","Havana Province","Holgu\u00edn Province","Isla de la Juventud","Las Tunas Province","Matanzas Province","Mayabeque Province","Pinar del R\u00edo Province","Sancti Sp\u00edritus Province","Santiago de Cuba Province","Villa Clara Province"],"CY":["Famagusta District (Ma\u011fusa)","Kyrenia District (Keryneia)","Larnaca District (Larnaka)","Limassol District (Leymasun)","Nicosia District (Lefko\u015fa)","Paphos District (Pafos)"],"CZ":["Bene\u0161ov","Beroun","Blansko","B\u0159eclav","Brno-m\u011bsto","Brno-venkov","Brunt\u00e1l","\u010cesk\u00e1 L\u00edpa","\u010cesk\u00e9 Bud\u011bjovice","\u010cesk\u00fd Krumlov","Cheb","Chomutov","Chrudim","D\u011b\u010d\u00edn","Doma\u017elice","Fr\u00fddek-M\u00edstek","Havl\u00ed\u010dk\u016fv Brod","Hodon\u00edn","Hradec Kr\u00e1lov\u00e9","Jablonec nad Nisou","Jesen\u00edk","Ji\u010d\u00edn","Jihlava","Jiho\u010desk\u00fd kraj","Jihomoravsk\u00fd kraj","Jind\u0159ich\u016fv Hradec","Karlovarsk\u00fd kraj","Karlovy Vary","Karvin\u00e1","Kladno","Klatovy","Kol\u00edn","Kraj Vyso\u010dina","Kr\u00e1lov\u00e9hradeck\u00fd kraj","Krom\u011b\u0159\u00ed\u017e","Kutn\u00e1 Hora","Liberec","Libereck\u00fd kraj","Litom\u011b\u0159ice","Louny","M\u011bln\u00edk","Mlad\u00e1 Boleslav","Moravskoslezsk\u00fd kraj","Most","N\u00e1chod","Nov\u00fd Ji\u010d\u00edn","Nymburk","Olomouc","Olomouck\u00fd kraj","Opava","Ostrava-m\u011bsto","Pardubice","Pardubick\u00fd kraj","Pelh\u0159imov","P\u00edsek","Plze\u0148-jih","Plze\u0148-m\u011bsto","Plze\u0148-sever","Plze\u0148sk\u00fd kraj","Prachatice","Praha-v\u00fdchod","Praha-z\u00e1pad","Praha, Hlavn\u00ed m\u011bsto","P\u0159erov","P\u0159\u00edbram","Prost\u011bjov","Rakovn\u00edk","Rokycany","Rychnov nad Kn\u011b\u017enou","Semily","Sokolov","Strakonice","St\u0159edo\u010desk\u00fd kraj","\u0160umperk","Svitavy","T\u00e1bor","Tachov","Teplice","T\u0159eb\u00ed\u010d","Trutnov","Uhersk\u00e9 Hradi\u0161t\u011b","\u00dasteck\u00fd kraj","\u00dast\u00ed nad Labem","\u00dast\u00ed nad Orlic\u00ed","Vset\u00edn","Vy\u0161kov","\u017d\u010f\u00e1r nad S\u00e1zavou","Zl\u00edn","Zl\u00ednsk\u00fd kraj","Znojmo"],"CD":["Bas-U\u00e9l\u00e9","\u00c9quateur","Haut-Katanga","Haut-Lomami","Haut-U\u00e9l\u00e9","Ituri","Kasa\u00ef","Kasa\u00ef Central","Kasa\u00ef Oriental","Kinshasa","Kongo Central","Kwango","Kwilu","Lomami","Lualaba","Mai-Ndombe","Maniema","Mongala","Nord-Kivu","Nord-Ubangi","Sankuru","Sud-Kivu","Sud-Ubangi","Tanganyika","Tshopo","Tshuapa"],"DK":["Capital Region of Denmark","Central Denmark Region","North Denmark Region","Region of Southern Denmark","Region Zealand"],"DJ":["Ali Sabieh Region","Arta Region","Dikhil Region","Djibouti","Obock Region","Tadjourah Region"],"DM":["Saint Andrew Parish","Saint David Parish","Saint George Parish","Saint John Parish","Saint Joseph Parish","Saint Luke Parish","Saint Mark Parish","Saint Patrick Parish","Saint Paul Parish","Saint Peter Parish"],"DO":["Azua Province","Baoruco Province","Barahona Province","Dajab\u00f3n Province","Distrito Nacional","Duarte Province","El Seibo Province","Espaillat Province","Hato Mayor Province","Hermanas Mirabal Province","Independencia","La Altagracia Province","La Romana Province","La Vega Province","Mar\u00eda Trinidad S\u00e1nchez Province","Monse\u00f1or Nouel Province","Monte Cristi Province","Monte Plata Province","Pedernales Province","Peravia Province","Puerto Plata Province","Saman\u00e1 Province","San Crist\u00f3bal Province","San Jos\u00e9 de Ocoa Province","San Juan Province","San Pedro de Macor\u00eds","S\u00e1nchez Ram\u00edrez Province","Santiago Province","Santiago Rodr\u00edguez Province","Santo Domingo Province","Valverde Province"],"TL":["Aileu municipality","Ainaro Municipality","Baucau Municipality","Bobonaro Municipality","Cova Lima Municipality","Dili municipality","Ermera District","Laut\u00e9m Municipality","Liqui\u00e7\u00e1 Municipality","Manatuto District","Manufahi Municipality","Viqueque Municipality"],"EC":["Azuay","Bol\u00edvar","Ca\u00f1ar","Carchi","Chimborazo","Cotopaxi","El Oro","Esmeraldas","Gal\u00e1pagos","Guayas","Imbabura","Loja","Los R\u00edos","Manab\u00ed","Morona-Santiago","Napo","Orellana","Pastaza","Pichincha","Santa Elena","Santo Domingo de los Ts\u00e1chilas","Sucumb\u00edos","Tungurahua","Zamora Chinchipe"],"EG":["Alexandria","Aswan","Asyut","Beheira","Beni Suef","Cairo","Dakahlia","Damietta","Faiyum","Gharbia","Giza","Ismailia","Kafr el-Sheikh","Luxor","Matrouh","Minya","Monufia","New Valley","North Sinai","Port Said","Qalyubia","Qena","Red Sea","Sharqia","Sohag","South Sinai","Suez"],"SV":["Ahuachap\u00e1n Department","Caba\u00f1as Department","Chalatenango Department","Cuscatl\u00e1n Department","La Libertad Department","La Paz Department","La Uni\u00f3n Department","Moraz\u00e1n Department","San Miguel Department","San Salvador Department","San Vicente Department","Santa Ana Department","Sonsonate Department","Usulut\u00e1n Department"],"GQ":["Annob\u00f3n Province","Bioko Norte Province","Bioko Sur Province","Centro Sur Province","Insular Region","Ki\u00e9-Ntem Province","Litoral Province","R\u00edo Muni","Wele-Nzas Province"],"ER":["Anseba Region","Debub Region","Gash-Barka Region","Maekel Region","Northern Red Sea Region","Southern Red Sea Region"],"EE":["Harju County","Hiiu County","Ida-Viru County","J\u00e4rva County","J\u00f5geva County","L\u00e4\u00e4ne County","L\u00e4\u00e4ne-Viru County","P\u00e4rnu County","P\u00f5lva County","Rapla County","Saare County","Tartu County","Valga County","Viljandi County","V\u00f5ru County"],"ET":["Addis Ababa","Afar Region","Amhara Region","Benishangul-Gumuz Region","Dire Dawa","Gambela Region","Harari Region","Oromia Region","Somali Region","Southern Nations, Nationalities, and Peoples' Region","Tigray Region"],"FJ":["Ba","Bua","Cakaudrove","Central Division","Eastern Division","Kadavu","Lau","Lomaiviti","Macuata","Nadroga-Navosa","Naitasiri","Namosi","Northern Division","Ra","Rewa","Rotuma","Serua","Tailevu","Western Division"],"FI":["\u00c5land Islands","Central Finland","Central Ostrobothnia","Eastern Finland Province","Finland Proper","Kainuu","Kymenlaakso","Lapland","North Karelia","Northern Ostrobothnia","Northern Savonia","Ostrobothnia","Oulu Province","P\u00e4ij\u00e4nne Tavastia","Pirkanmaa","Satakunta","South Karelia","Southern Ostrobothnia","Southern Savonia","Tavastia Proper","Uusimaa"],"FR":["Alsace","Aquitaine","Auvergne","Basse-Normandie","Bourgogne","Bretagne","Centre","Champagne-Ardenne","Corse","Franche-Comte","Haute-Normandie","Ile-de-France","Languedoc-Roussillon","Limousin","Lorraine","Midi-Pyrenees","Nord-Pas-de-Calais","Pays de la Loire","Picardie","Poitou-Charentes","Provence-Alpes-Cote d'Azur","Rhone-Alpes"],"GA":["Estuaire Province","Haut-Ogoou\u00e9 Province","Moyen-Ogoou\u00e9 Province","Ngouni\u00e9 Province","Nyanga Province","Ogoou\u00e9-Ivindo Province","Ogoou\u00e9-Lolo Province","Ogoou\u00e9-Maritime Province","Woleu-Ntem Province"],"GM":["Banjul","Central River Division","Lower River Division","North Bank Division","Upper River Division","West Coast Division"],"GE":["Adjara","Autonomous Republic of Abkhazia","Guria","Imereti","Kakheti","Khelvachauri Municipality","Kvemo Kartli","Mtskheta-Mtianeti","Racha-Lechkhumi and Kvemo Svaneti","Samegrelo-Zemo Svaneti","Samtskhe-Javakheti","Senaki Municipality","Shida Kartli","Tbilisi"],"DE":["Baden-W\u00fcrttemberg","Bayern","Berlin","Brandenburg","Bremen","Hamburg","Hessen","Mecklenburg-Vorpommern","Niedersachsen","Nordrhein-Westfalen","Rheinland-Pfalz","Saarland","Sachsen","Sachsen-Anhalt","Schleswig-Holstein","Thueringen"],"GH":["Ahafo","Ashanti","Bono","Bono East","Central","Eastern","Greater Accra","North East","Northern","Oti","Savannah","Upper East","Upper West","Volta","Western","Western North"],"GR":["Achaea Regional Unit","Aetolia-Acarnania Regional Unit","Arcadia Prefecture","Argolis Regional Unit","Attica Region","Boeotia Regional Unit","Central Greece Region","Central Macedonia","Chania Regional Unit","Corfu Prefecture","Corinthia Regional Unit","Crete Region","Drama Regional Unit","East Attica Regional Unit","East Macedonia and Thrace","Epirus Region","Euboea","Grevena Prefecture","Imathia Regional Unit","Ioannina Regional Unit","Ionian Islands Region","Karditsa Regional Unit","Kastoria Regional Unit","Kefalonia Prefecture","Kilkis Regional Unit","Kozani Prefecture","Laconia","Larissa Prefecture","Lefkada Regional Unit","Pella Regional Unit","Peloponnese Region","Phthiotis Prefecture","Preveza Prefecture","Serres Prefecture","South Aegean","Thessaloniki Regional Unit","West Greece Region","West Macedonia Region"],"GD":["Carriacou and Petite Martinique","Saint Andrew Parish","Saint David Parish","Saint George Parish","Saint John Parish","Saint Mark Parish","Saint Patrick Parish"],"GT":["Alta Verapaz Department","Baja Verapaz Department","Chimaltenango Department","Chiquimula Department","El Progreso Department","Escuintla Department","Guatemala Department","Huehuetenango Department","Izabal Department","Jalapa Department","Jutiapa Department","Pet\u00e9n Department","Quetzaltenango Department","Quich\u00e9 Department","Retalhuleu Department","Sacatep\u00e9quez Department","San Marcos Department","Santa Rosa Department","Solol\u00e1 Department","Suchitep\u00e9quez Department","Totonicap\u00e1n Department"],"GN":["Beyla Prefecture","Boffa Prefecture","Bok\u00e9 Prefecture","Bok\u00e9 Region","Conakry","Coyah Prefecture","Dabola Prefecture","Dalaba Prefecture","Dinguiraye Prefecture","Dubr\u00e9ka Prefecture","Faranah Prefecture","For\u00e9cariah Prefecture","Fria Prefecture","Gaoual Prefecture","Gu\u00e9ck\u00e9dou Prefecture","Kankan Prefecture","Kankan Region","K\u00e9rouan\u00e9 Prefecture","Kindia Prefecture","Kindia Region","Kissidougou Prefecture","Koubia Prefecture","Koundara Prefecture","Kouroussa Prefecture","Lab\u00e9 Prefecture","Lab\u00e9 Region","L\u00e9louma Prefecture","Lola Prefecture","Macenta Prefecture","Mali Prefecture","Mamou Prefecture","Mamou Region","Mandiana Prefecture","Nz\u00e9r\u00e9kor\u00e9 Prefecture","Nz\u00e9r\u00e9kor\u00e9 Region","Pita Prefecture","Siguiri Prefecture","T\u00e9lim\u00e9l\u00e9 Prefecture","Tougu\u00e9 Prefecture","Yomou Prefecture"],"GW":["Bafat\u00e1","Biombo Region","Bolama Region","Cacheu Region","Gab\u00fa Region","Leste Province","Norte Province","Oio Region","Quinara Region","Sul Province","Tombali Region"],"GY":["Barima-Waini","Cuyuni-Mazaruni","Demerara-Mahaica","East Berbice-Corentyne","Essequibo Islands-West Demerara","Mahaica-Berbice","Pomeroon-Supenaam","Potaro-Siparuni","Upper Demerara-Berbice","Upper Takutu-Upper Essequibo"],"HT":["Artibonite","Centre","Grand'Anse","Nippes","Nord","Nord-Est","Nord-Ouest","Ouest","Sud","Sud-Est"],"HN":["Atl\u00e1ntida Department","Bay Islands Department","Choluteca Department","Col\u00f3n Department","Comayagua Department","Cop\u00e1n Department","Cort\u00e9s Department","El Para\u00edso Department","Francisco Moraz\u00e1n Department","Gracias a Dios Department","Intibuc\u00e1 Department","La Paz Department","Lempira Department","Ocotepeque Department","Olancho Department","Santa B\u00e1rbara Department","Valle Department","Yoro Department"],"HK":["Central and Western District","Eastern","Islands District","Kowloon City","Kwai Tsing","Kwun Tong","North","Sai Kung District","Sha Tin","Sham Shui Po","Southern","Tai Po District","Tsuen Wan District","Tuen Mun","Wan Chai","Wong Tai Sin","Yau Tsim Mong","Yuen Long District"],"HU":["B\u00e1cs-Kiskun","Baranya","B\u00e9k\u00e9s","B\u00e9k\u00e9scsaba","Borsod-Aba\u00faj-Zempl\u00e9n","Budapest","Csongr\u00e1d County","Debrecen","Duna\u00fajv\u00e1ros","Eger","\u00c9rd","Fej\u00e9r County","Gy\u0151r","Gy\u0151r-Moson-Sopron County","Hajd\u00fa-Bihar County","Heves County","H\u00f3dmez\u0151v\u00e1s\u00e1rhely","J\u00e1sz-Nagykun-Szolnok County","Kaposv\u00e1r","Kecskem\u00e9t","Kom\u00e1rom-Esztergom","Miskolc","Nagykanizsa","N\u00f3gr\u00e1d County","Ny\u00edregyh\u00e1za","P\u00e9cs","Pest County","Salg\u00f3tarj\u00e1n","Somogy County","Sopron","Szabolcs-Szatm\u00e1r-Bereg County","Szeged","Sz\u00e9kesfeh\u00e9rv\u00e1r","Szeksz\u00e1rd","Szolnok","Szombathely","Tatab\u00e1nya","Tolna County","Vas County","Veszpr\u00e9m","Veszpr\u00e9m County","Zala County","Zalaegerszeg"],"IS":["Capital Region","Eastern Region","Northeastern Region","Northwestern Region","Southern Peninsula Region","Southern Region","Western Region","Westfjords"],"IN":["Andaman and Nicobar Islands","Andhra Pradesh","Arunachal Pradesh","Assam","Bihar","Chandigarh","Chhattisgarh","Dadra and Nagar Haveli","Daman and Diu","National Capital Territory of Delhi","Goa","Gujarat","Haryana","Himachal Pradesh","Jammu and Kashmir","Jharkhand","Karnataka","Kerala","Lakshadweep","Madhya Pradesh","Maharashtra","Manipur","Meghalaya","Mizoram","Nagaland","Odisha","Puducherry","Punjab","Rajasthan","Sikkim","Tamil Nadu","Telangana","Tripura","Uttar Pradesh","Uttarakhand","West Bengal"],"ID":["Aceh","Bali","Banten","Bengkulu","DI Yogyakarta","DKI Jakarta","Gorontalo","Jambi","Jawa Barat","Jawa Tengah","Jawa Timur","Kalimantan Barat","Kalimantan Selatan","Kalimantan Tengah","Kalimantan Timur","Kalimantan Utara","Kepulauan Bangka Belitung","Kepulauan Riau","Lampung","Maluku","Maluku Utara","Nusa Tenggara Barat","Nusa Tenggara Timur","Papua","Papua Barat","Riau","Sulawesi Barat","Sulawesi Selatan","Sulawesi Tengah","Sulawesi Tenggara","Sulawesi Utara","Sumatera Barat","Sumatera Selatan","Sumatera Utara"],"IR":["Alborz","Ardabil","Bushehr","Chaharmahal and Bakhtiari","East Azerbaijan","Fars","Gilan","Golestan","Hamadan","Hormozgan","Ilam","Isfahan","Kerman","Kermanshah","Khuzestan","Kohgiluyeh and Boyer-Ahmad","Kurdistan","Lorestan","Markazi","Mazandaran","North Khorasan","Qazvin","Qom","Razavi Khorasan","Semnan","Sistan and Baluchestan","South Khorasan","Tehran","West Azarbaijan","Yazd","Zanjan"],"IQ":["Al Anbar Governorate","Al Muthanna Governorate","Al-Q\u0101disiyyah Governorate","Babylon Governorate","Baghdad Governorate","Basra Governorate","Dhi Qar Governorate","Diyala Governorate","Dohuk Governorate","Erbil Governorate","Karbala Governorate","Kirkuk Governorate","Maysan Governorate","Najaf Governorate","Nineveh Governorate","Saladin Governorate","Sulaymaniyah Governorate","Wasit Governorate"],"IE":["Antrim","Armagh","Carlow","Cavan","Clare","Cork","Derry","Donegal","Down","Dublin","Fermanagh","Galway","Kerry","Kildare","Kilkenny","Laois","Leitrim","Limerick","Longford","Louth","Mayo","Meath","Monaghan","Offaly","Roscommon","Sligo","Tipperary","Tyrone","Waterford","Westmeath","Wexford","Wicklow"],"IL":["Central","Haifa","Jerusalem","Northern","Southern","Tel Aviv"],"IT":["Agrigento","Alessandria","Ancona","Aosta","Arezzo","Ascoli Piceno","Asti","Avellino","Bari","Barletta-Andria-Trani","Belluno","Benevento","Bergamo","Biella","Bologna","Bolzano","Brescia","Brindisi","Cagliari","Caltanissetta","Campobasso","Carbonia-Iglesias","Caserta","Catania","Catanzaro","Chieti","Como","Cosenza","Cremona","Crotone","Cuneo","Enna","Fermo","Ferrara","Firenze","Foggia","Forl\u00ec-Cesena","Frosinone","Genova","Gorizia","Grosseto","Imperia","Isernia","La Spezia","L'Aquila","Latina","Lecce","Lecco","Livorno","Lodi","Lucca","Macerata","Mantova","Massa-Carrara","Matera","Messina","Milano","Modena","Monza e della Brianza","Napoli","Novara","Nuoro","Olbia-Tempio","Oristano","Padova","Palermo","Parma","Pavia","Perugia","Pesaro e Urbino","Pescara","Piacenza","Pisa","Pistoia","Pordenone","Potenza","Prato","Ragusa","Ravenna","Reggio Calabria","Reggio Emilia","Rieti","Rimini","Roma","Rovigo","Salerno","Medio Campidano","Sassari","Savona","Siena","Siracusa","Sondrio","Taranto","Teramo","Terni","Torino","Ogliastra","Trapani","Trento","Treviso","Trieste","Udine","Varese","Venezia","Verbano-Cusio-Ossola","Vercelli","Verona","Vibo Valentia","Vicenza","Viterbo"],"JM":["Clarendon Parish","Hanover Parish","Kingston Parish","Manchester Parish","Portland Parish","Saint Andrew","Saint Ann Parish","Saint Catherine Parish","Saint Elizabeth Parish","Saint James Parish","Saint Mary Parish","Saint Thomas Parish","Trelawny Parish","Westmoreland Parish"],"JP":["Aichi Prefecture","Akita Prefecture","Aomori Prefecture","Chiba Prefecture","Ehime Prefecture","Fukui Prefecture","Fukuoka Prefecture","Fukushima Prefecture","Gifu Prefecture","Gunma Prefecture","Hiroshima Prefecture","Hokkaid\u014d Prefecture","Hy\u014dgo Prefecture","Ibaraki Prefecture","Ishikawa Prefecture","Iwate Prefecture","Kagawa Prefecture","Kagoshima Prefecture","Kanagawa Prefecture","K\u014dchi Prefecture","Kumamoto Prefecture","Ky\u014dto Prefecture","Mie Prefecture","Miyagi Prefecture","Miyazaki Prefecture","Nagano Prefecture","Nagasaki Prefecture","Nara Prefecture","Niigata Prefecture","\u014cita Prefecture","Okayama Prefecture","Okinawa Prefecture","\u014csaka Prefecture","Saga Prefecture","Saitama Prefecture","Shiga Prefecture","Shimane Prefecture","Shizuoka Prefecture","Tochigi Prefecture","Tokushima Prefecture","Tokyo","Tottori Prefecture","Toyama Prefecture","Wakayama Prefecture","Yamagata Prefecture","Yamaguchi Prefecture","Yamanashi Prefecture"],"JO":["Ajloun Governorate","Amman Governorate","Aqaba Governorate","Balqa Governorate","Irbid Governorate","Jerash Governorate","Karak Governorate","Ma'an Governorate","Madaba Governorate","Mafraq Governorate","Tafilah Governorate","Zarqa Governorate"],"KZ":["Akmola Region","Aktobe Region","Almaty","Almaty Region","Atyrau Region","Baikonur","East Kazakhstan Region","Jambyl Region","Karaganda Region","Kostanay Region","Kyzylorda Region","Mangystau Region","North Kazakhstan Region","Nur-Sultan","Pavlodar Region","Turkestan Region","West Kazakhstan Province"],"KE":["Baringo","Bomet","Bungoma","Busia","Elgeyo-Marakwet","Embu","Garissa","Homa Bay","Isiolo","Kajiado","Kakamega","Kericho","Kiambu","Kilifi","Kirinyaga","Kisii","Kisumu","Kitui","Kwale","Laikipia","Lamu","Machakos","Makueni","Mandera","Marsabit","Meru","Migori","Mombasa","Murang'a","Nairobi City","Nakuru","Nandi","Narok","Nyamira","Nyandarua","Nyeri","Samburu","Siaya","Taita\u2013Taveta","Tana River","Tharaka-Nithi","Trans Nzoia","Turkana","Uasin Gishu","Vihiga","Wajir","West Pokot"],"KI":["Gilbert Islands","Line Islands","Phoenix Islands"],"XK":["\u0110akovica District (Gjakove)","Gjilan District","Kosovska Mitrovica District","Pe\u0107 District","Pristina (Pri\u015ftine)","Prizren District","Uro\u0161evac District (Ferizaj)"],"KW":["Al Ahmadi Governorate","Al Farwaniyah Governorate","Al Jahra Governorate","Capital Governorate","Hawalli Governorate","Mubarak Al-Kabeer Governorate"],"KG":["Batken Region","Bishkek","Chuy Region","Issyk-Kul Region","Jalal-Abad Region","Naryn Region","Osh","Osh Region","Talas Region"],"LA":["Attapeu Province","Bokeo Province","Bolikhamsai Province","Champasak Province","Houaphanh Province","Khammouane Province","Luang Namtha Province","Luang Prabang Province","Oudomxay Province","Phongsaly Province","Sainyabuli Province","Salavan Province","Savannakhet Province","Sekong Province","Vientiane Prefecture","Vientiane Province","Xaisomboun","Xaisomboun Province","Xiangkhouang Province"],"LV":["Aglona Municipality","Aizkraukle Municipality","Aizpute Municipality","Akn\u012bste Municipality","Aloja Municipality","Alsunga Municipality","Al\u016bksne Municipality","Amata Municipality","Ape Municipality","Auce Municipality","Bab\u012bte Municipality","Baldone Municipality","Baltinava Municipality","Balvi Municipality","Bauska Municipality","Bever\u012bna Municipality","Broc\u0113ni Municipality","Burtnieki Municipality","Carnikava Municipality","C\u0113sis Municipality","Cesvaine Municipality","Cibla Municipality","Dagda Municipality","Daugavpils","Daugavpils Municipality","Dobele Municipality","Dundaga Municipality","Durbe Municipality","Engure Municipality","\u0112rg\u013ci Municipality","Garkalne Municipality","Grobi\u0146a Municipality","Gulbene Municipality","Iecava Municipality","Ik\u0161\u0137ile Municipality","Il\u016bkste Municipality","In\u010dukalns Municipality","Jaunjelgava Municipality","Jaunpiebalga Municipality","Jaunpils Municipality","J\u0113kabpils","J\u0113kabpils Municipality","Jelgava","Jelgava Municipality","J\u016brmala","Kandava Municipality","K\u0101rsava Municipality","\u0136egums Municipality","\u0136ekava Municipality","Koc\u0113ni Municipality","Koknese Municipality","Kr\u0101slava Municipality","Krimulda Municipality","Krustpils Municipality","Kuld\u012bga Municipality","Lielv\u0101rde Municipality","Liep\u0101ja","L\u012bgatne Municipality","Limba\u017ei Municipality","L\u012bv\u0101ni Municipality","Lub\u0101na Municipality","Ludza Municipality","Madona Municipality","M\u0101lpils Municipality","M\u0101rupe Municipality","Mazsalaca Municipality","M\u0113rsrags Municipality","Nauk\u0161\u0113ni Municipality","Nereta Municipality","N\u012bca Municipality","Ogre Municipality","Olaine Municipality","Ozolnieki Municipality","P\u0101rgauja Municipality","P\u0101vilosta Municipality","P\u013cavi\u0146as Municipality","Prei\u013ci Municipality","Priekule Municipality","Prieku\u013ci Municipality","Rauna Municipality","R\u0113zekne","R\u0113zekne Municipality","Riebi\u0146i Municipality","Riga","Roja Municipality","Ropa\u017ei Municipality","Rucava Municipality","Rug\u0101ji Municipality","R\u016bjiena Municipality","Rund\u0101le Municipality","Sala Municipality","Salacgr\u012bva Municipality","Salaspils Municipality","Saldus Municipality","Saulkrasti Municipality","S\u0113ja Municipality","Sigulda Municipality","Skr\u012bveri Municipality","Skrunda Municipality","Smiltene Municipality","Stopi\u0146i Municipality","Stren\u010di Municipality","Talsi Municipality","T\u0113rvete Municipality","Tukums Municipality","Vai\u0146ode Municipality","Valka Municipality","Valmiera","Varak\u013c\u0101ni Municipality","V\u0101rkava Municipality","Vecpiebalga Municipality","Vecumnieki Municipality","Ventspils","Ventspils Municipality","Vies\u012bte Municipality","Vi\u013caka Municipality","Vi\u013c\u0101ni Municipality","Zilupe Municipality"],"LB":["Akkar Governorate","Baalbek-Hermel Governorate","Beirut Governorate","Beqaa Governorate","Mount Lebanon Governorate","Nabatieh Governorate","North Governorate","South Governorate"],"LS":["Berea District","Butha-Buthe District","Leribe District","Mafeteng District","Maseru District","Mohale's Hoek District","Mokhotlong District","Qacha's Nek District","Quthing District","Thaba-Tseka District"],"LR":["Bomi County","Bong County","Gbarpolu County","Grand Bassa County","Grand Cape Mount County","Grand Gedeh County","Grand Kru County","Lofa County","Margibi County","Maryland County","Montserrado County","Nimba","River Cess County","River Gee County","Sinoe County"],"LY":["Al Wahat District","Benghazi","Derna District","Ghat District","Jabal al Akhdar","Jabal al Gharbi District","Jafara","Jufra","Kufra District","Marj District","Misrata District","Murqub","Murzuq District","Nalut District","Nuqat al Khams","Sabha District","Sirte District","Tripoli District","Wadi al Hayaa District","Wadi al Shatii District","Zawiya District"],"LI":["Balzers","Eschen","Gamprin","Mauren","Planken","Ruggell","Schaan","Schellenberg","Triesen","Triesenberg","Vaduz"],"LT":["Akmen\u0117 District Municipality","Alytus City Municipality","Alytus County","Alytus District Municipality","Bir\u0161tonas Municipality","Bir\u017eai District Municipality","Druskininkai municipality","Elektr\u0117nai municipality","Ignalina District Municipality","Jonava District Municipality","Joni\u0161kis District Municipality","Jurbarkas District Municipality","Kai\u0161iadorys District Municipality","Kalvarija municipality","Kaunas City Municipality","Kaunas County","Kaunas District Municipality","Kazl\u0173 R\u016bda municipality","K\u0117dainiai District Municipality","Kelm\u0117 District Municipality","Klaipeda City Municipality","Klaip\u0117da County","Klaip\u0117da District Municipality","Kretinga District Municipality","Kupi\u0161kis District Municipality","Lazdijai District Municipality","Marijampol\u0117 County","Marijampol\u0117 Municipality","Ma\u017eeikiai District Municipality","Mol\u0117tai District Municipality","Neringa Municipality","Pag\u0117giai municipality","Pakruojis District Municipality","Palanga City Municipality","Panev\u0117\u017eys City Municipality","Panev\u0117\u017eys County","Panev\u0117\u017eys District Municipality","Pasvalys District Municipality","Plung\u0117 District Municipality","Prienai District Municipality","Radvili\u0161kis District Municipality","Raseiniai District Municipality","Rietavas municipality","Roki\u0161kis District Municipality","\u0160akiai District Municipality","\u0160al\u010dininkai District Municipality","\u0160iauliai City Municipality","\u0160iauliai County","\u0160iauliai District Municipality","\u0160ilal\u0117 District Municipality","\u0160ilut\u0117 District Municipality","\u0160irvintos District Municipality","Skuodas District Municipality","\u0160ven\u010dionys District Municipality","Taurag\u0117 County","Taurag\u0117 District Municipality","Tel\u0161iai County","Tel\u0161iai District Municipality","Trakai District Municipality","Ukmerg\u0117 District Municipality","Utena County","Utena District Municipality","Var\u0117na District Municipality","Vilkavi\u0161kis District Municipality","Vilnius City Municipality","Vilnius County","Vilnius District Municipality","Visaginas Municipality","Zarasai District Municipality"],"LU":["Canton of Capellen","Canton of Clervaux","Canton of Diekirch","Canton of Echternach","Canton of Esch-sur-Alzette","Canton of Grevenmacher","Canton of Luxembourg","Canton of Mersch","Canton of Redange","Canton of Remich","Canton of Vianden","Canton of Wiltz","Diekirch District","Grevenmacher District","Luxembourg District"],"MK":["Aerodrom Municipality","Ara\u010dinovo Municipality","Berovo Municipality","Bitola Municipality","Bogdanci Municipality","Bogovinje Municipality","Bosilovo Municipality","Brvenica Municipality","Butel Municipality","\u010cair Municipality","\u010ca\u0161ka Municipality","Centar Municipality","Centar \u017dupa Municipality","\u010ce\u0161inovo-Oble\u0161evo Municipality","\u010cu\u010der-Sandevo Municipality","Debarca Municipality","Del\u010devo Municipality","Demir Hisar Municipality","Demir Kapija Municipality","Dojran Municipality","Dolneni Municipality","Drugovo Municipality","Gazi Baba Municipality","Gevgelija Municipality","Gjor\u010de Petrov Municipality","Gostivar Municipality","Gradsko Municipality","Greater Skopje","Ilinden Municipality","Jegunovce Municipality","Karbinci","Karpo\u0161 Municipality","Kavadarci Municipality","Ki\u010devo Municipality","Kisela Voda Municipality","Ko\u010dani Municipality","Kon\u010de Municipality","Kratovo Municipality","Kriva Palanka Municipality","Krivoga\u0161tani Municipality","Kru\u0161evo Municipality","Kumanovo Municipality","Lipkovo Municipality","Lozovo Municipality","Makedonska Kamenica Municipality","Makedonski Brod Municipality","Mavrovo and Rostu\u0161a Municipality","Mogila Municipality","Negotino Municipality","Novaci Municipality","Novo Selo Municipality","Ohrid Municipality","Oslomej Municipality","Peh\u010devo Municipality","Petrovec Municipality","Plasnica Municipality","Prilep Municipality","Probi\u0161tip Municipality","Radovi\u0161 Municipality","Rankovce Municipality","Resen Municipality","Rosoman Municipality","Saraj Municipality","Sopi\u0161te Municipality","Staro Nagori\u010dane Municipality","\u0160tip Municipality","Struga Municipality","Strumica Municipality","Studeni\u010dani Municipality","\u0160uto Orizari Municipality","Sveti Nikole Municipality","Tearce Municipality","Tetovo Municipality","Valandovo Municipality","Vasilevo Municipality","Veles Municipality","Vev\u010dani Municipality","Vinica Municipality","Vrane\u0161tica Municipality","Vrap\u010di\u0161te Municipality","Zajas Municipality","Zelenikovo Municipality","\u017delino Municipality","Zrnovci Municipality"],"MG":["Antananarivo Province","Antsiranana Province","Fianarantsoa Province","Mahajanga Province","Toamasina Province","Toliara Province"],"MW":["Balaka District","Blantyre District","Central Region","Chikwawa District","Chiradzulu District","Chitipa district","Dedza District","Dowa District","Karonga District","Kasungu District","Likoma District","Lilongwe District","Machinga District","Mangochi District","Mchinji District","Mulanje District","Mwanza District","Mzimba District","Nkhata Bay District","Nkhotakota District","Northern Region","Nsanje District","Ntcheu District","Ntchisi District","Phalombe District","Rumphi District","Salima District","Southern Region","Thyolo District","Zomba District"],"MY":["Johor","Kedah","Kelantan","Kuala Lumpur","Labuan","Malacca","Negeri Sembilan","Pahang","Penang","Perak","Perlis","Putrajaya","Sabah","Sarawak","Selangor","Terengganu"],"MV":["Addu Atoll","Alif Alif Atoll","Alif Dhaal Atoll","Central Province","Dhaalu Atoll","Faafu Atoll","Gaafu Alif Atoll","Gaafu Dhaalu Atoll","Gnaviyani Atoll","Haa Alif Atoll","Haa Dhaalu Atoll","Kaafu Atoll","Laamu Atoll","Lhaviyani Atoll","Mal\u00e9","Meemu Atoll","Noonu Atoll","North Central Province","North Province","Raa Atoll","Shaviyani Atoll","South Central Province","South Province","Thaa Atoll","Upper South Province","Vaavu Atoll"],"ML":["Bamako","Gao Region","Kayes Region","Kidal Region","Koulikoro Region","M\u00e9naka Region","Mopti Region","S\u00e9gou Region","Sikasso Region","Taoud\u00e9nit Region","Tombouctou Region"],"MT":["Attard","Balzan","Birgu","Birkirkara","Bir\u017cebbu\u0121a","Cospicua","Dingli","Fgura","Floriana","Fontana","G\u0127ajnsielem","G\u0127arb","G\u0127arg\u0127ur","G\u0127asri","G\u0127axaq","Gudja","G\u017cira","\u0126amrun","Iklin","Kalkara","Ker\u010bem","Kirkop","Lija","Luqa","Marsa","Marsaskala","Marsaxlokk","Mdina","Mellie\u0127a","M\u0121arr","Mosta","Mqabba","Msida","Mtarfa","Munxar","Nadur","Naxxar","Paola","Pembroke","Piet\u00e0","Qala","Qormi","Qrendi","Rabat","Saint Lawrence","San \u0120wann","Sannat","Santa Lu\u010bija","Santa Venera","Senglea","Si\u0121\u0121iewi","Sliema","St. Julian's","St. Paul's Bay","Swieqi","Ta' Xbiex","Tarxien","Valletta","Victoria","Xag\u0127ra","Xewkija","Xg\u0127ajra","\u017babbar","\u017bebbu\u0121 Gozo","\u017bebbu\u0121 Malta","\u017bejtun","\u017burrieq"],"MH":["Ralik Chain","Ratak Chain"],"MR":["Adrar","Assaba","Brakna","Dakhlet Nouadhibou","Gorgol","Guidimaka","Hodh Ech Chargui","Hodh El Gharbi","Inchiri","Nouakchott-Nord","Nouakchott-Ouest","Nouakchott-Sud","Tagant","Tiris Zemmour","Trarza"],"MU":["Agal\u00e9ga","Beau Bassin-Rose Hill","Cargados Carajos","Curepipe","Flacq District","Grand Port District","Moka District","Pamplemousses District","Plaines Wilhems District","Port Louis","Port Louis District","Quatre Bornes","Rivi\u00e8re du Rempart District","Rivi\u00e8re Noire District","Rodrigues","Savanne District","Vacoas-Phoenix"],"MX":["Aguascalientes","Baja California","Baja California Sur","Campeche","Chiapas","Chihuahua","Ciudad de M\u00e9xico","Coahuila de Zaragoza","Colima","Durango","Estado de M\u00e9xico","Guanajuato","Guerrero","Hidalgo","Jalisco","Michoac\u00e1n de Ocampo","Morelos","Nayarit","Nuevo Le\u00f3n","Oaxaca","Puebla","Quer\u00e9taro","Quintana Roo","San Luis Potos\u00ed","Sinaloa","Sonora","Tabasco","Tamaulipas","Tlaxcala","Veracruz de Ignacio de la Llave","Yucat\u00e1n","Zacatecas"],"FM":["Chuuk State","Kosrae State","Pohnpei State","Yap State"],"MD":["Anenii Noi District","B\u0103l\u021bi Municipality","Basarabeasca District","Bender Municipality","Briceni District","Cahul District","C\u0103l\u0103ra\u0219i District","Cantemir District","C\u0103u\u0219eni District","Chi\u0219in\u0103u Municipality","Cimi\u0219lia District","Criuleni District","Dondu\u0219eni District","Drochia District","Dub\u0103sari District","Edine\u021b District","F\u0103le\u0219ti District","Flore\u0219ti District","Gagauzia","Glodeni District","H\u00eence\u0219ti District","Ialoveni District","Nisporeni District","Ocni\u021ba District","Orhei District","Rezina District","R\u00ee\u0219cani District","S\u00eengerei District","\u0218old\u0103ne\u0219ti District","Soroca District","\u0218tefan Vod\u0103 District","Str\u0103\u0219eni District","Taraclia District","Telene\u0219ti District","Transnistria autonomous territorial unit","Ungheni District"],"MC":["La Colle","La Condamine","Moneghetti"],"MN":["Arkhangai Province","Bayan-\u00d6lgii Province","Bayankhongor Province","Bulgan Province","Darkhan-Uul Province","Dornod Province","Dornogovi Province","Dundgovi Province","Govi-Altai Province","Govis\u00fcmber Province","Khentii Province","Khovd Province","Kh\u00f6vsg\u00f6l Province","\u00d6mn\u00f6govi Province","Orkhon Province","\u00d6v\u00f6rkhangai Province","Selenge Province","S\u00fckhbaatar Province","T\u00f6v Province","Uvs Province","Zavkhan Province"],"ME":["Andrijevica Municipality","Bar Municipality","Berane Municipality","Bijelo Polje Municipality","Budva Municipality","Danilovgrad Municipality","Gusinje Municipality","Kola\u0161in Municipality","Kotor Municipality","Mojkovac Municipality","Nik\u0161i\u0107 Municipality","Old Royal Capital Cetinje","Petnjica Municipality","Plav Municipality","Pljevlja Municipality","Plu\u017eine Municipality","Podgorica Municipality","Ro\u017eaje Municipality","\u0160avnik Municipality","Tivat Municipality","Ulcinj Municipality","\u017dabljak Municipality"],"MA":["Agadir-Ida-Ou-Tanane","Al Haouz","Al Hoce\u00efma","Aousserd (EH)","Assa-Zag (EH-partial)","Azilal","B\u00e9ni Mellal","B\u00e9ni Mellal-Kh\u00e9nifra","Benslimane","Berkane","Berrechid","Boujdour (EH)","Boulemane","Casablanca","Casablanca-Settat","Chefchaouen","Chichaoua","Chtouka-Ait Baha","Dakhla-Oued Ed-Dahab (EH)","Dr\u00e2a-Tafilalet","Driouch","El Hajeb","El Jadida","El Kel\u00e2a des Sraghna","Errachidia","Es-Semara (EH-partial)","Essaouira","Fahs-Anjra","F\u00e8s","F\u00e8s-Mekn\u00e8s","Figuig","Fquih Ben Salah","Guelmim","Guelmim-Oued Noun (EH-partial)","Guercif","Ifrane","Inezgane-Ait Melloul","Jerada","K\u00e9nitra","Kh\u00e9misset","Kh\u00e9nifra","Khouribga","L'Oriental","La\u00e2youne (EH)","La\u00e2youne-Sakia El Hamra (EH-partial)","Larache","M\u2019diq-Fnideq","Marrakech","Marrakesh-Safi","M\u00e9diouna","Mekn\u00e8s","Midelt","Mohammadia","Moulay Yacoub","Nador","Nouaceur","Ouarzazate","Oued Ed-Dahab (EH)","Ouezzane","Oujda-Angad","Rabat","Rabat-Sal\u00e9-K\u00e9nitra","Rehamna","Safi","Sal\u00e9","Sefrou","Settat","Sidi Bennour","Sidi Ifni","Sidi Kacem","Sidi Slimane","Skhirate-T\u00e9mara","Souss-Massa","Tan-Tan (EH-partial)","Tanger-Assilah","Tanger-T\u00e9touan-Al Hoce\u00efma","Taounate","Taourirt","Tarfaya (EH-partial)","Taroudannt","Tata","Taza","T\u00e9touan","Tinghir","Tiznit","Youssoufia","Zagora"],"MZ":["Cabo Delgado Province","Gaza Province","Inhambane Province","Manica Province","Maputo","Maputo Province","Nampula Province","Niassa Province","Sofala Province","Tete Province","Zambezia Province"],"MM":["Ayeyarwady Region","Bago","Chin State","Kachin State","Kayah State","Kayin State","Magway Region","Mandalay Region","Mon State","Naypyidaw Union Territory","Rakhine State","Sagaing Region","Shan State","Tanintharyi Region","Yangon Region"],"NA":["Erongo Region","Hardap Region","Karas Region","Kavango East Region","Kavango West Region","Khomas Region","Kunene Region","Ohangwena Region","Omaheke Region","Omusati Region","Oshana Region","Oshikoto Region","Otjozondjupa Region","Zambezi Region"],"NR":["Aiwo District","Anabar District","Anetan District","Anibare District","Baiti District","Boe District","Buada District","Denigomodu District","Ewa District","Ijuw District","Meneng District","Nibok District","Uaboe District","Yaren District"],"NP":["Bagmati Zone","Bheri Zone","Central Region","Dhaulagiri Zone","Eastern Development Region","Far-Western Development Region","Gandaki Zone","Janakpur Zone","Karnali Zone","Kosi Zone","Lumbini Zone","Mahakali Zone","Mechi Zone","Mid-Western Region","Narayani Zone","Rapti Zone","Sagarmatha Zone","Seti Zone","Western Region"],"NL":["Drenthe","Flevoland","Friesland","Gelderland","Groningen","Limburg","Noord-Brabant","Noord-Holland","Overijssel","Utrecht","Zeeland","Zuid-Holland"],"NZ":["Auckland Region","Bay of Plenty Region","Canterbury Region","Chatham Islands","Gisborne District","Hawke's Bay Region","Manawatu-Wanganui Region","Marlborough Region","Nelson Region","Northland Region","Otago Region","Southland Region","Taranaki Region","Tasman District","Waikato Region","Wellington Region","West Coast Region"],"NI":["Boaco","Carazo","Chinandega","Chontales","Estel\u00ed","Granada","Jinotega","Le\u00f3n","Madriz","Managua","Masaya","Matagalpa","North Caribbean Coast","Nueva Segovia","R\u00edo San Juan","Rivas","South Caribbean Coast"],"NE":["Agadez Region","Diffa Region","Dosso Region","Maradi Region","Tahoua Region","Tillab\u00e9ri Region","Zinder Region"],"NG":["Abia","Abuja Federal Capital Territory","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"],"KP":["Chagang Province","Kangwon Province","North Hamgyong Province","North Hwanghae Province","North Pyongan Province","Pyongyang","Rason","Ryanggang Province","South Hamgyong Province","South Hwanghae Province","South Pyongan Province"],"NO":["Akershus","Buskerud","Finnmark","Hedmark","Hordaland","Jan Mayen","M\u00f8re og Romsdal","Nord-Tr\u00f8ndelag","Nordland","Oppland","Oslo","\u00d8stfold","Rogaland","Sogn og Fjordane","S\u00f8r-Tr\u00f8ndelag","Svalbard","Telemark","Troms","Tr\u00f8ndelag","Vest-Agder","Vestfold"],"OM":["Ad Dakhiliyah Governorate","Ad Dhahirah Governorate","Al Batinah North Governorate","Al Batinah Region","Al Batinah South Governorate","Al Buraimi Governorate","Al Wusta Governorate","Ash Sharqiyah North Governorate","Ash Sharqiyah Region","Ash Sharqiyah South Governorate","Dhofar Governorate","Musandam Governorate","Muscat Governorate"],"PK":["Azad Kashmir","Balochistan","Federally Administered Tribal Areas","Gilgit-Baltistan","Islamabad Capital Territory","Khyber Pakhtunkhwa","Punjab","Sindh"],"PW":["Aimeliik","Airai","Angaur","Hatohobei","Kayangel","Koror","Melekeok","Ngaraard","Ngarchelong","Ngardmau","Ngatpang","Ngchesar","Ngeremlengui","Ngiwal","Peleliu","Sonsorol"],"PA":["Bocas del Toro Province","Chiriqu\u00ed Province","Cocl\u00e9 Province","Col\u00f3n Province","Dari\u00e9n Province","Ember\u00e1-Wounaan Comarca","Guna Yala","Herrera Province","Los Santos Province","Ng\u00f6be-Bugl\u00e9 Comarca","Panam\u00e1 Oeste Province","Panam\u00e1 Province","Veraguas Province"],"PG":["Bougainville","Central Province","Chimbu Province","East New Britain","Eastern Highlands Province","Enga Province","Gulf","Hela","Jiwaka Province","Madang Province","Manus Province","Milne Bay Province","Morobe Province","New Ireland Province","Oro Province","Port Moresby","Sandaun Province","Southern Highlands Province","West New Britain Province","Western Highlands Province","Western Province"],"PY":["Alto Paraguay Department","Alto Paran\u00e1 Department","Amambay Department","Boquer\u00f3n Department","Caaguaz\u00fa","Caazap\u00e1","Canindey\u00fa","Central Department","Concepci\u00f3n Department","Cordillera Department","Guair\u00e1 Department","Itap\u00faa","Misiones Department","\u00d1eembuc\u00fa Department","Paraguar\u00ed Department","Presidente Hayes Department","San Pedro Department"],"PE":["Amazonas","\u00c1ncash","Apur\u00edmac","Arequipa","Ayacucho","Cajamarca","Callao","Cusco","Huancavelica","Huanuco","Ica","Jun\u00edn","La Libertad","Lambayeque","Lima","Loreto","Madre de Dios","Moquegua","Pasco","Piura","Puno","San Mart\u00edn","Tacna","Tumbes","Ucayali"],"PH":["Abra","Agusan del Norte","Agusan del Sur","Aklan","Albay","Antique","Apayao","Aurora","Autonomous Region in Muslim Mindanao","Basilan","Bataan","Batanes","Batangas","Benguet","Bicol Region","Biliran","Bohol","Bukidnon","Bulacan","Cagayan","Cagayan Valley","Calabarzon","Camarines Norte","Camarines Sur","Camiguin","Capiz","Caraga","Catanduanes","Cavite","Cebu","Central Luzon","Central Visayas","Compostela Valley","Cordillera Administrative Region","Cotabato","Davao del Norte","Davao del Sur","Davao Occidental","Davao Oriental","Davao Region","Dinagat Islands","Eastern Samar","Eastern Visayas","Guimaras","Ifugao","Ilocos Norte","Ilocos Region","Ilocos Sur","Iloilo","Isabela","Kalinga","La Union","Laguna","Lanao del Norte","Lanao del Sur","Leyte","Maguindanao","Marinduque","Masbate","Metro Manila","Mimaropa","Misamis Occidental","Misamis Oriental","Mountain Province","Negros Occidental","Negros Oriental","Northern Mindanao","Northern Samar","Nueva Ecija","Nueva Vizcaya","Occidental Mindoro","Oriental Mindoro","Palawan","Pampanga","Pangasinan","Quezon","Quirino","Rizal","Romblon","Sarangani","Siquijor","Soccsksargen","Sorsogon","South Cotabato","Southern Leyte","Sultan Kudarat","Sulu","Surigao del Norte","Surigao del Sur","Tarlac","Tawi-Tawi","Western Visayas","Zambales","Zamboanga del Norte","Zamboanga del Sur","Zamboanga Peninsula","Zamboanga Sibugay"],"PL":["Dolno\u015bl\u0105skie","Kujawsko-Pomorskie","Lubelskie","Lubuskie","\u0141\u00f3dzkie","Ma\u0142opolskie","Mazowieckie","Opolskie","Podkarpackie","Podlaskie","Pomorskie","\u015al\u0105skie","\u015awi\u0119tokrzyskie","Warmi\u0144sko-mazurskie","Wielkopolskie","Zachodniopomorskie"],"PT":["A\u00e7ores","Aveiro","Beja","Braga","Bragan\u00e7a","Castelo Branco","Coimbra","\u00c9vora","Faro","Guarda","Leiria","Lisbon","Madeira","Portalegre","Porto","Santar\u00e9m","Set\u00fabal","Viana do Castelo","Vila Real","Viseu"],"PR":["Arecibo","Bayamon","Caguas","Carolina","Guaynabo","Mayag\u00fcez","Ponce","San Juan","Toa Baja","Trujillo Alto"],"QA":["Al Daayen","Al Khor","Al Rayyan Municipality","Al Wakrah","Al-Shahaniya","Doha","Madinat ash Shamal","Umm Salal Municipality"],"RO":["Alba","Arad County","Arges","Bac\u0103u County","Bihor County","Bistri\u021ba-N\u0103s\u0103ud County","Boto\u0219ani County","Braila","Bra\u0219ov County","Bucharest","Buz\u0103u County","C\u0103l\u0103ra\u0219i County","Cara\u0219-Severin County","Cluj County","Constan\u021ba County","Covasna County","D\u00e2mbovi\u021ba County","Dolj County","Gala\u021bi County","Giurgiu County","Gorj County","Harghita County","Hunedoara County","Ialomi\u021ba County","Ia\u0219i County","Ilfov County","Maramure\u0219 County","Mehedin\u021bi County","Mure\u0219 County","Neam\u021b County","Olt County","Prahova County","S\u0103laj County","Satu Mare County","Sibiu County","Suceava County","Teleorman County","Timi\u0219 County","Tulcea County","V\u00e2lcea County","Vaslui County","Vrancea County"],"RU":["Altai Krai","Altai Republic","Amur Oblast","Arkhangelsk","Astrakhan Oblast","Belgorod Oblast","Bryansk Oblast","Chechen Republic","Chelyabinsk Oblast","Chukotka Autonomous Okrug","Chuvash Republic","Irkutsk","Ivanovo Oblast","Jewish Autonomous Oblast","Kabardino-Balkar Republic","Kaliningrad","Kaluga Oblast","Kamchatka Krai","Karachay-Cherkess Republic","Kemerovo Oblast","Khabarovsk Krai","Khanty-Mansi Autonomous Okrug","Kirov Oblast","Komi Republic","Kostroma Oblast","Krasnodar Krai","Krasnoyarsk Krai","Kurgan Oblast","Kursk Oblast","Leningrad Oblast","Lipetsk Oblast","Magadan Oblast","Mari El Republic","Moscow","Moscow Oblast","Murmansk Oblast","Nenets Autonomous Okrug","Nizhny Novgorod Oblast","Novgorod Oblast","Novosibirsk","Omsk Oblast","Orenburg Oblast","Oryol Oblast","Penza Oblast","Perm Krai","Primorsky Krai","Pskov Oblast","Republic of Adygea","Republic of Bashkortostan","Republic of Buryatia","Republic of Dagestan","Republic of Ingushetia","Republic of Kalmykia","Republic of Karelia","Republic of Khakassia","Republic of Mordovia","Republic of North Ossetia-Alania","Republic of Tatarstan","Rostov Oblast","Ryazan Oblast","Saint Petersburg","Sakha Republic","Sakhalin","Samara Oblast","Saratov Oblast","Smolensk Oblast","Stavropol Krai","Sverdlovsk","Tambov Oblast","Tomsk Oblast","Tula Oblast","Tuva Republic","Tver Oblast","Tyumen Oblast","Udmurt Republic","Ulyanovsk Oblast","Vladimir Oblast","Volgograd Oblast","Vologda Oblast","Voronezh Oblast","Yamalo-Nenets Autonomous Okrug","Yaroslavl Oblast","Zabaykalsky Krai"],"RW":["Eastern Province","Kigali district","Northern Province","Southern Province","Western Province"],"KN":["Christ Church Nichola Town Parish","Nevis","Saint Anne Sandy Point Parish","Saint George Gingerland Parish","Saint James Windward Parish","Saint John Capisterre Parish","Saint John Figtree Parish","Saint Kitts","Saint Mary Cayon Parish","Saint Paul Capisterre Parish","Saint Paul Charlestown Parish","Saint Peter Basseterre Parish","Saint Thomas Lowland Parish","Saint Thomas Middle Island Parish","Trinity Palmetto Point Parish"],"LC":["Anse la Raye Quarter","Canaries","Castries Quarter","Choiseul Quarter","Dauphin Quarter","Dennery Quarter","Gros Islet Quarter","Laborie Quarter","Micoud Quarter","Praslin Quarter","Soufri\u00e8re Quarter","Vieux Fort Quarter"],"VC":["Charlotte Parish","Grenadines Parish","Saint Andrew Parish","Saint David Parish","Saint George Parish","Saint Patrick Parish"],"WS":["A'ana","Aiga-i-le-Tai","Atua","Fa'asaleleaga","Gaga'emauga","Gaga'ifomauga","Palauli","Satupa'itea","Tuamasaga","Va'a-o-Fonoti","Vaisigano"],"SM":["Acquaviva","Borgo Maggiore","Chiesanuova","Domagnano","Faetano","Fiorentino","Montegiardino","San Marino","Serravalle"],"ST":["Pr\u00edncipe Province","S\u00e3o Tom\u00e9 Province"],"SA":["'Asir","Al Bahah","Al Jawf","Al Madinah","Al-Qassim","Eastern Province","Ha'il","Jizan","Makkah","Najran","Northern Borders","Riyadh","Tabuk"],"SN":["Dakar","Diourbel Region","Fatick","Kaffrine","Kaolack","K\u00e9dougou","Kolda","Louga","Matam","Saint-Louis","S\u00e9dhiou","Tambacounda Region","Thi\u00e8s Region","Ziguinchor"],"RS":["Belgrade","Bor District","Brani\u010devo District","Central Banat District","Jablanica District","Kolubara District","Ma\u010dva District","Moravica District","Ni\u0161ava District","North Ba\u010dka District","North Banat District","P\u010dinja District","Pirot District","Podunavlje District","Pomoravlje District","Rasina District","Ra\u0161ka District","South Ba\u010dka District","South Banat District","Srem District","\u0160umadija District","Toplica District","Vojvodina","West Ba\u010dka District","Zaje\u010dar District","Zlatibor District"],"SC":["Anse Boileau","Anse Royale","Anse-aux-Pins","Au Cap","Baie Lazare","Baie Sainte Anne","Beau Vallon","Bel Air","Bel Ombre","Cascade","Glacis","Grand'Anse Mah\u00e9","Grand'Anse Praslin","La Digue","La Rivi\u00e8re Anglaise","Les Mamelles","Mont Buxton","Mont Fleuri","Plaisance","Pointe La Rue","Port Glaud","Roche Caiman","Saint Louis","Takamaka"],"SL":["Eastern Province","Northern Province","Southern Province","Western Area"],"SG":["Central Singapore Community Development Council","North East Community Development Council","North West Community Development Council","South East Community Development Council","South West Community Development Council"],"SK":["Bansk\u00e1 Bystrica Region","Bratislava Region","Ko\u0161ice Region","Nitra Region","Pre\u0161ov Region","Tren\u010d\u00edn Region","Trnava Region","\u017dilina Region"],"SI":["Ajdov\u0161\u010dina Municipality","Ankaran Municipality","Beltinci Municipality","Benedikt Municipality","Bistrica ob Sotli Municipality","Bled Municipality","Bloke Municipality","Bohinj Municipality","Borovnica Municipality","Bovec Municipality","Braslov\u010de Municipality","Brda Municipality","Bre\u017eice Municipality","Brezovica Municipality","Cankova Municipality","Cerklje na Gorenjskem Municipality","Cerknica Municipality","Cerkno Municipality","Cerkvenjak Municipality","City Municipality of Celje","City Municipality of Novo Mesto","\u010cren\u0161ovci Municipality","\u010crna na Koro\u0161kem Municipality","\u010crnomelj Municipality","Destrnik Municipality","Diva\u010da Municipality","Dobje Municipality","Dobrepolje Municipality","Dobrna Municipality","Dobrova\u2013Polhov Gradec Municipality","Dobrovnik Municipality","Dol pri Ljubljani Municipality","Dolenjske Toplice Municipality","Dom\u017eale Municipality","Dornava Municipality","Dravograd Municipality","Duplek Municipality","Gorenja Vas\u2013Poljane Municipality","Gori\u0161nica Municipality","Gorje Municipality","Gornja Radgona Municipality","Gornji Grad Municipality","Gornji Petrovci Municipality","Grad Municipality","Grosuplje Municipality","Hajdina Municipality","Ho\u010de\u2013Slivnica Municipality","Hodo\u0161 Municipality","Horjul Municipality","Hrastnik Municipality","Hrpelje\u2013Kozina Municipality","Idrija Municipality","Ig Municipality","Ivan\u010dna Gorica Municipality","Izola Municipality","Jesenice Municipality","Jezersko Municipality","Jur\u0161inci Municipality","Kamnik Municipality","Kanal ob So\u010di Municipality","Kidri\u010devo Municipality","Kobarid Municipality","Kobilje Municipality","Ko\u010devje Municipality","Komen Municipality","Komenda Municipality","Koper City Municipality","Kostanjevica na Krki Municipality","Kostel Municipality","Kozje Municipality","Kranj City Municipality","Kranjska Gora Municipality","Kri\u017eevci Municipality","Kungota","Kuzma Municipality","La\u0161ko Municipality","Lenart Municipality","Lendava Municipality","Litija Municipality","Ljubljana City Municipality","Ljubno Municipality","Ljutomer Municipality","Log\u2013Dragomer Municipality","Logatec Municipality","Lo\u0161ka Dolina Municipality","Lo\u0161ki Potok Municipality","Lovrenc na Pohorju Municipality","Lu\u010de Municipality","Lukovica Municipality","Maj\u0161perk Municipality","Makole Municipality","Maribor City Municipality","Markovci Municipality","Medvode Municipality","Menge\u0161 Municipality","Metlika Municipality","Me\u017eica Municipality","Miklav\u017e na Dravskem Polju Municipality","Miren\u2013Kostanjevica Municipality","Mirna Municipality","Mirna Pe\u010d Municipality","Mislinja Municipality","Mokronog\u2013Trebelno Municipality","Morav\u010de Municipality","Moravske Toplice Municipality","Mozirje Municipality","Municipality of Apa\u010de","Municipality of Cirkulane","Municipality of Ilirska Bistrica","Municipality of Kr\u0161ko","Municipality of \u0160kofljica","Murska Sobota City Municipality","Muta Municipality","Naklo Municipality","Nazarje Municipality","Nova Gorica City Municipality","Odranci Municipality","Oplotnica","Ormo\u017e Municipality","Osilnica Municipality","Pesnica Municipality","Piran Municipality","Pivka Municipality","Pod\u010detrtek Municipality","Podlehnik Municipality","Podvelka Municipality","Polj\u010dane Municipality","Polzela Municipality","Postojna Municipality","Prebold Municipality","Preddvor Municipality","Prevalje Municipality","Ptuj City Municipality","Puconci Municipality","Ra\u010de\u2013Fram Municipality","Rade\u010de Municipality","Radenci Municipality","Radlje ob Dravi Municipality","Radovljica Municipality","Ravne na Koro\u0161kem Municipality","Razkri\u017eje Municipality","Re\u010dica ob Savinji Municipality","Ren\u010de\u2013Vogrsko Municipality","Ribnica Municipality","Ribnica na Pohorju Municipality","Roga\u0161ka Slatina Municipality","Roga\u0161ovci Municipality","Rogatec Municipality","Ru\u0161e Municipality","\u0160alovci Municipality","Selnica ob Dravi Municipality","Semi\u010d Municipality","\u0160empeter\u2013Vrtojba Municipality","\u0160en\u010dur Municipality","\u0160entilj Municipality","\u0160entjernej Municipality","\u0160entjur Municipality","\u0160entrupert Municipality","Sevnica Municipality","Se\u017eana Municipality","\u0160kocjan Municipality","\u0160kofja Loka Municipality","Slovenj Gradec City Municipality","Slovenska Bistrica Municipality","Slovenske Konjice Municipality","\u0160marje pri Jel\u0161ah Municipality","\u0160marje\u0161ke Toplice Municipality","\u0160martno ob Paki Municipality","\u0160martno pri Litiji Municipality","Sodra\u017eica Municipality","Sol\u010dava Municipality","\u0160o\u0161tanj Municipality","Sredi\u0161\u010de ob Dravi","Star\u0161e Municipality","\u0160tore Municipality","Stra\u017ea Municipality","Sveta Ana Municipality","Sveta Trojica v Slovenskih Goricah Municipality","Sveti Andra\u017e v Slovenskih Goricah Municipality","Sveti Jurij ob \u0160\u010davnici Municipality","Sveti Jurij v Slovenskih Goricah Municipality","Sveti Toma\u017e Municipality","Tabor Municipality","Ti\u0161ina Municipality","Tolmin Municipality","Trbovlje Municipality","Trebnje Municipality","Trnovska Vas Municipality","Tr\u017ei\u010d Municipality","Trzin Municipality","Turni\u0161\u010de Municipality","Velika Polana Municipality","Velike La\u0161\u010de Municipality","Ver\u017eej Municipality","Videm Municipality","Vipava Municipality","Vitanje Municipality","Vodice Municipality","Vojnik Municipality","Vransko Municipality","Vrhnika Municipality","Vuzenica Municipality","Zagorje ob Savi Municipality","\u017dalec Municipality","Zavr\u010d Municipality","\u017delezniki Municipality","\u017detale Municipality","\u017diri Municipality","\u017dirovnica Municipality","Zre\u010de Municipality","\u017du\u017eemberk Municipality"],"SB":["Central Province","Choiseul Province","Guadalcanal Province","Honiara","Isabel Province","Makira-Ulawa Province","Malaita Province","Rennell and Bellona Province","Temotu Province","Western Province"],"SO":["Awdal Region","Bakool","Banaadir","Bari","Bay","Galguduud","Gedo","Hiran","Lower Juba","Lower Shebelle","Middle Juba","Middle Shebelle","Mudug","Nugal","Sanaag Region","Togdheer Region"],"ZA":["Eastern Cape","Free State","Gauteng","KwaZulu-Natal","Limpopo","Mpumalanga","North West","Northern Cape","Western Cape"],"KR":["Busan","Daegu","Daejeon","Gangwon Province","Gwangju","Gyeonggi Province","Incheon","Jeju","North Chungcheong Province","North Gyeongsang Province","North Jeolla Province","Sejong City","Seoul","South Chungcheong Province","South Gyeongsang Province","South Jeolla Province","Ulsan"],"SS":["Central Equatoria","Eastern Equatoria","Jonglei State","Lakes","Northern Bahr el Ghazal","Unity","Upper Nile","Warrap","Western Bahr el Ghazal","Western Equatoria"],"ES":["A Coru\u00f1a","\u00c1lava","Albacete","Alicante","Almer\u00eda","Asturias","\u00c1vila","Badajoz","Barcelona","Burgos","C\u00e1ceres","C\u00e1diz","Cantabria","Castell\u00f3n","Ceuta","Ciudad Real","C\u00f3rdoba","Cuenca","Girona","Granada","Guadalajara","Guip\u00fazcoa","Huelva","Huesca","Islas Baleares","Ja\u00e9n","Le\u00f3n","Lleida","Lugo","Madrid","M\u00e1laga","Melilla","Murcia","Navarra","Ourense","Palencia","Las Palmas","Pontevedra","La Rioja","Salamanca","Segovia","Sevilla","Soria","Tarragona","Santa Cruz de Tenerife","Teruel","Toledo","Valencia","Valladolid","Vizcaya","Zamora","Zaragoza"],"LK":["Ampara District","Anuradhapura District","Badulla District","Batticaloa District","Central Province","Colombo District","Eastern Province","Galle District","Gampaha District","Hambantota District","Jaffna District","Kalutara District","Kandy District","Kegalle District","Kilinochchi District","Mannar District","Matale District","Matara District","Monaragala District","Mullaitivu District","North Central Province","North Western Province","Northern Province","Nuwara Eliya District","Polonnaruwa District","Puttalam District","Ratnapura district","Sabaragamuwa Province","Southern Province","Trincomalee District","Uva Province","Vavuniya District","Western Province"],"SD":["Al Jazirah","Al Qadarif","Blue Nile","Central Darfur","East Darfur","Kassala","Khartoum","North Darfur","North Kordofan","Northern","Red Sea","River Nile","Sennar","South Darfur","South Kordofan","West Darfur","West Kordofan","White Nile"],"SR":["Brokopondo District","Commewijne District","Coronie District","Marowijne District","Nickerie District","Para District","Paramaribo District","Saramacca District","Sipaliwini District","Wanica District"],"SZ":["Hhohho District","Lubombo District","Manzini District","Shiselweni District"],"SE":["Blekinge","Dalarna County","G\u00e4vleborg County","Gotland County","Halland County","J\u00f6nk\u00f6ping County","Kalmar County","Kronoberg County","Norrbotten County","\u00d6rebro County","\u00d6sterg\u00f6tland County","Sk\u00e5ne County","S\u00f6dermanland County","Stockholm County","Uppsala County","V\u00e4rmland County","V\u00e4sterbotten County","V\u00e4sternorrland County","V\u00e4stmanland County","V\u00e4stra G\u00f6taland County"],"CH":["Aargau","Appenzell Ausserrhoden","Appenzell Innerrhoden","Basel-Land","Basel-Stadt","Bern","Fribourg","Geneva","Glarus","Graub\u00fcnden","Jura","Lucerne","Neuch\u00e2tel","Nidwalden","Obwalden","Schaffhausen","Schwyz","Solothurn","St. Gallen","Thurgau","Ticino","Uri","Valais","Vaud","Zug","Z\u00fcrich"],"SY":["Al-Hasakah Governorate","Al-Raqqah Governorate","Aleppo Governorate","As-Suwayda Governorate","Damascus Governorate","Daraa Governorate","Deir ez-Zor Governorate","Hama Governorate","Homs Governorate","Idlib Governorate","Latakia Governorate","Quneitra Governorate","Rif Dimashq Governorate","Tartus Governorate"],"TW":["Changhua","Chiayi","Chiayi","Hsinchu","Hsinchu","Hualien","Kaohsiung","Keelung","Kinmen","Lienchiang","Miaoli","Nantou","New Taipei","Penghu","Pingtung","Taichung","Tainan","Taipei","Taitung","Taoyuan","Yilan","Yunlin"],"TJ":["districts of Republican Subordination","Gorno-Badakhshan Autonomous Province","Khatlon Province","Sughd Province"],"TZ":["Arusha","Dar es Salaam","Dodoma","Geita","Iringa","Kagera","Katavi","Kigoma","Kilimanjaro","Lindi","Manyara","Mara","Mbeya","Morogoro","Mtwara","Mwanza","Njombe","Pemba North","Pemba South","Pwani","Rukwa","Ruvuma","Shinyanga","Simiyu","Singida","Songwe","Tabora","Tanga","Zanzibar North","Zanzibar South","Zanzibar West"],"TH":["Amnat Charoen","Ang Thong","Bangkok","Bueng Kan","Buri Ram","Chachoengsao","Chai Nat","Chaiyaphum","Chanthaburi","Chiang Mai","Chiang Rai","Chon Buri","Chumphon","Kalasin","Kamphaeng Phet","Kanchanaburi","Khon Kaen","Krabi","Lampang","Lamphun","Loei","Lop Buri","Mae Hong Son","Maha Sarakham","Mukdahan","Nakhon Nayok","Nakhon Pathom","Nakhon Phanom","Nakhon Ratchasima","Nakhon Sawan","Nakhon Si Thammarat","Nan","Narathiwat","Nong Bua Lam Phu","Nong Khai","Nonthaburi","Pathum Thani","Pattani","Pattaya","Phangnga","Phatthalung","Phayao","Phetchabun","Phetchaburi","Phichit","Phitsanulok","Phra Nakhon Si Ayutthaya","Phrae","Phuket","Prachin Buri","Prachuap Khiri Khan","Ranong","Ratchaburi","Rayong","Roi Et","Sa Kaeo","Sakon Nakhon","Samut Prakan","Samut Sakhon","Samut Songkhram","Saraburi","Satun","Si Sa Ket","Sing Buri","Songkhla","Sukhothai","Suphan Buri","Surat Thani","Surin","Tak","Trang","Trat","Ubon Ratchathani","Udon Thani","Uthai Thani","Uttaradit","Yala","Yasothon"],"BS":["Acklins","Acklins and Crooked Islands","Berry Islands","Bimini","Black Point","Cat Island","Central Abaco","Central Andros","Central Eleuthera","Crooked Island","East Grand Bahama","Exuma","Freeport","Fresh Creek","Governor's Harbour","Grand Cay","Green Turtle Cay","Harbour Island","High Rock","Hope Town","Inagua","Kemps Bay","Long Island","Mangrove Cay","Marsh Harbour","Mayaguana District","New Providence","Nichollstown and Berry Islands","North Abaco","North Andros","North Eleuthera","Ragged Island","Rock Sound","Rum Cay District","San Salvador and Rum Cay","San Salvador Island","Sandy Point","South Abaco","South Andros","South Eleuthera","Spanish Wells","West Grand Bahama"],"TG":["Centrale Region","Kara Region","Maritime","Plateaux Region","Savanes Region"],"TO":["Ha\u02bbapai","\u02bbEua","Niuas","Tongatapu","Vava\u02bbu"],"TT":["Arima","Chaguanas","Couva-Tabaquite-Talparo Regional Corporation","Diego Martin Regional Corporation","Eastern Tobago","Penal-Debe Regional Corporation","Point Fortin","Port of Spain","Princes Town Regional Corporation","Rio Claro-Mayaro Regional Corporation","San Fernando","San Juan-Laventille Regional Corporation","Sangre Grande Regional Corporation","Siparia Regional Corporation","Tunapuna-Piarco Regional Corporation","Western Tobago"],"TN":["Ariana Governorate","Ben Arous Governorate","Bizerte Governorate","Gab\u00e8s Governorate","Gafsa Governorate","Jendouba Governorate","Kairouan Governorate","Kasserine Governorate","Kassrine","Kebili Governorate","Kef Governorate","Mahdia Governorate","Manouba Governorate","Medenine Governorate","Monastir Governorate","Sfax Governorate","Sidi Bouzid Governorate","Siliana Governorate","Sousse Governorate","Tataouine Governorate","Tozeur Governorate","Tunis Governorate","Zaghouan Governorate"],"TR":["Adana","Ad\u0131yaman","Afyonkarahisar","A\u011fr\u0131","Aksaray","Amasya","Ankara","Antalya","Ardahan","Artvin","Ayd\u0131n","Bal\u0131kesir","Bart\u0131n","Batman","Bayburt","Bilecik","Bing\u00f6l","Bitlis","Bolu","Burdur","Bursa","\u00c7anakkale","\u00c7ank\u0131r\u0131","\u00c7orum","Denizli","Diyarbak\u0131r","D\u00fczce","Edirne","Elaz\u0131\u011f","Erzincan","Erzurum","Eski\u015fehir","Gaziantep","Giresun","G\u00fcm\u00fc\u015fhane","Hakk\u00e2ri","Hatay","I\u011fd\u0131r","Isparta","Istanbul","\u0130zmir","Kahramanmara\u015f","Karab\u00fck","Karaman","Kars","Kastamonu","Kayseri","Kilis","K\u0131r\u0131kkale","K\u0131rklareli","K\u0131r\u015fehir","Kocaeli","Konya","K\u00fctahya","Malatya","Manisa","Mardin","Mersin","Mu\u011fla","Mu\u015f","Nev\u015fehir","Ni\u011fde","Ordu","Osmaniye","Rize","Sakarya","Samsun","\u015eanl\u0131urfa","Siirt","Sinop","Sivas","\u015e\u0131rnak","Tekirda\u011f","Tokat","Trabzon","Tunceli","U\u015fak","Van","Yalova","Yozgat","Zonguldak"],"TM":["Ahal Region","Ashgabat","Balkan Region","Da\u015foguz Region","Lebap Region","Mary Region"],"TV":["Funafuti","Nanumanga","Nanumea","Niutao Island Council","Nui","Nukufetau","Nukulaelae","Vaitupu"],"UG":["Abim District","Adjumani District","Agago District","Alebtong District","Amolatar District","Amudat District","Amuria District","Amuru District","Apac District","Arua District","Budaka District","Bududa District","Bugiri District","Buhweju District","Buikwe District","Bukedea District","Bukomansimbi District","Bukwo District","Bulambuli District","Buliisa District","Bundibugyo District","Bunyangabu District","Bushenyi District","Busia District","Butaleja District","Butambala District","Butebo District","Buvuma District","Buyende District","Central Region","Dokolo District","Eastern Region","Gomba District","Gulu District","Ibanda District","Iganga District","Isingiro District","Jinja District","Kaabong District","Kabale District","Kabarole District","Kaberamaido District","Kagadi District","Kakumiro District","Kalangala District","Kaliro District","Kalungu District","Kampala District","Kamuli District","Kamwenge District","Kanungu District","Kapchorwa District","Kasese District","Katakwi District","Kayunga District","Kibaale District","Kiboga District","Kibuku District","Kiruhura District","Kiryandongo District","Kisoro District","Kitgum District","Koboko District","Kole District","Kotido District","Kumi District","Kween District","Kyankwanzi District","Kyegegwa District","Kyenjojo District","Kyotera District","Lamwo District","Lira District","Luuka District","Luwero District","Lwengo District","Lyantonde District","Manafwa District","Maracha District","Masaka District","Masindi District","Mayuge District","Mbale District","Mbarara District","Mitooma District","Mityana District","Moroto District","Moyo District","Mpigi District","Mubende District","Mukono District","Nakapiripirit District","Nakaseke District","Nakasongola District","Namayingo District","Namisindwa District","Namutumba District","Napak District","Nebbi District","Ngora District","Northern Region","Ntoroko District","Ntungamo District","Nwoya District","Omoro District","Otuke District","Oyam District","Pader District","Pakwach District","Pallisa District","Rakai District","Rubanda District","Rubirizi District","Rukiga District","Rukungiri District","Sembabule District","Serere District","Sheema District","Sironko District","Soroti District","Tororo District","Wakiso District","Western Region","Yumbe District","Zombo District"],"UA":["\u0410\u0432\u0442\u043e\u043d\u043e\u043c\u043d\u0430 \u0420\u0435\u0441\u043f\u0443\u0431\u043b\u0456\u043a\u0430 \u041a\u0440\u0438\u043c","\u0412\u0456\u043d\u043d\u0438\u0446\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0412\u043e\u043b\u0438\u043d\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0414\u043d\u0456\u043f\u0440\u043e\u043f\u0435\u0442\u0440\u043e\u0432\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0414\u043e\u043d\u0435\u0446\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0416\u0438\u0442\u043e\u043c\u0438\u0440\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0417\u0430\u043a\u0430\u0440\u043f\u0430\u0442\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0417\u0430\u043f\u043e\u0440\u0456\u0437\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0406\u0432\u0430\u043d\u043e-\u0424\u0440\u0430\u043d\u043a\u0456\u0432\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u041a\u0438\u0457\u0432\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u041a\u0456\u0440\u043e\u0432\u043e\u0433\u0440\u0430\u0434\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u041b\u0443\u0433\u0430\u043d\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u041b\u044c\u0432\u0456\u0432\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u043c. \u041a\u0438\u0457\u0432","\u043c. \u0421\u0435\u0432\u0430\u0441\u0442\u043e\u043f\u043e\u043b\u044c","\u041c\u0438\u043a\u043e\u043b\u0430\u0457\u0432\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u041e\u0434\u0435\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u041f\u043e\u043b\u0442\u0430\u0432\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0420\u0456\u0432\u043d\u0435\u043d\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0421\u0443\u043c\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0422\u0435\u0440\u043d\u043e\u043f\u0456\u043b\u044c\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0425\u0430\u0440\u043a\u0456\u0432\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0425\u0435\u0440\u0441\u043e\u043d\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0425\u043c\u0435\u043b\u044c\u043d\u0438\u0446\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0427\u0435\u0440\u043a\u0430\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0427\u0435\u0440\u043d\u0456\u0432\u0435\u0446\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c","\u0427\u0435\u0440\u043d\u0456\u0433\u0456\u0432\u0441\u044c\u043a\u0430 \u043e\u0431\u043b\u0430\u0441\u0442\u044c"],"AE":["Abu Dhabi Emirate","Ajman Emirate","Dubai","Fujairah","Ras al-Khaimah","Sharjah Emirate","Umm al-Quwain"],"GB":["Aberdeenshire","Angus","Argyll","Ayrshire","Banffshire","Bedfordshire","Berkshire","Berwickshire","Borders","Bristol","Buckinghamshire","Buteshire","Caithness","Cambridgeshire","Central","Cheshire","Clackmannanshire ","Cleveland","Clwyd","Cornwall","County Antrim","County Armagh","County Down","County Fermanagh","County Londonderry","County Tyrone","Cumbria","Derbyshire","Devon","Dorset","Dumfries and Galloway","Dumfriesshire","Dunbartonshire","Durham","Dyfed","East Lothian","East Riding of Yorkshire","East Sussex","Edinburgh","Essex","Fife","Fife","Gloucestershire","Grampian","Greater London","Greater Manchester","Gwent","Gwynedd County","Hampshire","Herefordshire","Hertfordshire","Highlands and Islands","Inverness-shire","Isle of White","Kent","Kincardineshire","Kinross-shire","Kirkcudbrightshire","Lanarkshire","Lancashire","Leicestershire","Lincolnshire","Lothian","Mersyside","Mid Glamorgan","Midlothian","Moray","Nairnshire","Norfolk","North Yorkshire","Northamptonshire","Northumberland","Nottinghamshire","Orkney","Oxfordshire","Peebleshire","Perthshire","Powys","Renfrewshire","Ross and Cromarty","Roxburghshire","Rutland","Selkirkshire","Shetland","Shropshire","Somerset","South Glamorgan","South Yorkshire","Staffordshire","Stirlingshire","Strathclyde","Suffolk","Surrey","Sutherland","Tayside","Tyne and Wear","Warwickshire","West Glamorgan","West Lothian","West Midlands","West Sussex","West Yorkshire","Wigtownshire","Wiltshire","Worcestershire"],"US":["Alabama","Alaska","Arizona","Arkansas","California","Colorado","Connecticut","Delaware","District of Columbia","Florida","Georgia","Hawaii","Idaho","Illinois","Indiana","Iowa","Kansas","Kentucky","Louisiana","Maine","Maryland","Massachusetts","Michigan","Minnesota","Mississippi","Missouri","Montana","Nebraska","Nevada","New Hampshire","New Jersey","New Mexico","New York","North Carolina","North Dakota","Ohio","Oklahoma","Oregon","Pennsylvania","Rhode Island","South Carolina","South Dakota","Tennessee","Texas","Utah","Vermont","Virginia","Washington","West Virginia","Wisconsin","Wyoming"],"UY":["Artigas Department","Canelones Department","Cerro Largo Department","Colonia Department","Durazno Department","Flores Department","Florida Department","Lavalleja Department","Maldonado Department","Montevideo Department","Paysand\u00fa Department","R\u00edo Negro Department","Rivera Department","Rocha Department","Salto Department","San Jos\u00e9 Department","Soriano Department","Tacuaremb\u00f3 Department","Treinta y Tres Department"],"UZ":["Andijan Region","Bukhara Region","Fergana Region","Jizzakh Region","Karakalpakstan","Namangan Region","Navoiy Region","Qashqadaryo Region","Samarqand Region","Sirdaryo Region","Surxondaryo Region","Tashkent","Tashkent Region","Xorazm Region"],"VU":["Malampa","Penama","Sanma","Shefa","Tafea","Torba"],"VE":["Amazonas","Anzo\u00e1tegui","Apure","Aragua","Barinas","Bol\u00edvar","Carabobo","Cojedes","Delta Amacuro","Distrito Capital","Falc\u00f3n","Federal Dependencies of Venezuela","Gu\u00e1rico","La Guaira","Lara","M\u00e9rida","Miranda","Monagas","Nueva Esparta","Portuguesa","Sucre","T\u00e1chira","Trujillo","Yaracuy","Zulia"],"VN":["An Giang","B\u00e0 R\u1ecba-V\u0169ng T\u00e0u","B\u1eafc Giang","B\u1eafc K\u1ea1n","B\u1ea1c Li\u00eau","B\u1eafc Ninh","B\u1ebfn Tre","B\u00ecnh D\u01b0\u01a1ng","B\u00ecnh \u0110\u1ecbnh","B\u00ecnh Ph\u01b0\u1edbc","B\u00ecnh Thu\u1eadn","C\u00e0 Mau","C\u1ea7n Th\u01a1","Cao B\u1eb1ng","\u0110\u00e0 N\u1eb5ng","\u0110\u1eafk L\u1eafk","\u0110\u1eafk N\u00f4ng","\u0110i\u1ec7n Bi\u00ean","\u0110\u1ed3ng Nai","\u0110\u1ed3ng Th\u00e1p","Gia Lai","H\u00e0 Giang","H\u00e0 Nam","H\u00e0 N\u1ed9i","H\u00e0 T\u0129nh","H\u1ea3i D\u01b0\u01a1ng","H\u1ea3i Ph\u00f2ng","H\u1eadu Giang","H\u1ed3 Ch\u00ed Minh","H\u00f2a B\u00ecnh","H\u01b0ng Y\u00ean","Kh\u00e1nh H\u00f2a","Ki\u00ean Giang","Kon Tum","Lai Ch\u00e2u","L\u00e2m \u0110\u1ed3ng","L\u1ea1ng S\u01a1n","L\u00e0o Cai","Long An","Nam \u0110\u1ecbnh","Ngh\u1ec7 An","Ninh B\u00ecnh","Ninh Thu\u1eadn","Ph\u00fa Th\u1ecd","Ph\u00fa Y\u00ean","Qu\u1ea3ng B\u00ecnh","Qu\u1ea3ng Nam","Qu\u1ea3ng Ng\u00e3i","Qu\u1ea3ng Ninh","Qu\u1ea3ng Tr\u1ecb","S\u00f3c Tr\u0103ng","S\u01a1n La","T\u00e2y Ninh","Th\u00e1i B\u00ecnh","Th\u00e1i Nguy\u00ean","Thanh H\u00f3a","Th\u1eeba Thi\u00ean-Hu\u1ebf","Ti\u1ec1n Giang","Tr\u00e0 Vinh","Tuy\u00ean Quang","V\u0129nh Long","V\u0129nh Ph\u00fac","Y\u00ean B\u00e1i"],"VI":["Saint Croix","Saint John","Saint Thomas"],"YE":["'Adan Governorate","'Amran Governorate","Abyan Governorate","Al Bayda' Governorate","Al Hudaydah Governorate","Al Jawf Governorate","Al Mahrah Governorate","Al Mahwit Governorate","Dhamar Governorate","Hadhramaut Governorate","Hajjah Governorate","Ibb Governorate","Lahij Governorate","Ma'rib Governorate","Raymah Governorate","Saada Governorate","Sana'a","Sana'a Governorate","Shabwah Governorate","Socotra Governorate","Ta'izz Governorate"],"ZM":["Central Province","Copperbelt Province","Eastern Province","Luapula Province","Lusaka Province","Muchinga Province","Northern Province","Northwestern Province","Southern Province","Western Province"],"ZW":["Bulawayo Province","Harare Province","Manicaland","Mashonaland Central Province","Mashonaland East Province","Mashonaland West Province","Masvingo Province","Matabeleland North Province","Matabeleland South Province","Midlands Province"]};
+         
+         function initStateProvinceSelect() {
+	         $("input[name='state']").stateProvinceSelect();
+         };
+          initStateProvinceSelect();
+
+            $(document).on('ajaxComplete', function () {
+                initStateProvinceSelect();
+            });
+
+         
+	 });
+</script>
+<script type='text/javascript'>(function($){
+var passwordStrength=new function(){this.countRegexp=function(val,rex){var match=val.match(rex);return match?match.length:0};this.getStrength=function(val,minLength){var len=val.length;if(len<minLength){return 0}var nums=this.countRegexp(val,/\d/g),lowers=this.countRegexp(val,/[a-z]/g),uppers=this.countRegexp(val,/[A-Z]/g),specials=len-nums-lowers-uppers;if(nums==len||lowers==len||uppers==len||specials==len){return 1}var strength=0;if(nums){strength+=2}if(lowers){strength+=uppers?4:3}if(uppers){strength+=lowers?4:3}if(specials){strength+=5}if(len>10){strength+=1}return strength};this.getStrengthLevel=function(val,minLength){var strength=this.getStrength(val,minLength);switch(true){case(strength<=0):return 1;break;case(strength>0&&strength<=4):return 2;break;case(strength>4&&strength<=8):return 3;break;case(strength>8&&strength<=12):return 4;break;case(strength>12):return 5;break}return 1}};$.fn.password_strength=function(options){var settings=$.extend({'container':null,'minLength':4},options);return this.each(function(){if(settings.container){var container=$(settings.container)}else{var container=$('<div><span></span></div>').attr('class','password_strength').attr('id','password_strength').width($(this).width());$(this).after(container)}$(this).keyup(function(){var val=$(this).val();if(val.length>0){var level=passwordStrength.getStrengthLevel(val,settings.minLength);var _class='password_strength_'+level;if(!container.hasClass(_class)){container.attr('class','password_strength '+_class)}}else{container.attr('class','password_strength')}})})}})(jQuery);
+$(document).ready(function() {
+$('input[name=password]').password_strength();
+ });
+</script><style type='text/css'>
+#password_strength {
+display:block;
+padding:0px;
+margin:3px 0px;
+border: solid 1px #c4c4c4;
+}
+#password_strength span {
+background:none;
+height:12px;
+display:block;
+width:1%;
+}
+.password_strength_1 span {
+width:20% !important;
+background:#ff0000 !important;
+}
+.password_strength_2 span {
+width:40% !important;
+background:#ff9837 !important;
+}
+.password_strength_3 span {
+width:60% !important;
+background:#f1ff4d !important;
+}
+.password_strength_4 span {
+width:80% !important;
+background:#c5ff00 !important;
+}
+.password_strength_5 span {
+width:100% !important;
+background:#8fff00 !important;
+}
+</style>
+<script>
+    window.reCaptchaCallback = function() {
+        const DEFAULT = {"sitekey":"0x4AAAAAAFUODaEPvb1tIUm1","theme":"auto","size":"normal"};
+        
+        function find(child, target, limit){
+            if(limit === undefined)
+                limit = 100;
+
+            if(limit < 1)
+                return $();
+
+            var parent = child.parent();
+            if(parent.is('body'))
+                return $();
+
+            var found = parent.find(target);
+            if(found.length){
+                return found;
+            }
+            return find(parent, target, limit - 1)
+        }
+
+        var org = $('img[src*="action=captcha"], [style*="action=captcha"]'),
+        recaptcha = '<div class="g-recaptcha pull-left g-ct-cart"></div>';
+
+        org.each(function(){
+            var self = $(this);
+            find(self, 'iframe, input:not([type=submit], [name=password], [name=username])', 2).remove();
+            find(self, 'a, .fa-refresh, .icon-refresh', 2).remove();
+            if (!self.parent().find('.g-recaptcha').length)
+                self.hide().after(recaptcha)
+        });
+        $('label[for="field_captcha"], label[for="captcha"]').remove();
+
+        var widgid;
+        
+        $('.g-recaptcha').each(function(){
+            if(this.hasChildNodes())
+                return;
+            
+            const self = $(this);
+            const options = $.extend({
+                 "expired-callback": function (par1) {
+                    grecaptcha.reset(self.attr('data-widgid'));
+                    console.log('Reset captcha: ' + self.attr('data-widgid'));
+                },
+                "timeout-callback": function (par1) {
+                    grecaptcha.reset(self.attr('data-widgid'));
+                    console.log('Reset captcha: ' + self.attr('data-widgid'));
+                }
+              }, DEFAULT, self.data());
+            
+            widgid = grecaptcha.render(this, options);
+            self.attr('data-widgid', widgid);
+        })
+        
+        window.grecaptcha.ogReset = window.grecaptcha.ogReset || window.grecaptcha.reset;
+        window.grecaptcha.reset = function(id){
+            if(id){
+                window.grecaptcha.ogReset(id);
+            } else{
+                $('.g-recaptcha').each(function(){
+                    window.grecaptcha.ogReset($(this).attr('data-widgid'));
+                });
+            }
+        }
+        return true;
+    };
+    window.initTrunstile = function(){
+        // api.js is async and can load before the captcha image is parsed, wait for DOM
+        var run = function(){ setTimeout(function(){reCaptchaCallback();}, 100); };
+        if (document.readyState === 'loading')
+            document.addEventListener('DOMContentLoaded', run);
+        else
+            run();
+    };
+   </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?compat=recaptcha&onload=initTrunstile&render=explicit" async defer></script>
+</head>
+<body spellcheck="false" class="template_2019 ltr template_2019_custom ">
+<div class="pageloader-wrapper">
+<div class="pageloader-item" style="display: none;">
+<i class='pageloader-layer'></i>
+<i class='pageloader-layer'></i>
+<i class='pageloader-layer'></i>
+</div>
+</div>
+<noscript>
+<div class="badbrowser-wrapper">
+<div class="badbrowser-box text-center">
+<h1 class="mb-3">To work with the site requires support for JavaScript and Cookies.</h1>
+<div>
+<span>To use all the features of the site, download and install one of these browsers</span>
+<div class="mt-3">
+<a href="https://www.google.com/chrome/" target="_blank"  rel="noreferrer nofollow noopener" class="d-inline-block mr-3">Chrome</a>
+<a href="https://www.opera.com/" target="_blank"  rel="noreferrer nofollow noopener" class="d-inline-block mr-3">Opera</a>
+<a href="https://www.mozilla.org/" target="_blank"  rel="noreferrer nofollow noopener" class="d-inline-block mr-3">Firefox</a>
+</div>
+</div>
+</div>
+</div></noscript>
+<nav class="navbar fixed-top">
+<div class="navbar-left">
+<a class="navbar-brand mr-0 mr-md-2" href="index.php?/">
+<img src="https://clients.zgovps.com/templates/baseline/dist/images/logo.png" alt="ZgoCloud">
+</a>
+<div class="d-flex flex-row">
+<div class="d-flex justify-content-end d-lg-none align-items-center">
+<div class="navbar-order">
+<a class="btn p-1 btn-success mx-1 navbar-order-toggler" href="#" role="button" aria-haspopup="true" aria-expanded="true">
+Order
+<i class="material-icons ml-1 size-sm">expand_more</i>
+</a>
+</div>
+<a class="btn-left-navbar py-2 px-1 px-md-2" href="index.php?/cart/" role="button">
+<i class="material-icons ">shopping_cart</i>
+</a>
+<a class="btn-left-navbar theme-toggle-btn-control py-2 px-1 px-md-2" href="#" role="switch" aria-checked="false" aria-label="" title="">
+<span class="theme-toggle-btn">
+<i class="material-icons theme-toggle-btn-icon theme-toggle-btn-icon-light notranslate">wb_sunny</i>
+<span class="theme-toggle-btn-thumb"></span>
+<i class="material-icons theme-toggle-btn-icon theme-toggle-btn-icon-dark notranslate">brightness_3</i>
+</span>
+</a>
+<a class="btn-left-navbar py-2 px-1 px-md-2" href="index.php?/clientarea/" role="button" aria-expanded="false" data-toggle="modal" data-target="#loginModal">
+<i class="material-icons">person</i>
+</a>
+</div>
+<a class="btn-left-navbar btn-toggler py-2 px-1 px-md-2" href="#" data-toggle="sidebar" aria-label="Hide Sidebar">
+<i class="material-icons">menu</i>
+</a>
+</div>
+</div>
+<div class="navbar-body d-none d-lg-flex">
+<form class="navbar-search loading form-inline my-2 my-lg-0 ">
+<div class="input-group">
+<div class="input-group-prepend input-icon-placeholder">
+<span class="navbar-search-icon input-group-text"><i class="material-icons">search</i></span>
+</div>
+<input type="text" class="form-control form-control-noborders prompt" placeholder="Search" id="navbar-search-box"  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+<div class="input-group-prepend input-icon-placeholder">
+<span class="navbar-search-loader"></span>
+</div>
+</div>
+<div class="dropdown-menu navbar-search-results" style="display: none;"></div>
+<input type="hidden" name="security_token" value="79c212472b104bafdc3f5a3343a00f86" />
+</form>
+<div class="navbar-order">
+<a class="btn btn-success mx-3 navbar-order-toggler" href="#" role="button" aria-haspopup="true" aria-expanded="true">
+Order
+<i class="material-icons ml-2 size-md">expand_more</i>
+</a>
+</div>
+<div class="navbar-menu">
+<ul class="navbar-nav navbar-menu">
+<li class="nav-item dropdown d-md-down-none">
+<a class="nav-link" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="true">
+<i class="material-icons ">shopping_cart</i>
+</a>
+<div class="dropdown-menu dropdown-menu-right dropdown-menu-lg dropdown-menu-shoppingcart">
+<div class="dropdown-item disabled d-flex flex-column justify-content-center align-items-center">
+<i class="material-icons size-hg m-3">shopping_cart</i>
+<strong>Your cart is empty</strong>
+</div>
+<div class="dropdown-divider"></div>
+<a class="dropdown-item" href="index.php?/cart/">
+Browse Products and Services
+</a>
+</div>
+</li>
+<li class="nav-item d-md-down-none">
+<a class="nav-link theme-toggle-btn-control" href="#" role="switch" aria-checked="false" aria-label="" title="">
+<span class="theme-toggle-btn">
+<i class="material-icons theme-toggle-btn-icon theme-toggle-btn-icon-light notranslate">wb_sunny</i>
+<span class="theme-toggle-btn-thumb"></span>
+<i class="material-icons theme-toggle-btn-icon theme-toggle-btn-icon-dark notranslate">brightness_3</i>
+</span>
+</a>
+</li>
+<li class="nav-item dropdown d-md-down-none">
+<a class="nav-link" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="true">
+<i class="material-icons">language</i>
+<small class="text-nowrap">English</small>                            <i class="material-icons">arrow_drop_down</i>
+</a>
+<div class="dropdown-menu dropdown-menu-right dropdown-menu-lg">
+<a class="dropdown-item language-change" href="index.php?/cart&action=default&languagechange=Chinese" rel="nofollow">
+Chinese
+</a>
+<a class="dropdown-item language-change" href="index.php?/cart&action=default&languagechange=English" rel="nofollow">
+English
+</a>
+</div>
+</li>
+<li class="nav-item dropdown">
+<a class="nav-link nav-link" href="index.php?/clientarea/" role="button" aria-expanded="false" data-toggle="modal" data-target="#loginModal">
+<i class="material-icons">person</i>
+<small class="text-nowrap">Login / Register</small>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<div class="dropdown-menu dropdown-order-items p-4">
+<div class="row">
+<div class="col-12">
+<h3>Place new Order</h3>
+<hr>
+</div>
+<div class="col-12 col-md-8 col-lg-9 dropdown-order-items-els">
+<div class="row">
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/special-offer/">Special Offer</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/falkenstein-intel-vps/">Falkenstein Intel VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/hongkong-amd-vps/">HongKong AMD VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/tokyo-intel-vps/">Tokyo Intel VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/de-frankfurt-amd-vps/">DE Frankfurt AMD VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/los-angeles-amd-optimised-vps/">Los Angeles AMD Optimised VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/los-angeles-isp-vps/">Los Angeles ISP VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/los-angeles-amd-intel-vps/">Los Angeles AMD/Intel VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/los-angeles-intel-performance-vps/">Los Angeles Intel Performance VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/los-angeles-ryzen9-performance-vps/">Los Angeles Ryzen9 Performance VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/los-angeles-global-vps/">Los Angeles Global VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/los-angeles-amd-vds/">Los Angeles AMD VDS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/osaka-amd-performance-vps/">Osaka AMD Performance VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/osaka-amd-ryzen9-performance-vps/">Osaka AMD Ryzen9 Performance VPS</a>
+</div>
+<div class="col-12 col-md-6 col-lg-4">
+<a class="navbar-dropdown-item" href="index.php?/cart/ip-change--push---data-package-request/">IP Change&amp; PUSH &amp; Data Package Request</a>
+</div>
+</div>
+</div>
+<div class="col-12 col-md-4 col-lg-3">
+<div class="d-flex flex-column justify-content-center align-items-center h-100 text-center">
+<p class="text-secondary">Check our amazing offers</p>
+<a href="index.php?/products/" class="btn btn-success">
+<i class="material-icons mr-3 size-md">shopping_cart</i>
+Browse Products and Services
+</a>
+</div>
+</div>
+</div>
+</div>
+</nav><nav class="navbar sub-bar d-lg-none shadow-none flex-column justify-content-start" style="min-height:100px!important;">
+<div class="w-100 navbar-body py-0 my-0 d-flex flex-row" style="height: 50px!important;">
+<ul class="navbar-nav navbar-menu" style="height:49px;">
+<li class="nav-item">
+<a class="nav-link border-left-0" href="#" role="button" onclick="$('.sub-bar .navbar-search').toggle();$('.sub-bar .navbar-search input').focus();return false;">
+<i class="material-icons">search</i>
+</a>
+</li>
+</ul>
+<ul class="navbar-nav navbar-menu d-flex justify-content-end" style="height:49px;">
+<li class="nav-item dropdown">
+<a class="nav-link" data-toggle="dropdown" href="#" role="button" aria-haspopup="true" aria-expanded="true">
+<i class="material-icons">language</i>
+</a>
+<div class="dropdown-menu dropdown-menu-right dropdown-menu-lg mt-2">
+<a class="dropdown-item language-change" href="index.php?/cart&action=default&languagechange=Chinese&security_token=79c212472b104bafdc3f5a3343a00f86" rel="nofollow">
+Chinese
+</a>
+<a class="dropdown-item language-change" href="index.php?/cart&action=default&languagechange=English&security_token=79c212472b104bafdc3f5a3343a00f86" rel="nofollow">
+English
+</a>
+</div>
+</li>
+</ul>
+</div>
+<div class="w-100 navbar-search navbar-body my-0 py-0" style="display: none; height:50px;">
+<form class="form-inline w-100 my-0 py-0" style="height:50px;">
+<div class="input-group my-0 py-0">
+<input type="text" class="form-control form-control-noborders prompt py-1" placeholder="Search" id="navbar-search-box"  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+<div class="input-group-prepend input-icon-placeholder">
+<span class="navbar-search-loader"></span>
+</div>
+</div>
+<div class="dropdown-menu navbar-search-results" style="display: none;"></div>
+<input type="hidden" name="security_token" value="79c212472b104bafdc3f5a3343a00f86" />
+</form>
+</div>
+</nav>
+<div class="sidebar-overlay" data-toggle="sidebar"></div>
+<aside class="sidebar">
+<div class="sidebar-wrap">
+<h5 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1"><span>Manage</span></h5>
+<ul class="nav nav-pills flex-column mb-2">
+<ul class="nav nav-pills flex-column mb-2">
+<li class="nav-item">
+<a  class="nav-link" href="index.php?/clientarea/">
+<i class="material-icons mr-3">home</i> <span>Dashboard</span>
+</a>
+</li>
+</ul>
+</ul>
+<h5 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1"><span>Help</span></h5>
+<ul class="nav nav-pills flex-column mb-2">
+<ul class="nav nav-pills flex-column mb-2">
+<li class="nav-item">
+<a  class="nav-link" href="index.php?/tickets/">
+<i class="material-icons mr-3">style</i> <span>Support Tickets</span>
+</a>
+</li>
+</ul>
+</ul>
+<h5 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1"><span>Account</span></h5>
+<ul class="nav nav-pills flex-column mb-2">
+</ul>
+<ul class="nav nav-pills flex-column mb-2 d-lg-none">
+<li class="nav-item">
+<a class="nav-link nav-link-dropdown collapsed" role="button" aria-expanded="false" data-toggle="collapse" href="#menu-language">
+<i class="material-icons mr-3">language</i>
+<span>English</span>                        <i class="material-icons icon-expand ml-1 size-ss pull-right">expand_more</i>
+</a>
+<div id="menu-language" class="collapse sub-nav">
+<ul class="nav nav-subnav flex-column">
+<li class="nav-item">
+<a class="nav-link language-change" href="index.php?/cart&action=default&languagechange=Chinese&security_token=79c212472b104bafdc3f5a3343a00f86" rel="nofollow">
+Chinese
+</a>
+</li>
+<li class="nav-item">
+<a class="nav-link language-change" href="index.php?/cart&action=default&languagechange=English&security_token=79c212472b104bafdc3f5a3343a00f86" rel="nofollow">
+English
+</a>
+</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+</aside>    <div class="main-overlay"></div>
+<div class="body-content">
+<section class="section-main "><script type="text/javascript" src="https://clients.zgovps.com/templates/orderpages/common/cart.js?step=0"></script>
+<div class="row">
+<div class="col-12">
+</div>
+</div>                <link href="https://clients.zgovps.com/templates/orderpages/default/cart.css" rel="stylesheet" type="text/css"/>
+<section class="section-account-header d-flex flex-row justify-content-between align-items-center">
+<h1>Browse Products and Services</h1>
+</section>
+<section class="section-cart-categories my-5">
+<div class="category-list d-flex flex-wrap flex-row">
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/special-offer/&amp;step=0">Special Offer</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/falkenstein-intel-vps/&amp;step=0">Falkenstein Intel VPS</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/hongkong-amd-vps/&amp;step=0">HongKong AMD VPS</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/tokyo-intel-vps/&amp;step=0">Tokyo Intel VPS</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/de-frankfurt-amd-vps/&amp;step=0">DE Frankfurt AMD VPS</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/los-angeles-amd-optimised-vps/&amp;step=0">Los Angeles AMD Optimised VPS</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/los-angeles-isp-vps/&amp;step=0">Los Angeles ISP VPS</a>
+</div>
+<div class="category mr-4 my-2">
+<span class="font-weight-bold text-primary">Los Angeles AMD/Intel VPS</span>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/los-angeles-intel-performance-vps/&amp;step=0">Los Angeles Intel Performance VPS</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/los-angeles-ryzen9-performance-vps/&amp;step=0">Los Angeles Ryzen9 Performance VPS</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/los-angeles-global-vps/&amp;step=0">Los Angeles Global VPS</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/los-angeles-amd-vds/&amp;step=0">Los Angeles AMD VDS</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/osaka-amd-performance-vps/&amp;step=0">Osaka AMD Performance VPS</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/osaka-amd-ryzen9-performance-vps/&amp;step=0">Osaka AMD Ryzen9 Performance VPS</a>
+</div>
+<div class="category mr-4 my-2">
+<a class="text-secondary font-weight-light" href="index.php?/cart/ip-change--push---data-package-request/&amp;step=0">IP Change&amp; PUSH &amp; Data Package Request</a>
+</div>
+</div>
+<div class="category-description my-5 font-weight-light">AMD EPYC 7003 Series or Intel(R) Xeon(R) Gold, NVMe SSD, 9929&CMIN2, China Optimised.
+Not optimized for mainland China telecom networks, and refunds cannot be requested for this reason.</div>
+</section>
+<div class="row">
+<div class="col-md-6 col-12 mt-4">
+<form name="" action="" method="post" class="bordered-section p-4">
+<input name="action" type="hidden" value="add">
+<input name="id" type="hidden" value="68">
+<input name="hashid" type="hidden" value="58a0509d8246d6b45298e6cfc71cf57c" />
+<div class="d-flex flex-column justify-content-start align-items-start">
+<strong class="mb-3">Starter</strong>
+<div class="my-3"><li>1 Core AMD EPYC 7003 Series or Intel(R) Xeon(R) Gold</li><li>2 GB DDR4 RAM</li><li>30G NVMe SSD </li><li>1 IPV4</li><li> 1T/Month/300Mbps, Fair Use </li></div>
+<select name="cycle" class="form-control">
+<option value="q" selected="selected">$20.00 USD Quarterly</option>
+<option value="s" >$38.00 USD Semi-Annually</option>
+<option value="a" >$72.00 USD Annually</option>
+</select>
+<button type="submit" class="btn  mt-3  disabled btn-default " disabled="disabled">Out of stock!</button>
+</div>
+</form>
+</div>
+<div class="col-md-6 col-12 mt-4">
+<form name="" action="" method="post" class="bordered-section p-4">
+<input name="action" type="hidden" value="add">
+<input name="id" type="hidden" value="69">
+<input name="hashid" type="hidden" value="b87efba5b08c0026715d0d468883b508" />
+<div class="d-flex flex-column justify-content-start align-items-start">
+<strong class="mb-3">Standard</strong>
+<div class="my-3"><li>2 Cores AMD EPYC 7003 Series or Intel(R) Xeon(R) Gold</li><li>3 GB DDR4 RAM</li><li>50G NVMe SSD </li><li>1 IPV4</li><li> 2T/Month/300Mbps, Fair Use </li></div>
+<select name="cycle" class="form-control">
+<option value="q" selected="selected">$38.00 USD Quarterly</option>
+<option value="s" >$72.00 USD Semi-Annually</option>
+<option value="a" >$132.00 USD Annually</option>
+</select>
+<button type="submit" class="btn  mt-3  disabled btn-default " disabled="disabled">Out of stock!</button>
+</div>
+</form>
+</div>
+<div class="col-md-6 col-12 mt-4">
+<form name="" action="" method="post" class="bordered-section p-4">
+<input name="action" type="hidden" value="add">
+<input name="id" type="hidden" value="72">
+<input name="hashid" type="hidden" value="782f60419e745b833e076c8486eb071c" />
+<div class="d-flex flex-column justify-content-start align-items-start">
+<strong class="mb-3">Pro</strong>
+<div class="my-3"><li>3 Cores AMD EPYC 7003 Series or Intel(R) Xeon(R) Gold</li><li>4GB DDR4 ECC RAM</li><li>80G PCIe 4.0 NVMe SSD </li><li>1 IPV4</li><li> 2T/Month/300Mbps, Fair Use </li></div>
+<select name="cycle" class="form-control">
+<option value="q" selected="selected">$45.00 USD Quarterly</option>
+<option value="s" >$86.00 USD Semi-Annually</option>
+<option value="a" >$156.00 USD Annually</option>
+</select>
+<button type="submit" class="btn  mt-3  disabled btn-default " disabled="disabled">Out of stock!</button>
+</div>
+</form>
+</div>
+<div class="col-md-6 col-12 mt-4">
+<form name="" action="" method="post" class="bordered-section p-4">
+<input name="action" type="hidden" value="add">
+<input name="id" type="hidden" value="73">
+<input name="hashid" type="hidden" value="1a8758dfda0330b3ff160af81b3053a8" />
+<div class="d-flex flex-column justify-content-start align-items-start">
+<strong class="mb-3">Premium</strong>
+<div class="my-3"><li>4 Cores AMD EPYC 7003 Series or Intel(R) Xeon(R) Gold</li><li>6GB DDR4 ECC RAM</li><li>100G PCIe 4.0 NVMe SSD </li><li>1 IPV4</li><li> 2T/Month/300Mbps, Fair Use </li></div>
+<select name="cycle" class="form-control">
+<option value="q" selected="selected">$58.00 USD Quarterly</option>
+<option value="s" >$108.00 USD Semi-Annually</option>
+<option value="a" >$198.00 USD Annually</option>
+</select>
+<button type="submit" class="btn  mt-3  disabled btn-default " disabled="disabled">Out of stock!</button>
+</div>
+</form>
+</div>
+</div><div class="modal fade fade2" id="loginModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+<div class="modal-dialog" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<h4 class="modal-title font-weight-bold mt-2" id="exampleModalLabel">Sign in</h4>
+<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+<i class="material-icons">cancel</i>
+</button>
+</div>
+<div class="modal-body form-credentials form-credentials-modal">
+<form action="index.php?/cart/default" method="post">
+<div class="form-label-group mt-3">
+<input type="email" id="username_21" name="username" autocomplete="off" class="form-control" placeholder="Email Address" value="" required autofocus>
+<label class="form-label-placeholder" for="username_21">Email Address</label>
+</div>
+<div class="form-label-group mt-3">
+<input type="password" id="password_96" name="password" autocomplete="off" class="form-control" placeholder="Password" required>
+<label class="form-label-placeholder" for="password_96">Password</label>
+</div>
+<div class="form-group">
+<label for="captcha"></label>
+<br>
+<small></small>
+<div class="d-flex flex-row justify-content-start align-items-center">
+<div class="d-flex flex-column">
+<img class="capcha" style="width: 120px; height: 60px;" src="?cmd=root&action=captcha#1798376329" alt="Image" />
+<button type="button" class="btn btn-link p-0" onclick="return singup_image_reload();">Refresh
+</div>
+<input type="text" placeholder="" id="captcha" name="captcha" class="form-control" autocomplete="off" required>
+</div>
+<script>
+                    function singup_image_reload() {
+                        var d = new Date();
+                        $('.capcha:first').attr('src', '?cmd=root&action=captcha#' + d.getTime());
+                        return false;
+                    }
+                </script>
+</div>
+<div class="d-flex justify-content-between align-items-center">
+<span class="text-small">
+<a href="index.php?/root&amp;action=passreminder">Forgot your password?</a>
+<br />
+<a href="index.php?/signup/">Create Account</a>
+</span>
+<button class="btn btn-primary btn-lg w-50" type="submit">Submit</button>
+</div>
+<input type="hidden" name="action" value="login"/>
+<input type="hidden" name="security_token" value="79c212472b104bafdc3f5a3343a00f86" />
+</form>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="footer-content">
+<footer role="footer" class="footer">
+<div class="footer-box text-secondary">
+<small>&copy; 2026 ZgoCloud </small>
+<ul class="nav">
+<li class="nav-item">
+<a  class="nav-link text-secondary" href="index.php?/">
+<small>Portal Home</small>
+</a>
+</li>
+<li class="nav-item">
+<a  class="nav-link text-secondary" href="index.php?/cart/">
+<small>Order</small>
+</a>
+</li>
+<li class="nav-item">
+<a  class="nav-link text-secondary" href="index.php?/affiliates/">
+<small>Affiliates</small>
+</a>
+</li>
+<li class="nav-item">
+<a target="_blank"  class="nav-link text-secondary" href="https://www.zgovps.com/">
+<small>ZgoCloud</small>
+</a>
+</li>
+<li class="nav-item">
+<a target="_blank"  class="nav-link text-secondary" href="https://zgoesim.com">
+<small>ZGO eSIM</small>
+</a>
+</li>
+<li class="nav-item">
+<a target="_blank"  class="nav-link text-secondary" href="https://zgovps.com/terms-of-service">
+<small>TOS</small>
+</a>
+</li>
+<li class="nav-item">
+<a target="_blank"  class="nav-link text-secondary" href="https://zgovps.com/acceptable-use-policy">
+<small>AUP</small>
+</a>
+</li>
+</ul>
+</div>
+<script>
+              (function() {
+                var mmapiws = window.__mmapiws = window.__mmapiws || {};
+                mmapiws.accountId = "917006";
+                var loadDeviceJs = function() {
+                  var element = document.createElement("script");
+                  element.async = true;
+                  element.src = "https://device.maxmind.com/js/device.js";
+                  document.body.appendChild(element);
+                };
+                if (window.addEventListener) {
+                  window.addEventListener("load", loadDeviceJs, false);
+                } else if (window.attachEvent) {
+                  window.attachEvent("onload", loadDeviceJs);
+                }
+              })();
+            </script>
+</footer>
+</div>
+</body>
+</html>

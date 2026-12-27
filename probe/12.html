@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" theme="default" id="addons_js" data-qqg-host-transfer="legacy-admin-only" addons_js='[{"id":17,"name":"IdcsmartRenew","title":"\u7eed\u8d39","url":""},{"id":18,"name":"IdcsmartRefund","title":"\u9000\u6b3e","url":""},{"id":19,"name":"IdcsmartFileDownload","title":"\u6587\u4ef6\u4e0b\u8f7d","url":""},{"id":20,"name":"PromoCode","title":"\u4f18\u60e0\u7801\u63d2\u4ef6(\u57fa\u7840\u7248)","url":""},{"id":21,"name":"IdcsmartNews","title":"\u65b0\u95fb\u4e2d\u5fc3","url":""},{"id":22,"name":"IdcsmartCertification","title":"\u5b9e\u540d\u8ba4\u8bc1","url":""},{"id":24,"name":"IdcsmartSshKey","title":"SSH\u5bc6\u94a5","url":""},{"id":25,"name":"QqgPayout","title":"QQG \u63d0\u73b0","url":""},{"id":26,"name":"IdcsmartHelp","title":"\u5e2e\u52a9\u4e2d\u5fc3","url":""},{"id":27,"name":"IdcsmartTicket","title":"\u7528\u6237\u5de5\u5355","url":""},{"id":29,"name":"IdcsmartCloud","title":"\u9b54\u65b9\u4e91\u7ba1\u7406","url":""},{"id":30,"name":"IdcsmartAnnouncement","title":"\u516c\u544a\u4e2d\u5fc3","url":""},{"id":42,"name":"AbnormalInspectionRecords","title":"\u5f02\u5e38\u5de1\u67e5\u8bb0\u5f55","url":""},{"id":43,"name":"ProductRelatedLimit","title":"\u5546\u54c1\u5173\u8054\u9650\u8d2d\/\u7eed\u8d39","url":""},{"id":44,"name":"IdcsmartWebhook","title":"Webhook","url":""},{"id":45,"name":"IdcsmartVoucher","title":"\u4ee3\u91d1\u5238\u63d2\u4ef6","url":""},{"id":46,"name":"IdcsmartStatistics","title":"\u7edf\u8ba1\u4fe1\u606f","url":""},{"id":47,"name":"ClientCare","title":"\u6d88\u606f\u901a\u77e5","url":""},{"id":48,"name":"ProductNumLimit","title":"\u5546\u54c1\u9650\u8d2d","url":""},{"id":51,"name":"HostTransfer","title":"\u4ea7\u54c1\u8f6c\u79fb","url":""},{"id":52,"name":"ClientCustomField","title":"\u7528\u6237\u8be6\u60c5\u81ea\u5b9a\u4e49\u5b57\u6bb5","url":""},{"id":53,"name":"ProductCashback","title":"\u5546\u54c1\u8fd4\u73b0","url":""},{"id":54,"name":"NoticeSendMerge","title":"\u901a\u77e5\u53d1\u9001\u5408\u5e76","url":""},{"id":55,"name":"CycleArtificialOrder","title":"\u5468\u671f\u4eba\u5de5\u8ba2\u5355","url":""},{"id":57,"name":"EventPromotion","title":"\u6d3b\u52a8\u4fc3\u9500\u63d2\u4ef6","url":""},{"id":58,"name":"FlowPacket","title":"\u6d41\u91cf\u5305","url":""},{"id":59,"name":"IdcsmartSale","title":"\u9500\u552e\u7ba1\u7406","url":""},{"id":60,"name":"ManualResource","title":"\u624b\u52a8\u8d44\u6e90\u7ba1\u7406","url":""},{"id":64,"name":"QqgReferral","title":"QQG \u63a8\u4ecb\u8ba1\u5212","url":""},{"id":67,"name":"QqgTier","title":"QQG \u4f1a\u5458\u7b49\u7ea7","url":""},{"id":73,"name":"ScrubbingCenter","title":"\u6e05\u6d17\u4e2d\u5fc3","url":""},{"id":74,"name":"ProductBatchManager","title":"\u5546\u54c1\u6279\u91cf\u7ba1\u7406","url":""},{"id":76,"name":"QqgAdManager","title":"\u5e7f\u544a\u63a8\u5e7f\u7ba1\u7406","url":""},{"id":78,"name":"QqgRegisterGuard","title":"\u6ce8\u518c\u90ae\u7bb1\u62e6\u622a","url":""}]'>
+
+<head><script data-qqg-inline-transport="20261125-r5" data-qqg-dcim-form="20261125-r2a" data-cfasync="false">/* QQG DCIM text-only transport compatibility, 20261125-r2a.
+ * Server-side multipart/file upload rejection remains unchanged.
+ */
+(function (w) {
+  'use strict';
+  if (w.__qqgDcimTextFormR2) return;
+  var version = '20261125-r2a';
+  var type = 'application/x-www-form-urlencoded;charset=UTF-8';
+  var denied = 'QQG_UPLOAD_DISABLED: file uploads are disabled';
+  if (!w.FormData || !w.URL || !w.URLSearchParams || !w.WeakMap) return;
+
+  function target(method, address) {
+    if (String(method || 'GET').toUpperCase() !== 'POST') return false;
+    try {
+      var url = new w.URL(address, w.document.baseURI || w.location.href);
+      return url.origin === w.location.origin && !url.username && !url.password &&
+        /^\/(?:index\.php\/)?(?:(?:console|mghgmtiu|admin)\/v1\/)?toplink_dcim(?:_downstream)?\/jsonrpc\/?$/.test(url.pathname);
+    } catch (e) { return false; }
+  }
+
+  function encode(body) {
+    if (!(body instanceof w.FormData)) return null;
+    var text = new w.URLSearchParams();
+    body.forEach(function (value, name) {
+      // Never stringify a File/Blob, even an empty file, into a text field.
+      if (typeof value !== 'string') throw new TypeError(denied);
+      text.append(name, value);
+    });
+    return text.toString();
+  }
+
+  if (typeof w.fetch === 'function' && w.Headers) {
+    var fetch = w.fetch;
+    w.fetch = function (input, options) {
+      var req = w.Request && input instanceof w.Request;
+      var address = req ? input.url : input;
+      var method = options && options.method || (req ? input.method : 'GET');
+      if (options && target(method, address) && options.body instanceof w.FormData) {
+        var body;
+        try { body = encode(options.body); }
+        catch (error) { return Promise.reject(error); }
+        var next = Object.assign({}, options);
+        next.headers = new w.Headers(options.headers || (req ? input.headers : undefined));
+        next.headers.set('Content-Type', type);
+        next.body = body;
+        return fetch.call(this, input, next);
+      }
+      return fetch.apply(this, arguments);
+    };
+  }
+
+  if (w.XMLHttpRequest) {
+    var states = new w.WeakMap();
+    var prototype = w.XMLHttpRequest.prototype;
+    var open = prototype.open;
+    var setHeader = prototype.setRequestHeader;
+    var send = prototype.send;
+
+    prototype.open = function (method, address) {
+      states.delete(this);
+      var result = open.apply(this, arguments);
+      if (target(method, address)) states.set(this, { contentTypes: [], sent: false });
+      return result;
+    };
+
+    prototype.setRequestHeader = function (name, value) {
+      var state = states.get(this);
+      if (state && !state.sent && this.readyState === 1 && String(name).toLowerCase() === 'content-type') {
+        // Retain the original type for requests that do not need conversion.
+        // Validate now, as native setRequestHeader does, rather than at send().
+        if (w.Headers) new w.Headers([[String(name), String(value)]]);
+        state.contentTypes.push([name, value]);
+        return;
+      }
+      return setHeader.apply(this, arguments);
+    };
+
+    prototype.send = function (body) {
+      var state = states.get(this);
+      if (!state || state.sent || this.readyState !== 1) return send.apply(this, arguments);
+      var converted = encode(body);
+      if (converted !== null) {
+        setHeader.call(this, 'Content-Type', type);
+        body = converted;
+      } else {
+        var self = this;
+        state.contentTypes.forEach(function (header) { setHeader.apply(self, header); });
+      }
+      state.sent = true;
+      return send.call(this, body);
+    };
+  }
+  w.__qqgDcimTextFormR2 = version;
+}(window));</script>
+
+
+<!-- QQG mobile edge r27 -->
+<script data-cfasync="false" data-qqg-order-bootstrap="r27">
+/* QQG order R8: terminal startup failure and suspended background polling. */
+(function (w, d) {
+  'use strict';
+  if (!/\/cart\/+goods(?:_iframe)?\.htm$/i.test(location.pathname) || w.QQGOrderRuntime) return;
+  var timer = null, slowTimer = null, waitTimer = null, readyPoll = null, readyAbort = null, generation = 0;
+  var state = 'loading', reason = '', waiting = false;
+  var text = {
+    loading: ['正在加载订购界面…', 'Loading the order configuration…'],
+    slow: ['订购界面加载较慢，可继续等待或重新加载页面。', 'The order page is loading slowly. You can keep waiting or reload.'],
+    scripts: ['订购脚本未能完整加载，请重新加载页面。', 'Order scripts could not load. Please reload the page.'],
+    language: ['页面语言资源未能加载，请重新加载页面。', 'Page language files could not load. Please reload the page.'],
+    storage: ['浏览器暂时无法保存订购配置。请允许本站使用站点数据后重新加载，或在其他正常浏览窗口打开。', 'The browser cannot save order settings. Allow site data for this site, then reload or use another normal browser window.'],
+    network: ['商品配置加载超时，请检查网络后重试。', 'Product configuration timed out. Check the connection and try again.']
+  };
+  // Foreground-only scheduler. Network request deadlines do not use this clock.
+  function foregroundClock() {
+    var read = w.performance && typeof w.performance.now === 'function'
+      ? function () { return w.performance.now(); } : function () { return Date.now(); };
+    var last = read(), elapsed = 0, frozen = false, away = false;
+    var active = d.visibilityState !== 'hidden', tasks = [], listeners = [];
+    function now() {
+      var stamp = read();
+      if (active) elapsed += Math.max(0, stamp - last);
+      // Rebase on a backwards wall-clock jump rather than freezing until it catches up.
+      last = stamp;
+      return elapsed;
+    }
+    function remove(task) {
+      var at = tasks.indexOf(task);
+      if (at !== -1) tasks.splice(at, 1);
+      if (task.handle !== null) clearTimeout(task.handle);
+      task.handle = null;
+    }
+    function arm(task) {
+      if (task.handle !== null) clearTimeout(task.handle);
+      task.handle = null;
+      if (task.cancelled || !active) return;
+      task.handle = setTimeout(function () {
+        task.handle = null;
+        if (task.cancelled || !active) return;
+        if (task.due > now()) { arm(task); return; }
+        remove(task); task.cancelled = true; task.callback();
+      }, Math.max(0, task.due - now()));
+    }
+    function sync() {
+      now();
+      var next = !frozen && !away && d.visibilityState !== 'hidden';
+      if (next === active) return;
+      active = next;
+      tasks.slice().forEach(arm);
+      listeners.slice().forEach(function (fn) { fn(active); });
+    }
+    d.addEventListener('visibilitychange', sync);
+    d.addEventListener('freeze', function () { now(); frozen = true; sync(); });
+    d.addEventListener('resume', function () { now(); frozen = false; sync(); });
+    w.addEventListener('pagehide', function () { now(); away = true; sync(); });
+    w.addEventListener('pageshow', function () { now(); away = false; sync(); });
+    return {
+      now: now,
+      onChange: function (fn) { listeners.push(fn); },
+      delay: function (callback, milliseconds) {
+        var task = {due:now() + milliseconds, callback:callback, handle:null, cancelled:false};
+        tasks.push(task); arm(task);
+        return {cancel:function () { task.cancelled = true; remove(task); }};
+      }
+    };
+  }
+  var foreground = foregroundClock();
+  function activeNow() { return foreground.now(); }
+  function activeDelay(callback, milliseconds) { return foreground.delay(callback, milliseconds); }
+  function english() {
+    try { return /^(en|en-us)$/i.test(localStorage.getItem('lang') || localStorage.getItem('qqg-language') || ''); }
+    catch (_) { return /^en/i.test(navigator.language || ''); }
+  }
+  function paint() {
+    var box = d.getElementById('qqg-order-recovery');
+    if (!box) return;
+    var show = state !== 'ready' && state !== 'handled';
+    box.hidden = !show;
+    box.style.display = show ? 'block' : 'none';
+    box.setAttribute('data-state', state);
+    var label = box.querySelector('[data-qqg-order-message]');
+    if (label) label.textContent = (text[reason] || text.loading)[english() ? 1 : 0];
+    var retry = box.querySelector('[data-qqg-order-reload]');
+    if (retry) { retry.hidden = state !== 'error' && state !== 'slow'; retry.style.display = retry.hidden ? 'none' : 'inline-block'; retry.textContent = english() ? 'Reload page' : '重新加载页面'; }
+    if (state === 'error' || state === 'slow') {
+      var spinner = d.getElementById('mainLoading');
+      if (spinner) spinner.style.display = 'none';
+    }
+  }
+  function stopTimer() { if (timer !== null) timer.cancel(); if (slowTimer !== null) slowTimer.cancel(); timer = slowTimer = null; }
+  function fail(kind) { stopTimer(); state = 'error'; reason = kind || 'scripts'; paint(); if (readyAbort) readyAbort(); }
+  function stage() {
+    stopTimer(); state = 'loading'; reason = '';
+    var currentGeneration = ++generation;
+    slowTimer = activeDelay(function () { if (state === 'loading') { state = 'slow'; reason = 'slow'; paint(); } }, 6000);
+    timer = activeDelay(function () {
+      if (readyPoll) readyPoll();
+      Promise.resolve().then(function () {
+        if (currentGeneration === generation && state !== 'ready' && state !== 'handled' && state !== 'error') fail('scripts');
+      });
+    }, 35000);
+    paint();
+  }
+  // r26: block only when the browser denies storage access itself (the case in which the
+  // original page could not start either). A full quota or a failed test write is not a
+  // reason to stop a customer from ordering.
+  function storageAvailable() {
+    try {
+      ['localStorage', 'sessionStorage'].forEach(function (name) {
+        var storage = w[name];
+        if (!storage || typeof storage.getItem !== 'function') throw Error('storage');
+        storage.getItem('__qqg_order_probe_r26');
+      });
+      return true;
+    } catch (_) { return false; }
+  }
+  function timeout(promise, milliseconds) {
+    return new Promise(function (resolve, reject) {
+      var finished = false;
+      var deadline = setTimeout(function () { done({qqgOrderTimeout: true}); }, milliseconds);
+      function done(error, value) {
+        if (finished) return;
+        finished = true; clearTimeout(deadline);
+        if (error) reject(error); else resolve(value);
+      }
+      Promise.resolve(promise).then(function (value) { done(null, value); }, function (error) { done(error || Error('request')); });
+    });
+  }
+  function ready(check) {
+    if (waiting) return Promise.reject(Error('Already waiting'));
+    waiting = true;
+    return new Promise(function (resolve, reject) {
+      var started = activeNow(), languageReady = false, languageFailed = false, observedLanguage = null, settled = false;
+      function finish(error) {
+        if (settled) return;
+        settled = true;
+        if (waitTimer) waitTimer.cancel();
+        waitTimer = readyPoll = readyAbort = null;
+        if (error) reject(error); else resolve();
+      }
+      readyAbort = function () {
+        var message = reason === 'language' ? 'Language unavailable' : reason === 'storage' ? 'Storage unavailable'
+          : reason === 'scripts' ? 'Dependencies unavailable' : (reason || 'Startup failed');
+        finish(Error(message));
+      };
+      function observeLanguage(promise) {
+        observedLanguage = promise; languageReady = false; languageFailed = false;
+        Promise.resolve(promise).then(function () {
+          if (promise === observedLanguage && promise === w.qqgLanguageReady) { languageReady = true; poll(); }
+        }, function () {
+          if (promise === observedLanguage && promise === w.qqgLanguageReady) { languageFailed = true; poll(); }
+        });
+      }
+      function poll() {
+        if (settled) return;
+        if (waitTimer) waitTimer.cancel();
+        waitTimer = null;
+        if (state === 'error') { readyAbort(); return; }
+        if (w.qqgLanguageReady && w.qqgLanguageReady !== observedLanguage) {
+          observeLanguage(w.qqgLanguageReady);
+          Promise.resolve().then(poll);
+          return;
+        }
+        if (languageFailed) { fail('language'); return; }
+        var complete = false;
+        try { complete = d.readyState !== 'loading' && languageReady && check(); } catch (_) {}
+        if (complete) {
+          if (!storageAvailable()) { fail('storage'); return; }
+          finish(); return;
+        }
+        if (activeNow() - started >= 22000) { fail('scripts'); return; }
+        waitTimer = activeDelay(poll, 50);
+      }
+      readyPoll = poll;
+      poll();
+    });
+  }
+  foreground.onChange(function (active) { if (active && readyPoll) readyPoll(); });
+  w.QQGOrderRuntime = {
+    ready: ready, timeout: timeout, fail: fail, stage: stage,
+    rendered: function () { stopTimer(); state = 'ready'; paint(); },
+    handled: function () { stopTimer(); state = 'handled'; paint(); }
+  };
+  d.addEventListener('click', function (event) {
+    var target = event.target;
+    if (target && target.closest && target.closest('[data-qqg-order-reload]')) { event.preventDefault(); location.reload(); }
+  });
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', paint); else paint();
+  stage();
+}(window, document));
+
+/* Invoked only by the goods-page branch of the existing language loaders. */
+window.qqgLoadOrderLanguageR24 = function (base, version) {
+  'use strict';
+  if (window.qqgLanguageReady) return window.qqgLanguageReady;
+  var locales = {'en-us': 'en', 'zh-cn': 'zhCN', 'zh-hk': 'zhTW'};
+  var selected;
+  try {
+    if (localStorage.getItem('jwt')) selected = localStorage.getItem('lang');
+  } catch (_) {}
+  if (!Object.prototype.hasOwnProperty.call(locales, selected) && typeof getBrowserLanguage === 'function') {
+    try { selected = getBrowserLanguage(); } catch (_) {}
+  }
+  if (!Object.prototype.hasOwnProperty.call(locales, selected)) selected = /^zh/i.test(navigator.language || '') ? 'zh-cn' : 'en-us';
+  window.qqgOrderLanguage = selected;
+  try { localStorage.setItem('lang', selected); } catch (_) {}
+  function load(path) {
+    return new Promise(function (resolve, reject) {
+      var script = document.createElement('script'), finished = false;
+      var timer = setTimeout(function () { done(Error('Language resource timeout')); }, 10000);
+      function done(error) {
+        if (finished) return;
+        finished = true; clearTimeout(timer);
+        script.onload = script.onerror = null;
+        if (error) { script.remove(); reject(error); } else resolve();
+      }
+      script.setAttribute('data-cfasync', 'false');
+      script.async = false;
+      script.src = path;
+      script.onload = function () { done(); };
+      script.onerror = function () { done(Error('Language resource unavailable')); };
+      document.head.appendChild(script);
+    });
+  }
+  window.qqgLanguageReady = load(base + 'lang/' + selected + '/element-lang.js?v=20261110r24')
+    .then(function () { return load(base + 'lang/' + selected + '/index.js?v=' + encodeURIComponent(version || '20261110r24') + '&qqg_coupon=20261027-coupon-r3-cn2-650&qqg_order=20261110r24'); })
+    .then(function () {
+      if (!window.lang || typeof window.lang !== 'object' || !window.ELEMENT || !ELEMENT.lang || !ELEMENT.lang[locales[selected]]) throw Error('Incomplete language resource');
+      ELEMENT.locale(ELEMENT.lang[locales[selected]]);
+    });
+  // Observe early rejections; goods startup still receives the original rejection.
+  window.qqgLanguageReady.catch(function () {});
+  return window.qqgLanguageReady;
+};
+
+/* QQG member/catalog fixes v5. Read-only requests retain the site's Axios auth policy. */
+(function (window) {
+  'use strict';
+  function list(value) {
+    if (value == null) return [];
+    if (!Array.isArray(value)) throw new Error('Invalid list response');
+    return value;
+  }
+  function read(factory) {
+    return new Promise(function (resolve, reject) {
+      var done = false;
+      var timer = setTimeout(function () {
+        done = true;
+        reject(new Error('Request timeout'));
+      }, 20000);
+      Promise.resolve().then(factory).then(function (res) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        if (!res || !res.data || Number(res.data.status) !== 200) {
+          reject(new Error('Request failed'));
+          return;
+        }
+        resolve(res.data.data == null ? {} : res.data.data);
+      }, function (error) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        reject(error);
+      });
+    });
+  }
+  function reveal(root) {
+    var mask = document.getElementById('mainLoading');
+    if (mask) mask.style.display = 'none';
+    if (root && root.style) root.style.display = 'block';
+  }
+  function plugins() {
+    try {
+      var el = document.getElementById('addons_js');
+      return list(el ? JSON.parse(el.getAttribute('addons_js')) : []);
+    } catch (e) { return []; }
+  }
+  function cachedObject(key) {
+    try { return JSON.parse(localStorage.getItem(key)) || {}; }
+    catch (e) { return {}; }
+  }
+  window.QQGMemberV5 = { read: read, list: list, reveal: reveal,
+    plugins: plugins, cachedObject: cachedObject };
+})(window);
+
+</script>
+
+
+<script data-cfasync="false" async src="/plugins/addon/qqg_ad_manager/attribution.js?v=20261115r18"></script>
+<!-- QQG_X_PIXEL_20261104_R15 -->
+<script data-cfasync="false" async src="/plugins/addon/qqg_ad_manager/x-pixel.js?v=20261115r22" data-x-mode="notice"></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+    <title>商品配置与订购｜QQG.NET</title>
+    <link rel="icon" href="/favicon.ico">
+    <script defer data-cfasync="false" src="/static/qqg/browser-compat-r34.js?v=20261114r34"></script>
+    <!-- 公共 -->
+    <script data-cfasync="false">
+        var url = "/clientarea/template/pc/qqg_net_v13/"
+        var system_version = "10.7.2"
+    </script>
+
+    <!-- 模板样式 -->
+    <link rel="stylesheet" href="/clientarea/template/pc/qqg_net_v13/css/common/reset.css?v=10.7.2">
+
+    <script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/theme/index.js?v=20260728-20"></script>
+
+    <link rel="stylesheet" href="/clientarea/template/pc/qqg_net_v13/css/common/common.css?v=10.7.2">
+    <link rel="stylesheet" href="/upload/common/iconfont/iconfont.css?v=10.7.2">
+
+
+    <script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/js/common/vue.js?v=20260728-20"></script>
+    <script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/js/common/element.js?v=20260728-20"></script>
+
+
+    <script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/utils/util.js?v=qqg-availability-20261030-r5&qqg_compat=20261114r34"></script>
+    <script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/lang/index.js?v=20260728-20&qqg_compat=20261114r34&qqg_coupon=20261027-coupon-r3-cn2-650&qqg_order=20261110r30"></script>
+    <script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/js/common/common.js?v=qqg-availability-20261030-r5"></script>
+<!-- QQG perf r3: early order reads -->
+<script data-cfasync="false">
+(function () {
+  try {
+    if (window.__qqgEarlyR2 || !window.fetch || !window.Promise || !window.URLSearchParams) return;
+    if (window.self !== window.top || !/^\/cart\/+goods\.htm$/i.test(location.pathname)) return;
+    var query = new URLSearchParams(location.search);
+    var id = query.get("id");
+    if (!id || !/^[0-9]{1,9}$/.test(id) || query.getAll("id").length !== 1 ||
+        query.has("token") || query.has("queryParam")) return;
+    var BASE = "/console/v1";
+    var MAX_AGE = 30000;
+    var store = Object.create(null);
+    var claimed = Object.create(null);
+    function read(area, key) {
+      try { return window[area].getItem(key); } catch (_) { return null; }
+    }
+    function token() { return read("localStorage", "jwt") || ""; }
+    function browserLanguage() {
+      function normalize(value) {
+        var code = typeof value === "string" ? value.toLowerCase().replace(/_/g, "-") : "";
+        if (code === "en-us" || code === "zh-cn" || code === "zh-hk") return code;
+        if (/^zh-(?:tw|hk|mo|hant)(?:-|$)/.test(code)) return "zh-hk";
+        if (/^zh(?:-|$)/.test(code)) return "zh-cn";
+        if (/^en(?:-|$)/.test(code)) return "en-us";
+        return "";
+      }
+      var saved = normalize(read("sessionStorage", "brow_lang"));
+      if (saved) return saved;
+      var nav = navigator.language || (navigator.languages && navigator.languages[0]) ||
+        navigator.browserLanguage || navigator.systemLanguage || navigator.userLanguage || "";
+      return normalize(nav) || (nav ? "en-us" : "zh-cn");
+    }
+    // Same headers as utils/request.js adds to every Axios request.
+    function headers(json) {
+      var result = { "Accept": "application/json, text/plain, */*" };
+      var current = token();
+      if (current) result.Authorization = "Bearer " + current;
+      else result.language = read("localStorage", "lang") || browserLanguage();
+      if (json) result["Content-Type"] = "application/json";
+      return result;
+    }
+    function identity(sentHeaders) {
+      var h = sentHeaders || headers(false);
+      return h.Authorization ? "auth:" + h.Authorization : "lang:" + h.language;
+    }
+    function keyOf(kind, params) {
+      // Match scalar GET wire values. Axios omits null/undefined, but transmits "".
+      var values = Object.keys(params || {}).sort().filter(function (name) {
+        return params[name] !== null && params[name] !== undefined;
+      }).map(function (name) {
+        var value = params[name];
+        return [name, typeof value === "object" ? ["object", value] : String(value)];
+      });
+      return kind + "|" + JSON.stringify(values);
+    }
+    function raw(method, path, params) {
+      var url = BASE + path;
+      var init = { method: method, credentials: "same-origin", headers: headers(method === "POST") };
+      var sentAs = identity(init.headers);
+      if (method === "GET") {
+        var qs = new URLSearchParams();
+        Object.keys(params || {}).forEach(function (name) {
+          if (params[name] !== undefined && params[name] !== null) qs.append(name, String(params[name]));
+        });
+        if (String(qs)) url += "?" + qs;
+      } else {
+        init.body = JSON.stringify(params || {});
+      }
+      return new Promise(function (resolve) {
+        var controller = window.AbortController ? new AbortController() : null;
+        if (controller) init.signal = controller.signal;
+        var done = false;
+        function finish(value) {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(value);
+        }
+        // Leave time for the normal client inside the page's 20s configuration deadline.
+        // QQG r2: don't restart a GET whose body is already arriving.
+        // Bound time before headers separately from total elapsed time.
+        var startedAt = Date.now();
+        var isRead = method === "GET";
+        function expireRead() {
+          if (done) return;
+          finish({ ok: false });
+          if (controller) controller.abort();
+        }
+        var timer = setTimeout(expireRead, isRead && controller ? 6200 : 5000);
+        Promise.resolve().then(function () {
+          return fetch(url, init);
+        }).then(function (response) {
+          if (done) return null;
+          if (isRead && response.status === 200) {
+            clearTimeout(timer);
+            timer = setTimeout(expireRead, Math.max(1, 8000 - (Date.now() - startedAt)));
+          }
+          return response.status === 200 ? response.json() : null;
+        }).then(function (body) {
+          if (!body || Number(body.status) !== 200 || sentAs !== identity()) {
+            finish({ ok: false });
+            return;
+          }
+          finish({ ok: true, res: { data: body, status: 200, statusText: "OK", headers: {}, config: {} } });
+        }).catch(function () { finish({ ok: false }); });
+      });
+    }
+    function record(value) {
+      return !!value && typeof value === "object" && !Array.isArray(value);
+    }
+    function usable(kind, body) {
+      var data = body && body.data;
+      if (!record(data)) return false;
+      if (kind === "product") return record(data.product) &&
+        (data.product.id == null || String(data.product.id) === id);
+      if (kind === "config") return typeof data.content === "string" && !!data.content.trim();
+      if (kind === "image") return Array.isArray(data.list);
+      if (kind === "order") return record(data.config) &&
+        ["data_center", "cpu", "memory", "system_disk", "data_disk", "limit_rule"].every(function (k) { return Array.isArray(data[k]); });
+      return kind === "line";
+    }
+    function start(kind, method, path, params, keyParams) {
+      var key = keyOf(kind, keyParams || params);
+      if (claimed[key]) return Promise.resolve({ ok: false });
+      if (store[key]) return store[key].pending;
+      var entry = { at: Date.now(), identity: identity() };
+      entry.pending = raw(method, path, params).then(function (value) {
+        return value.ok && usable(kind, value.res.data) ? value : { ok: false };
+      });
+      store[key] = entry;
+      return entry.pending;
+    }
+    function take(kind, params) {
+      var key = keyOf(kind, params);
+      var entry = store[key];
+      claimed[key] = true;
+      if (!entry) return null;
+      delete store[key];
+      function current() {
+        return Date.now() - entry.at <= MAX_AGE && entry.identity === identity();
+      }
+      if (!current()) return null;
+      return entry.pending.then(function (value) {
+        if (!value.ok || !current()) throw new Error("Early read unavailable");
+        return value.res;
+      });
+    }
+    var moduleRoot = "/plugins/server/mf_cloud/template/clientarea/pc/qqg_net_v13/";
+    var bundleUrl = moduleRoot + "js/qqg-mf-cloud-bundle-20260911-v3.js?v=qqg-r23-4-20261116-perf-r4-861";
+    window.__qqgEarlyR2 = { start: start, take: take, raw: raw, keyOf: keyOf, token: token, identity: identity, bundleUrl: bundleUrl };
+    function preloadBundle(content) {
+      // Only the standard template is upgraded to the bundle by goods.js. A preload
+      // downloads without execution; activation still runs all original template checks.
+      if (window.qqgMfCloudBundleV3Pending || typeof window.qqgMfCloudStartV3 === "function") return;
+      var expected = ["api/mf_cloud.js", "lang/index.js", "js/mf_cloud.js"];
+      var tags = content.match(/<script\b[^>]*>/gi) || [];
+      if (tags.length !== expected.length) return;
+      for (var i = 0; i < tags.length; i++) {
+        var src = /\ssrc\s*=\s*["']([^"']+)["']/i.exec(tags[i]);
+        if (!src || /\s(?:integrity|nomodule)(?:\s|=|>)/i.test(tags[i])) return;
+        var type = /\stype\s*=\s*["']([^"']*)["']/i.exec(tags[i]);
+        if (type && type[1] && !/^(?:application|text)\/javascript$/i.test(type[1])) return;
+        var url = new URL(src[1], location.href);
+        if (url.origin !== location.origin || url.pathname !== moduleRoot + expected[i]) return;
+      }
+      var link = document.createElement("link");
+      if (!link.relList || !link.relList.supports || !link.relList.supports("preload")) return;
+      link.rel = "preload";
+      link.as = "script";
+      link.href = bundleUrl;
+      document.head.appendChild(link);
+    }
+    function startOrder(cycle) {
+      return start("order", "GET", "/product/" + id + "/mf_cloud/order_page", { id: id, billing_cycle: cycle, scene: "recommend" });
+    }
+    function startLine(line) {
+      return start("line", "GET", "/product/" + id + "/mf_cloud/line/" + line, {}, { id: id, line_id: line });
+    }
+
+    function firstLine(order) {
+      var data = order.ok && order.res.data.data;
+      var center = data && Array.isArray(data.data_center) && data.data_center[0];
+      var city = center && Array.isArray(center.city) && center.city[0];
+      var areas = city && Array.isArray(city.area) ? city.area : [];
+      for (var i = 0; i < areas.length; i++) {
+        var plans = areas[i] && areas[i].recommend_config;
+        if (!Array.isArray(plans) || !plans.length) continue;
+        var line = plans[0] && plans[0].line_id;
+        return /^[0-9]{1,9}$/.test(String(line)) ? String(line) : "";
+      }
+      return "";
+    }
+    // Use only a recent guest-tab line hint, and only after current metadata
+    // confirms this product still uses the cloud module and this billing cycle.
+    var hintKey = "qqg_line_r3";
+    function hintedLine(cycle) {
+      try {
+        var hint = JSON.parse(read("sessionStorage", hintKey));
+        if (!hint) return "";
+        var age = Date.now() - hint.at;
+        return !token() && age >= 0 && age <= 900000 && hint.id === id && hint.cycle === cycle &&
+          /^[0-9]{1,9}$/.test(hint.line) ? hint.line : "";
+      } catch (_) { return ""; }
+    }
+    function rememberLine(cycle, line) {
+      try {
+        if (!token()) window.sessionStorage.setItem(hintKey, JSON.stringify({ id: id, cycle: cycle, line: line, at: Date.now() }));
+      } catch (_) {}
+    }
+    var initialIdentity = identity();
+    var product = start("product", "GET", "/product/" + id, { id: id });
+    var config = start("config", "GET", "/product/" + id + "/config_option", { id: id, flag: false });
+
+    // QQG parallel reads r1. Hints only select GETs. Live metadata
+    // still selects the actual cycle, line and all billing parameters.
+    var knownLines = {"104":"305","109":"320","14":"26","180":"349","181":"352","19":"38","33":"80","45":"119","46":"122","47":"125","48":"128","53":"147","58":"165","59":"170","60":"173","61":"176","63":"182"};
+    if (Object.prototype.hasOwnProperty.call(knownLines,id) &&
+        !(navigator.connection && navigator.connection.saveData) &&
+        !query.has("cart_id") && !query.has("cartId") && !query.has("host_id")) {
+      startOrder("recurring_prepayment");
+      startLine(knownLines[id]);
+      start("image", "GET", "/product/" + id + "/mf_cloud/image", { id:id, is_market:0 });
+    }
+    config.then(function (value) {
+      if (value.ok && initialIdentity === identity()) preloadBundle(value.res.data.data.content);
+    }).catch(function () {});
+    product.then(function (value) {
+      if (!value.ok || initialIdentity !== identity()) return;
+      var info = value.res.data.data.product;
+      if (info.module !== "mf_cloud") return;
+      var cycle = info.pay_type === "on_demand" ? "on_demand" : "recurring_prepayment";
+      start("image", "GET", "/product/" + id + "/mf_cloud/image", { id: id, is_market: 0 });
+      var order = startOrder(cycle);
+      var hint = hintedLine(cycle);
+      if (hint) startLine(hint);
+      order.then(function (value) {
+        if (!value.ok || initialIdentity !== identity()) return;
+        var line = firstLine(value);
+        if (!line) return;
+        rememberLine(cycle, line);
+        startLine(line);
+      });
+    });
+
+  } catch (_) {}
+})();
+</script>
+<!-- QQG mobile edge r27 -->
+<script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/js/common/jquery.mini.js"></script>
+<link rel="stylesheet" href="/cart/template/pc/qqg_net_v13/css/goods.css?v=10.7.2">
+<link rel="stylesheet" href="/static/qqg/store-v12.css?v=20260726-12">
+<link rel="stylesheet" href="/static/qqg/qqg-goods-base-143e789f5405924b.css?v=143e789f5405924b">
+<link rel="stylesheet" href="/static/qqg/qqg-goods-layout-6633c9fad0318c7a.css?v=6633c9fad0318c7a">
+<link rel="canonical" href="https://www.qqg.net/cart/goods.htm?id=19"><meta name="description" content="QQG.NET 商品订购页面，查看套餐、线路、镜像、配置选项和实时报价。">
+<style>
+.goods[v-cloak]{visibility:hidden!important}
+.qqg-config-loading{padding:28px 20px;background:#f5f8ff;border:1px solid #e1e9f5;border-radius:14px;color:#526580;line-height:1.7}
+.content[aria-busy="true"]{visibility:hidden!important;pointer-events:none}
+/* QQG: server-rendered plan reference; every visitor can expand it, with or without JavaScript. */
+.qqg-goods-ssr{box-sizing:border-box;max-width:960px;margin:24px auto;padding:20px 22px;border:1px solid #e1e9f5;border-radius:14px;background:#fff;color:#26364d;line-height:1.7;font-size:14px}.qqg-goods-ssr h2{margin:4px 0 6px;font-size:20px;color:#13213a}.qqg-goods-ssr-kicker{margin:0;color:#2468e8;font-size:12px;letter-spacing:.04em}.qqg-goods-ssr dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px 16px;margin:12px 0}.qqg-goods-ssr dt{color:#708198;font-size:12px}.qqg-goods-ssr dd{margin:0;font-weight:600}.qqg-goods-ssr-price{font-size:20px;font-weight:700;color:#e4572e;margin:8px 0}.qqg-goods-ssr a{color:#2468e8}.qqg-goods-ssr{width:calc(100% - 32px)}.qqg-goods-ssr summary{cursor:pointer;font-weight:600;overflow-wrap:anywhere}.qqg-goods-ssr details[open]>summary{margin-bottom:12px}
+/* The item list may shrink on desktop. Billing and action rows keep their natural height. */
+@media (min-width: 821px) {
+  .dy8-config-page .config-box > .content > .template:not(.common-config) > .f-order .main-card {
+    overscroll-behavior-y: auto !important;
+  }
+  .dy8-config-page .config-box > .content > .template:not(.common-config) > .f-order .main-card > * {
+    flex-shrink: 0 !important;
+  }
+  .dy8-config-page .config-box > .content > .template:not(.common-config) > .f-order .main-card > .qqg-summary-config {
+    flex: 1 1 auto !important;
+    min-height: 96px !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: auto;
+  }
+  .dy8-config-page .config-box > .content > .template:not(.common-config) > .f-order .main-card .qqg-fee-list,
+  .dy8-config-page .config-box > .content > .template:not(.common-config) > .f-order .main-card .qqg-v16-summary-list {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+}
+@media (min-width: 821px) and (max-height: 860px) {
+  .dy8-config-page .config-box > .content > .template:not(.common-config) > .f-order .main-card > .qqg-summary-trust {
+    display: none !important;
+  }
+}
+/* On short windows one scroll area gives access to every row and both buttons. */
+@media (min-width: 821px) and (max-height: 600px) {
+  .dy8-config-page .config-box > .content > .template:not(.common-config) > .f-order .main-card > .qqg-summary-config {
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* Visible keyboard focus inside the independently scrolling summary. */
+.dy8-config-page .config-box .f-order .main-card button.add-cart,
+.dy8-config-page .config-box .f-order .main-card button.buy {
+  font-family: inherit;
+}
+.dy8-config-page .config-box .f-order .main-card .qqg-summary-config:focus-visible,
+.dy8-config-page .config-box .f-order .main-card .right button:focus-visible {
+  outline: 2px solid #174a95 !important;
+  outline-offset: -3px;
+}
+
+</style>
+<!-- QQG mobile coupon r23 -->
+<link rel="stylesheet" href="/static/qqg/qqg-mobile-coupon-r23.css?v=20261110r23">
+<!-- QQG perf r1 -->
+<script data-cfasync="false" defer src="/static/qqg/qqg-mobile-coupon-r27.js?v=20261110r27"></script>
+<style data-qqg-storefront-style="20261126-r8">/* Keep coupon entry above Chatwoot (2147483000), within the viewport. */
+.el-popover.qqg-coupon-layer-r7 {
+  z-index:2147483100!important;
+  position:fixed!important;
+  top:50%!important;
+  left:50%!important;
+  right:auto!important;
+  bottom:auto!important;
+  transform:translate(-50%,-50%)!important;
+  margin:0!important;
+  box-sizing:border-box!important;
+  width:360px!important;
+  min-width:0!important;
+  max-width:calc(100vw - 24px)!important;
+  max-height:calc(100vh - 24px)!important;
+  overflow:auto!important;
+  overflow-wrap:anywhere;
+  background:#fff;
+}
+.qqg-coupon-layer-r7 .popper__arrow {display:none!important}
+.qqg-coupon-layer-r7 .discount-content {width:auto!important;max-width:100%;box-sizing:border-box}
+.qqg-coupon-layer-r7 .discount-content>div:not(.close-btn-img) {display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px}
+.qqg-coupon-layer-r7 .discount-input {flex:1 1 160px;min-width:0!important;width:auto!important;max-width:100%}
+.qqg-coupon-layer-r7 .discount-btn {flex:0 0 auto;margin:0!important}
+.qqg-coupon-layer-r7 .discount-content p {flex-basis:100%;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.qqg-coupon-layer-r7 [data-qqg-close-r7] {cursor:pointer}
+.qqg-coupon-layer-r7 [data-qqg-close-r7]:focus-visible {outline:2px solid #2563eb;outline-offset:3px}</style><script data-qqg-storefront-ui="20261126-r8" data-cfasync="false">/* QQG R7: only mark coupon popovers; no requests, prices, storage or cart mutations. */
+(function (w, d) {
+  'use strict';
+  if (w.__qqgCouponLayerR7) return;
+  w.__qqgCouponLayerR7 = true;
+  function mark(popover) {
+    if (!popover || !popover.querySelector('.discount-content')) return;
+    if (!popover.classList.contains('qqg-coupon-layer-r7')) popover.classList.add('qqg-coupon-layer-r7');
+    var close = popover.querySelector('.discount-content .close-btn-img');
+    if (close && !close.hasAttribute('data-qqg-close-r7')) {
+      close.setAttribute('data-qqg-close-r7', '1');
+      close.setAttribute('role', 'button');
+      close.setAttribute('tabindex', '0');
+      close.setAttribute('aria-label', '关闭优惠码 / Close coupon');
+      close.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); close.click(); }
+      });
+    }
+  }
+  function scan(root) {
+    if (!root || root.nodeType !== 1) return;
+    mark(root.closest('.el-popover'));
+    var popovers = root.querySelectorAll('.el-popover');
+    for (var i = 0; i < popovers.length; i++) mark(popovers[i]);
+  }
+  function start() {
+    if (!d.body) return;
+    scan(d.body);
+    if (typeof w.MutationObserver === 'function') {
+      var observer = new w.MutationObserver(function (records) {
+        // Observe child insertion only. Our own class/ARIA changes cannot trigger a loop.
+        for (var i = 0; i < records.length; i++) {
+          var target = records[i].target;
+          if (target && target.nodeType === 1) mark(target.closest('.el-popover'));
+          for (var j = 0; j < records[i].addedNodes.length; j++) scan(records[i].addedNodes[j]);
+        }
+      });
+      observer.observe(d.body, {childList:true, subtree:true});
+    } else {
+      // Legacy fallback only on interaction; no recurring timer or global API replacement.
+      d.addEventListener('click', function () { setTimeout(function () { scan(d.body); }, 0); });
+    }
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', start, {once:true}); else start();
+}(window, document));</script><script data-qqg-upload-off="20261125-r1a" data-cfasync="false" src="/qqg-form-policy-20261125-r1a.js" defer></script></head>
+
+<body class="dy8-store-page dy8-config-page qqg-mobile-order-v4 qqg-coupon-r23">
+  <section id="qqg-order-recovery" role="status" aria-live="polite" data-state="loading"
+    style="position:relative;z-index:10001;box-sizing:border-box;margin:76px auto 16px;padding:16px;max-width:720px;width:calc(100% - 24px);border:1px solid #cbdcf4;border-radius:12px;background:#f6f9ff;color:#173b71;font:14px/1.7 Arial,sans-serif">
+    <strong>QQG.NET</strong>
+    <p data-qqg-order-message style="margin:6px 0">正在加载订购界面… / Loading order configuration…</p>
+    <a href="" data-qqg-order-reload style="display:inline-block;padding:9px 14px;border:0;border-radius:7px;background:#2468df;color:#fff;text-decoration:none;font-size:14px">重新加载页面 / Reload page</a>
+    <noscript><p>订购界面需要 JavaScript。请允许本站运行脚本后重新打开。</p></noscript>
+  </section>
+
+  <!-- mounted之前显示 -->
+  <div id="mainLoading">
+    <div class="ddr ddr1"></div>
+    <div class="ddr ddr2"></div>
+    <div class="ddr ddr3"></div>
+    <div class="ddr ddr4"></div>
+    <div class="ddr ddr5"></div>
+  </div>
+  <div class="goods" v-cloak>
+
+    <el-container>
+      <aside-menu></aside-menu>
+      <el-container>
+        <top-menu :num="shoppingCarNum"></top-menu>
+        <el-main>
+          <header class="qqg-page-intro">
+            <div>
+              <span class="qqg-kicker">Build your server</span>
+              <h1 v-text="lang.qqg_goods_title">商品配置与订购</h1>
+              <p>{{lang.qqg_goods_desc}}</p>
+            </div>
+            <div class="qqg-steps" :aria-label="lang.qqg_order_steps">
+              <span class="active" data-step="1">{{lang.qqg_step_config}}</span>
+              <span data-step="2">{{lang.qqg_step_confirm}}</span>
+              <span data-step="3">{{lang.qqg_step_pay}}</span>
+            </div>
+          </header>
+          <section class="qqg-coupon-banner" aria-label="QQG.NET 五折优惠">
+            <div class="qqg-coupon-copy">
+              <span class="qqg-coupon-kicker">LIMITED OFFER</span>
+              <strong>{{lang.qqg_offer_title}}</strong>
+              <small>{{lang.qqg_offer_desc}}</small>
+            </div>
+            <code>QQGNET5zc</code>
+            <button type="button" data-qqg-copy-coupon="true">{{lang.qqg_copy_code}}</button>
+          <span class="qqg-coupon-copy-status" role="status" aria-live="polite"></span>
+          </section>
+
+          <!-- 自己的东西 -->
+          <!-- 后端渲染出来的配置页面 -->
+          <div class="config-box">
+            <el-popover placement="bottom-start" trigger="click" popper-class="goods-change-box" @show="ensureProductSwitch"
+              v-if="commonData.cart_change_product == 1">
+              <div class="goods-item-name" slot="reference">
+                <span class="goods-switch-label">{{lang.qqg_product_category}}</span>
+                <strong>{{(secProductGroupList && secProductGroupList.length && secProductGroupList[0] && secProductGroupList[0].goodsList && secProductGroupList[0].goodsList.length && secProductGroupList[0].goodsList[0] && secProductGroupList[0].goodsList[0].product_group_name_first) || lang.qqg_select_product}}</strong>
+                <span class="goods-switch-hint">{{lang.qqg_click_switch}}</span>
+                <i class="el-icon-arrow-down el-icon--right"></i>
+              </div>
+              <div class="goods-item-box" v-loading="switchLoading">
+                <div v-if="switchError" role="alert">
+                  {{loadErrorTitle}}
+                  <button type="button" @click="ensureProductSwitch">{{loadErrorRetry}}</button>
+                </div>
+                <el-input style="width:2rem; margin-bottom: .2rem;" v-model="fillterKey" suffix-icon="el-icon-search"
+                  clearable :placeholder="lang.search_placeholder">
+                </el-input>
+                <div class="goods-group-item" v-for="item in calcProductGroup" :key="item.id">
+                  <div class="goods-group-name">{{item.name}}</div>
+                  <div class="goods-group-info">
+                    <div class="option-name" v-for="option in item.goodsList" @click="handleCommand(option.id)">
+                      {{option.name}}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </el-popover>
+            <div v-if="configLoading && !loadError" class="qqg-config-loading" role="status">
+              <span lang="zh-CN">正在加载商品配置…</span> / <span lang="en">Loading configuration…</span>
+            </div>
+            <div class="content" v-show="!loadError" :aria-busy="configLoading ? 'true' : 'false'" :style="{visibility: configLoading ? 'hidden' : 'visible'}"></div>
+            <section v-if="loadError" class="qqg-config-error" role="alert">
+              <strong>{{loadErrorTitle}}</strong>
+              <p>{{loadErrorMessage}}</p>
+              <button type="button" @click="retryConfig">{{loadErrorRetry}}</button>
+            </section>
+          </div>
+        </el-main>
+      </el-container>
+    </el-container>
+  </div>
+  <!-- QQG r10: plan facts rendered on the server -->
+    <!-- =======页面独有======= -->
+  <script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/components/payDialog/payDialog.js?v=qqg-payment-r18-20261115"></script>
+  <script defer data-cfasync="false" src="/cart/template/pc/qqg_net_v13/api/product.js?v=20260728-21&qqg_order=20261110r27"></script>
+  <script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/components/pagination/pagination.js?v=20260728-21"></script>
+  <script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/components/discountCode/discountCode.js?v=20261105r16&qqg_coupon=20261027-coupon-r3-cn2-650"></script>
+  <script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/components/eventCode/eventCode.js?v=qqg-r6-20261028"></script>
+  <script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/components/customGoods/customGoods.js?v=20260728-21"></script>
+  <script defer data-cfasync="false" src="/cart/template/pc/qqg_net_v13/js/goods.js?qqg_compat=20261116r238&v=qqg-availability-20261031-r6&qqg_order=20261110r27&qqg_speed=20261121r4-861"></script>
+  <script defer data-cfasync="false" src="/static/qqg/store-v20.js?v=20260728-21"></script>
+<!-- QQG r3: chat widget is loaded once by footer.php -->
+<!-- QQG mobile edge r27 -->
+<!-- QQG checkout startup r30 -->
+<link rel="stylesheet" href="/static/qqg/qqg-layout-bcf7007f6025cc50.css?v=10.7.2">
+<link rel="stylesheet" href="/static/qqg/qqg-member-mobile-20260911-v6.css?v=10.7.2">
+<script async data-cfasync="false" src="/static/qqg/qqg-member-mobile-20260911-v6.js"></script>
+<link rel="stylesheet" href="/static/qqg/qqg-template-fix-r4.css?v=20261029-r4">
+<!-- =======公共======= -->
+<script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/utils/directive.js?v=20260728-20"></script>
+<script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/js/common/axios.min.js?v=20260728-20"></script>
+<script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/utils/request.js?v=qqg-availability-20261031-r6&qqg_perf=r4"></script>
+<script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/api/common.js?v=20260828-mfcloud-panel-1"></script>
+<script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/components/coinActive/coinActive.js?v=20260728-20"></script>
+<script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/components/asideMenu/asideMenu.js?v=20260828-nav-icons-1"></script>
+<script defer data-cfasync="false" src="/clientarea/template/pc/qqg_net_v13/components/topMenu/topMenu.js?v=qqg-template-fix-r4-20261029"></script>
+<!-- QQG-CHATWOOT-10.7.2 -->
+<script async data-cfasync="false" src="/static/qqg/qqg-chat-r1111-5ad689e4.js"></script>
+</body>
+
+</html>
