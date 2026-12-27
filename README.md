@@ -14,6 +14,6 @@
 3. 部署后在 Vercel 项目 Settings → Domains 绑定自己的子域名，并按提示在 Cloudflare 加 CNAME。
 
 ## 更新数据
-- 库存：`api/deals.js`（Vercel Serverless Function）在 Vercel 内核查标了 `singleProduct: true` 的单品页（优先读剩余台数，否则按关键词判断库存，价格不自动改），结果边缘缓存 30 分钟；`vercel.json` 的 Cron 每天 UTC 01:42（约北京时间 09:42）请求 `/api/deals` 预热。前端先读 `/api/deals`，失败回退 `data.json`。
+- 自动核查：`api/deals.js` 读取 `SOURCES` 里的商家分类页（DediOne、GreenCloud、ZgoCloud），解析价格和剩余台数，边缘缓存 30 分钟。分类页里的新套餐会自动出现。
 - 价格/配置：改 `data.json` 后重新部署；同步改对应条目的 `checkedDate`。
-- 限制：当前多数 `buyUrl` 是商家首页而非具体产品页，首页通常没有库存关键词，自动判断不了时会沿用基线库存并标注核查时间。要让自动核查真正生效，需把 `buyUrl` 换成具体产品/购物车页链接。
+- 限制：其他商家的页面读不到可靠的库存（需要验证、由脚本渲染或不公开），沿用 `data.json` 基线。

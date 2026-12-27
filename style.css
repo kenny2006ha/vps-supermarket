@@ -4,7 +4,7 @@ a{color:#4da3ff}.topbar{display:flex;justify-content:space-between;align-items:c
 h1{font-size:20px;margin:0}.brand p{margin:2px 0 0;color:#8b9bb0;font-size:12px}.stats{color:#8b9bb0;font-size:13px}.stats b{color:#3fb950}
 .ticker-wrap{display:flex;align-items:center;gap:10px;background:#12261a;border-bottom:1px solid #1e4630;padding:7px 20px;overflow:hidden}
 .ticker-tag{background:#238636;color:#fff;font-size:12px;padding:2px 8px;border-radius:20px;white-space:nowrap}
-.ticker{overflow:hidden;flex:1}.ticker-track{display:inline-block;white-space:nowrap;animation:scroll 45s linear infinite;font-size:13px;color:#a7f3c5}
+.ticker{overflow:hidden;flex:1}.ticker-track{display:inline-block;white-space:nowrap;animation:scroll 180s linear infinite;font-size:13px;color:#a7f3c5}
 .ticker:hover .ticker-track{animation-play-state:paused}@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .layout{display:grid;grid-template-columns:230px 1fr;gap:0;max-width:1440px;margin:0 auto}
 .sidebar{padding:16px;border-right:1px solid #263242;position:sticky;top:0;height:100vh;overflow:auto}

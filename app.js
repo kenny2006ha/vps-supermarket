@@ -2,10 +2,10 @@
 const state = { deals: [], vendor: "", query: "", vendorQuery: "", onlyInStock: false, route: "", sort: "default" };
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const tierName = { cn2gia: "CN2 GIA", premium: "优化线", direct: "三网直连", ordinary: "普通线", nat: "NAT" };
+const tierName = { cn2gia: "CN2 GIA", premium: "优化线", direct: "三网直连", ordinary: "普通线", nat: "NAT", unknown: "待核实" };
 
 function priceText(d) {
-  const unit = d.billing === "month" ? "/月" : "/年";
+  const unit = { month: "/月", quarter: "/季", half: "/半年" }[d.billing] || "/年";
   return "$" + d.priceUsd + unit;
 }
 
@@ -57,7 +57,7 @@ function renderTable() {
   if (!list.length) { $("tbody").innerHTML = `<tr><td colspan="7">没有符合条件的套餐，换个筛选试试。</td></tr>`; return; }
   $("tbody").innerHTML = list.map((d) => `<tr>
     <td><div class="merchant">${esc(d.merchant)}${badgeHtml(d)}</div><div class="plan">${esc(d.planName)}</div>
-      <div class="sub">${d.dedicatedIpv4 ? "独立 IPv4" : "无独立 IPv4"} · 续费：${esc(d.renewalLabel)}</div></td>
+      <div class="sub">${d.dedicatedIpv4 == null ? "IPv4 待核实" : d.dedicatedIpv4 ? "独立 IPv4" : "无独立 IPv4"} · 续费：${esc(d.renewalLabel)}</div></td>
     <td>${esc(d.cpu)} · ${esc(d.ram)} · ${esc(d.disk)}<div class="sub">流量 ${esc(d.traffic)} · 带宽 ${esc(d.bandwidth)}</div></td>
     <td><span class="route tier-${esc(d.routeTier)}">${esc(tierName[d.routeTier] || d.routeTier)}</span><div class="sub">${esc(d.routeLabel)}</div></td>
     <td>${esc(d.location)}<div class="sub">${esc(d.region)}</div></td>
