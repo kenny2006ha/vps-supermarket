@@ -70,7 +70,7 @@ function renderTable() {
 
 function renderTicker() {
   const items = state.deals.filter((d) => d.stock === "in")
-    .map((d) => `${d.merchant} ${d.planName} · ${priceText(d)} · ${d.stockLabel}（核查 ${d.checkedDate}）`);
+    .map((d) => `${d.restocked ? "【补货】" : ""}${d.merchant} ${d.planName} · ${priceText(d)} · ${d.stockLabel}（核查 ${(d.stockCheckedAt || d.checkedDate).slice(0, 10)}）`);
   const text = items.length ? items.join("　✦　") : "暂无已确认有货的套餐";
   $("ticker").textContent = text + "　✦　" + text;
 }
