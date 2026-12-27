@@ -15,6 +15,10 @@ https://www.qqg.net/cart/template/pc/qqg_net_v13/js/goods.js
 https://www.qqg.net/clientarea/template/pc/qqg_net_v13/utils/request.js
 https://www.qqg.net/clientarea/template/pc/qqg_net_v13/api/common.js
 https://www.qqg.net/cart/goodsList.htm
+https://www.qqg.net/console/v1/product/group/first
+https://www.qqg.net/console/v1/product?page=1&limit=200
+https://www.qqg.net/console/v1/product/19
+https://www.qqg.net/console/v1/product/19/config_option
 U
 } | while read -r u; do
   i=$((i+1))
